@@ -60,6 +60,7 @@ Rules:
   unless the person in them agrees in writing.
 - Synthetic tremor is only a model of involuntary movement. It does not replace T4.
 - Each release says which tests it passed.
+- The T3 checklist for R1 is in `TEST-T3.md`.
 
 ## Part A: preserve the original (C++)
 
@@ -202,7 +203,7 @@ Each item is a finding of a review. Check it again before a fix.
 | Q18 | The camera list leaks a little memory once at each start (`creavision/videoInput.cpp`, `listDevices`). Fix it? | **Decided 2026-11-30: no change** (D14). |
 | Q19 | Code that the Windows program never runs has defects: the DirectShow capture path (`CCameraWDM::DoQueryFrame`, `videoInput` capture). The program uses the OpenCV camera path. Fix it? | **Decided 2026-11-30: no change** (D14). Fix it only if a step starts to use that code (for example A6). |
 | Q20 | The dwell click compares the movement of one frame with the tolerance, not the distance from the place where the countdown started (`src/dwellclick.cpp`, with a TODO; Rust `ODD:`). A slow drift of 2 pixels each frame clicks where the pointer ends. Change it? | **Decided 2026-11-30: changed in Part B only** (D14). The Rust dwell click uses the distance from the start place, with tests. Part A keeps the old rule. |
-| Q21 | "Easy stop" works on each axis alone, not on the length of the movement (`wxutil/mousecontrol.cpp`; Rust `ODD:`). A diagonal movement with one small axis moves on the other axis only. Change it? | Open. Ask a user of a head mouse first. It changes the feel, and it can be intended. |
+| Q21 | "Easy stop" works on each axis alone, not on the length of the movement (`wxutil/mousecontrol.cpp`; Rust `ODD:`). A diagonal movement with one small axis moves on the other axis only. Change it? | **Decided 2026-12-01: no change until a user of a head mouse is asked** (D17). It changes the feel, and it can be intended. Ask during T4. |
 | Q22 | A dwell time of 0 (only from a settings file edited by hand) divides 0 by 0 (`wxutil/waittime.cpp`; Rust `ODD:`). The result is not defined in C++. Fix it? | **Decided 2026-11-30: fixed as review A said** (D14). With a wait time of 0, the progress is 100%, in the C++ code and in the Rust port (with a test). |
 
 Reviewed with no change: the wrap limit is one pixel past the screen (Windows
@@ -225,7 +226,7 @@ of the original program, so the maintainer decides.
 | Q25 | A per-user install and an install for all users can be on one PC at the same time, each with its own uninstall entry (Inno Setup behaviour). | No change. Note it in the release notes if a tester meets it. |
 | Q26 | Original program: when the update check ends before its thread, it waits for the thread (`wxThread::This()->Sleep(1)` in a loop; `This()` is NULL on the main thread, but `Sleep` is static, so in practice this works). This occurs when the user closes the dialog of a check from the menu before the answer comes: then the window does not respond until the check ends, up to 20 seconds (two network timeouts of 10 seconds; `src/checkupdates.cpp`, `src/wviacam.cpp`). | No change. It occurs only with a slow network, and only after the user starts a check and closes it at once. |
 | Q27 | Original program: the dialog of a check from the menu is never deleted (`LaunchForeground` in `src/checkupdates_manager.cpp`). Each check from the menu keeps one closed dialog in memory until exit. | No change. The leak is small. |
-| Q28 | Original program: `CAutostart::IsEnabled` has `assert(false)` on Windows (`src/cautostart.cpp`). Nothing on Windows calls it. | No change. |
+| Q28 | Original program: `CAutostart::IsEnabled` has `assert(false)` on Windows (`src/cautostart.cpp`). Nothing on Windows calls it. | **Decided 2026-12-01: no change** (D17). |
 
 Reviewed with no change: translations are found also when the program starts at
 sign-in with another working folder (wxWidgets also searches the folder of the

@@ -231,3 +231,16 @@ Reason: the update check (A3) asks GitHub for the latest release
 (`/releases/latest`). GitHub never gives a pre-release there, and the check
 reads only a tag of digits and dots. A pre-release, or a tag such as
 `v2.2.0-preview.1`, is never shown to users as an update (Q23).
+
+## D17. Q21 and Q28: no change (2026-12-01)
+
+The maintainer accepted the recommendations.
+
+1. **Q21 ("easy stop" on each axis):** no change until a user of a head mouse is
+   asked. The change would make the feel of the pointer different, and the
+   original author can have made it so on purpose. Ask the testers in T4.
+2. **Q28 (`assert(false)` in `CAutostart::IsEnabled` on Windows):** no change.
+   Nothing on Windows calls the function, and Part A changes as little as
+   possible.
+
+Q24 to Q27 are still open.
