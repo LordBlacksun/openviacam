@@ -136,6 +136,38 @@ target_link_libraries(eviacam PRIVATE
     comctl32 rpcrt4 winmm ws2_32
 )
 
+# ------------------------------------------------------- translations
+# Compile each po/<lang>.po into <exe folder>/<lang>/LC_MESSAGES/eviacam.mo.
+# wxWidgets looks in the folder of the executable (the wxStandardPaths
+# resources directory), so this works from any current directory.
+# The tool is msgfmt.py from CPython (see tools/i18n/SOURCE.md).
+# It needs only Python. The gettext tools take too long to build.
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+
+file(GLOB OV_PO_FILES "${CMAKE_CURRENT_SOURCE_DIR}/po/*.po")
+set(OV_MO_STAMPS "")
+file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/mo")
+foreach(po_file ${OV_PO_FILES})
+    get_filename_component(lang "${po_file}" NAME_WE)
+    set(mo_dir "$<TARGET_FILE_DIR:eviacam>/${lang}/LC_MESSAGES")
+    set(stamp "${CMAKE_CURRENT_BINARY_DIR}/mo/${lang}.stamp")
+    add_custom_command(
+        OUTPUT "${stamp}"
+        COMMAND ${CMAKE_COMMAND} -E make_directory "${mo_dir}"
+        COMMAND "${Python3_EXECUTABLE}" -I "${CMAKE_CURRENT_SOURCE_DIR}/tools/i18n/msgfmt.py"
+                -o "${mo_dir}/eviacam.mo" "${po_file}"
+        # msgfmt.py exits with 0 also when it cannot write the file.
+        # This command fails if the .mo file does not exist.
+        COMMAND ${CMAKE_COMMAND} -E sha256sum "${mo_dir}/eviacam.mo"
+        COMMAND ${CMAKE_COMMAND} -E touch "${stamp}"
+        DEPENDS "${po_file}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/i18n/msgfmt.py"
+        COMMENT "Compile translation ${lang}"
+        VERBATIM
+    )
+    list(APPEND OV_MO_STAMPS "${stamp}")
+endforeach()
+add_custom_target(translations ALL DEPENDS ${OV_MO_STAMPS})
+
 # --------------------------------------------------- run-time data files
 # On Windows the program looks for its data next to the executable
 # (wxStandardPaths::GetDataDir). Copy the data there after each build.
