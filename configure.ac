@@ -31,6 +31,10 @@ AC_PROG_MKDIR_P
 ALL_LINGUAS="ca es gl it tr ast de oc fr ar he ru pt_BR ja el lt zh_TW zh_CN"
 
 AM_GNU_GETTEXT([external])
+# OpenViacam (A8): autopoint (run by autogen.sh) installs the gettext files of
+# this version in po/ and m4/. Current gettext needs them: the old po/ files do
+# not work with it. 0.23 is the gettext of Ubuntu 26.04 LTS and Debian 13.
+AM_GNU_GETTEXT_VERSION([0.23])
 
 # ----------------- Debug mode switch --------------------
 AC_ARG_ENABLE(debug,

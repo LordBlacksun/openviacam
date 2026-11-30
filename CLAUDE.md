@@ -69,7 +69,20 @@ cmake --build --preset windows-x64-release
 The result is `out/build/windows-x64-release/eviacam.exe`, with its data files
 next to it. The first build compiles OpenCV and wxWidgets, so it takes a long time.
 
-The Linux build (Autotools) is the original one and is not changed yet.
+## Build on Linux
+
+The Linux build is the original Autotools build, with the fixes of step A8.
+`.github/workflows/build-linux.yml` lists the packages for Ubuntu. Then:
+
+```
+./autogen.sh
+./configure
+make
+```
+
+`autogen.sh` runs `autopoint`, which writes the gettext files of the version in
+`configure.ac` (`AM_GNU_GETTEXT_VERSION`). They are the same as the files in Git,
+so the build changes no tracked file.
 
 ## Session log
 

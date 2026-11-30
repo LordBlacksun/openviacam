@@ -109,6 +109,21 @@ bool parse_tag_name(const std::string& json, std::string* version)
 //	-3: cannot connect to host (this includes a certificate error)
 //  -5: generic error (wrong answer from the server)
 
+#if !wxCHECK_VERSION(3, 3, 0)
+// OpenViacam (A8): wxWebRequestSync is new in wxWidgets 3.3. Some Linux
+// systems have wxWidgets 3.2. There, the update check cannot be in the build
+// (the Autotools build has it off by default). Nothing calls this function
+// when ENABLE_UPDATES_CHECK is not defined.
+#if defined(ENABLE_UPDATES_CHECK)
+#error "The update check needs wxWidgets 3.3 or later. Use --disable-updates-check."
+#endif
+static
+int check_updates(std::string* new_version)
+{
+	(void) new_version;
+	return -5;
+}
+#else
 static
 int check_updates(std::string* new_version)
 {
@@ -146,6 +161,7 @@ int check_updates(std::string* new_version)
 	if (new_version) (*new_version) = version;
 	return versionstrcmp(version.c_str(), VERSION);
 }
+#endif // wxCHECK_VERSION(3, 3, 0)
 
 DECLARE_EVENT_TYPE(THREAD_FINISHED_EVENT, wxCommandEvent);
 

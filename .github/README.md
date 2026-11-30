@@ -3,6 +3,7 @@
 **An open continuation of Enable Viacam (eViacam), the free webcam head mouse.**
 
 [![Build (Windows x64)](https://github.com/LordBlacksun/openviacam/actions/workflows/build-windows.yml/badge.svg?branch=develop)](https://github.com/LordBlacksun/openviacam/actions/workflows/build-windows.yml)
+[![Build (Linux)](https://github.com/LordBlacksun/openviacam/actions/workflows/build-linux.yml/badge.svg?branch=develop)](https://github.com/LordBlacksun/openviacam/actions/workflows/build-linux.yml)
 [![Rust](https://github.com/LordBlacksun/openviacam/actions/workflows/rust.yml/badge.svg?branch=develop)](https://github.com/LordBlacksun/openviacam/actions/workflows/rust.yml)
 [![Licence: GPL-3.0-or-later](https://img.shields.io/badge/licence-GPL--3.0--or--later-blue.svg)](../COPYING)
 
@@ -33,7 +34,9 @@ What is not done yet:
 
 - No release. The new parts are built, but a person has not tested them yet.
 - The installer is not signed, so Windows shows a warning.
-- No Linux build in CI yet.
+- On Linux, CI builds the original program (Autotools, current Ubuntu), but
+  nobody has tested it on a Linux desktop. The update check is not in the
+  Linux build.
 
 The plan and the status of each step are in
 [docs/fork/PLAN.md](../docs/fork/PLAN.md).

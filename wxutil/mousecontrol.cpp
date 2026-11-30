@@ -48,6 +48,10 @@ inline float eviacam_roundf(float x) { return (x-floorf(x))>0.5 ? ceilf(x) : flo
 //
 #include <X11/Xlib.h>
 #include <X11/extensions/XTest.h>
+
+// OpenViacam (A8): the Windows code has its own eviacam_roundf (see above).
+// On Linux the original code used roundf from the C library. Keep that.
+inline float eviacam_roundf(float x) { return roundf(x); }
 #include <stdexcept>
 #include <unistd.h>
 

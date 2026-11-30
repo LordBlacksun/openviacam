@@ -1,0 +1,66 @@
+# Build OpenViacam (Part A, the C++ program) on Linux with the original
+# Autotools build (step A8).
+#
+# The job runs in a container of the current Ubuntu release, not the LTS
+# release of the GitHub runner. When a new Ubuntu release comes out, change
+# the tag below.
+# Each action is pinned to a full commit hash. The comment gives its version.
+
+name: Build (Linux)
+
+on:
+  push:
+    branches: [ develop, main, "claude/**" ]
+  pull_request:
+    branches: [ develop ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: ubuntu:26.10
+    timeout-minutes: 60
+
+    steps:
+      # Git must be in the container before the checkout, so that the
+      # checkout is a Git repository (the last step uses git status).
+      - name: Install the build tools and libraries
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            build-essential autoconf automake libtool gettext autopoint \
+            pkg-config git ca-certificates file \
+            libwxgtk3.2-dev libopencv-dev libgtk-3-dev \
+            libx11-dev libxext-dev libxtst-dev libv4l-dev
+
+      - name: Check out OpenViacam
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Generate the build files (autogen.sh)
+        run: ./autogen.sh
+
+      - name: Configure
+        run: ./configure
+
+      - name: Build
+        run: make -j"$(nproc)"
+
+      - name: Check the result
+        run: |
+          test -x src/eviacam
+          file src/eviacam
+          count=$(ls po/*.gmo | wc -l)
+          echo "Translation files: $count"
+          test "$count" -eq "$(ls po/*.po | wc -l)"
+          # The build must not change any file that Git tracks.
+          git status --short
+          test -z "$(git status --porcelain)"

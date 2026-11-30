@@ -598,7 +598,7 @@ void WViacam::OnToolHelpClick( wxCommandEvent& event )
 		case (wxLANGUAGE_SPANISH_GUATEMALA):
 		case (wxLANGUAGE_SPANISH_HONDURAS):
 		case (wxLANGUAGE_SPANISH_MEXICAN):
-#if !wxCHECK_VERSION(3, 3, 0) // OpenViacam: in wxWidgets 3.3 this is the same value as wxLANGUAGE_SPANISH
+#if !wxCHECK_VERSION(3, 1, 6) // OpenViacam: from wxWidgets 3.1.6 this is the same value as wxLANGUAGE_SPANISH (A8: was 3.3)
 		case (wxLANGUAGE_SPANISH_MODERN):
 #endif
 		case (wxLANGUAGE_SPANISH_NICARAGUA):
