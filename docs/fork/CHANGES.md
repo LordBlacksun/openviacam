@@ -26,3 +26,4 @@ this repository.
 | 2026-11-30 | New CMake option `OV_UPDATES_CHECK` (on by default) builds the update check. | `CMakeLists.txt` |
 | 2026-11-30 | The link in the update message opens the GitHub releases page of this repository, over HTTPS. | `src/checkupdates_ui.cpp` |
 | 2026-11-30 | The links to the original website (About box and donations to the original author) use HTTPS in place of HTTP. They still go to the original author. | `src/website.cpp` |
+| 2026-11-30 | Added the Rust workspace for Part B (step B1): three library crates (a One Euro filter with a tremor dead zone; a port of the pointer feel from `pointeraction.cpp` and `mousecontrol.cpp`; a port of the dwell click from `dwellclick.cpp` and `waittime.cpp`), with 77 unit tests, and a CI workflow for them. No original file changed. | `rust/` (new), `.github/workflows/rust.yml` (new) |
