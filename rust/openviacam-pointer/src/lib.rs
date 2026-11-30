@@ -495,14 +495,13 @@ impl PointerFeel {
             // again after a warp. So a warp on the second axis uses the old
             // position of the first axis, and it undoes the first warp.
             //
-            // ODD: on the left and top sides the overshoot is computed with
-            // the wrong sign. `idx -= mouse_x - min_wx` gives `idx - mouse_x`
-            // (for `min_wx` = 0), but the overshoot is `idx + mouse_x`. The
-            // pointer moves further than the user moved it. The right and
-            // bottom sides are correct. Example: pointer at x = 5, move of
-            // -10: the overshoot is -5, the C++ code gives -15.
+            // After a warp, only the overshoot is still to move. On the left
+            // and top sides it is `idx + (mouse_x - min_wx)`. The original
+            // C++ code had the wrong sign here (`-=`); OpenViacam fixed it in
+            // both programs (plan question Q6). Example: pointer at x = 5,
+            // move of -10: the overshoot is -5 (the old code gave -15).
             if mouse_x + idx < min_wx {
-                idx -= mouse_x - min_wx;
+                idx += mouse_x - min_wx;
                 motion.push_warp(max_wx, mouse_y);
             }
             if mouse_x + idx > max_wx {
@@ -510,7 +509,7 @@ impl PointerFeel {
                 motion.push_warp(min_wx, mouse_y);
             }
             if mouse_y + idy < min_wy {
-                idy -= mouse_y - min_wy;
+                idy += mouse_y - min_wy;
                 motion.push_warp(mouse_x, max_wy);
             }
             if mouse_y + idy > max_wy {
@@ -960,43 +959,43 @@ mod tests {
     }
 
     #[test]
-    fn wrap_left_side_has_the_sign_bug() {
+    fn wrap_left_side_is_correct() {
         // Pointer x = 5, move -10: 5 - 10 = -5 < 0.
-        //   C++: dx -= x - min_wx  ->  dx = -10 - (5 - 0) = -15.
-        //   (A correct overshoot would be -5.)
-        //   Warp to (1000, y). Then move -15, which ends at x = 985.
+        //   dx = -10 + (5 - 0) = -5. Warp to (1000, y). Then move -5,
+        //   which ends at x = 995 (the mirror of the right side).
+        //   Before the Q6 fix the C++ code gave -15 (end at x = 985).
         let mut p = wrapper();
         let m = p.move_pointer_rel(-10.0, 0.0, (5, 400));
         assert_eq!(m.warps(), &[(1000, 400)]);
-        assert_eq!((m.dx, m.dy), (-15, 0));
+        assert_eq!((m.dx, m.dy), (-5, 0));
     }
 
     #[test]
     fn wrap_bottom_and_top_sides() {
         // Bottom: y = 795, move +10: 805 > 800. dy = 10 - (800 - 795) = 5.
         //   Warp to (x, 0).
-        // Top: y = 5, move -10: -5 < 0. dy = -10 - (5 - 0) = -15 (bug as
-        //   on the left). Warp to (x, 800).
+        // Top: y = 5, move -10: -5 < 0. dy = -10 + (5 - 0) = -5.
+        //   Warp to (x, 800).
         let mut p = wrapper();
         let m = p.move_pointer_rel(0.0, 10.0, (300, 795));
         assert_eq!(m.warps(), &[(300, 0)]);
         assert_eq!((m.dx, m.dy), (0, 5));
         let m = p.move_pointer_rel(0.0, -10.0, (300, 5));
         assert_eq!(m.warps(), &[(300, 800)]);
-        assert_eq!((m.dx, m.dy), (0, -15));
+        assert_eq!((m.dx, m.dy), (0, -5));
     }
 
     #[test]
     fn wrap_two_axes_second_warp_undoes_first() {
         // Pointer (5, 5), move (-10, -10).
-        // x: 5 - 10 < 0: dx = -15, warp (1000, 5).
-        // y: uses the OLD position (5, 5): 5 - 10 < 0: dy = -15,
+        // x: 5 - 10 < 0: dx = -5, warp (1000, 5).
+        // y: uses the OLD position (5, 5): 5 - 10 < 0: dy = -5,
         //    warp (5, 800). The x warp is lost: the caller sends (1000, 5)
         //    and then (5, 800).
         let mut p = wrapper();
         let m = p.move_pointer_rel(-10.0, -10.0, (5, 5));
         assert_eq!(m.warps(), &[(1000, 5), (5, 800)]);
-        assert_eq!((m.dx, m.dy), (-15, -15));
+        assert_eq!((m.dx, m.dy), (-5, -5));
     }
 
     #[test]
@@ -1028,8 +1027,8 @@ mod tests {
         p.set_restricted_working_area(true);
         p.set_wrap_pointer(true);
         let m = p.move_pointer_rel(-20.0, 0.0, (12, 400));
-        // 12 - 20 = -8 < 10: dx = -20 - (12 - 10) = -22; warp (989, 400).
+        // 12 - 20 = -8 < 10: dx = -20 + (12 - 10) = -18; warp (989, 400).
         assert_eq!(m.warps(), &[(989, 400)]);
-        assert_eq!(m.dx, -22);
+        assert_eq!(m.dx, -18);
     }
 }
