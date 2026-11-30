@@ -67,12 +67,12 @@ Part A changes as little as possible. Each change goes into `CHANGES.md`.
 | Step | Work | Done when | Test | Status |
 |---|---|---|---|---|
 | A1 | CMake + vcpkg build on Windows x64, with current OpenCV and wxWidgets. | It builds, and it moves the pointer with a real webcam. | T3 | **Done** 2026-11-30 |
-| A2 | CI on GitHub Actions for the Windows build, with a vcpkg binary cache. The program is a download on each run. | The workflow is green on `develop`, and the download starts on a clean PC. | T1, T3 | Written, not run |
-| A3 | A secure update check (D10). The old plain-HTTP check is already off: only Autotools can turn it on, and its default is "off". Replace it with a check over HTTPS against GitHub Releases, which only shows a message. Off until the user says yes. Hide the settings box when the check is not in the build. | No plain-HTTP request in any build. With the check on, a newer test release shows the message; with a bad certificate, the check fails safely. | T1, T3 | Not started |
-| A4 | Compile the translations (`po/*.po` to `.mo`) in the CMake build and put them next to the program. | The program shows its menus in Spanish and in Italian when the system language is Spanish or Italian. | T3 | Not started |
-| A5 | First run: explain the click. Change the text of the first-run wizard so that it says how the dwell click works (keep the pointer still), and where the click bar is. Text only. | A person who never used the program clicks a button in the first minute, with no help. | T3, then T4 | Not started |
+| A2 | CI on GitHub Actions for the Windows build, with a vcpkg binary cache. The program is a download on each run. | The workflow is green on `develop`, and the download starts on a clean PC. | T1, T3 | CI green on `develop` (2026-11-30). Not yet: the download on a clean PC (T3). |
+| A3 | A secure update check (D10). The old plain-HTTP check is already off: only Autotools can turn it on, and its default is "off". Replace it with a check over HTTPS against GitHub Releases, which only shows a message. Off until the user says yes. Hide the settings box when the check is not in the build. | No plain-HTTP request in any build. With the check on, a newer test release shows the message; with a bad certificate, the check fails safely. | T1, T3 | Stage 1 built (2026-11-30). Not tested (T3). |
+| A4 | Compile the translations (`po/*.po` to `.mo`) in the CMake build and put them next to the program. | The program shows its menus in Spanish and in Italian when the system language is Spanish or Italian. | T3 | Built (2026-11-30): 18 catalogs, with CPython's `msgfmt.py`. Not tested: the program in another language (T3). Still open: the wxWidgets catalog for standard buttons (they stay in English). |
+| A5 | First run: explain the click. Change the text of the first-run wizard so that it says how the dwell click works (keep the pointer still), and where the click bar is. Text only. | A person who never used the program clicks a button in the first minute, with no help. | T3, then T4 | Built (2026-11-30). Not tested. |
 | A6 | Camera list: stable device IDs, and virtual cameras (for example OBS). | Two cameras are listed and opened correctly. The choice is the same after a restart. | T3 (the OBS virtual camera can be the second camera) | Not started |
-| A7 | Installer for Windows x64 (Inno Setup, see Q3), made by CI. Start menu entry, uninstall, optional start with Windows. | A person who does not build software installs it, uses it and removes it. | T3, then T4 | Not started |
+| A7 | Installer for Windows x64 (Inno Setup, see Q3), made by CI. Start menu entry, uninstall, optional start with Windows. | A person who does not build software installs it, uses it and removes it. | T3, then T4 | Built in CI (2026-11-30): a 10.2 MB setup file, not signed yet. Not tested (T3). |
 | A8 | Linux: the original Autotools build in CI on the current Ubuntu. Fix only what stops the build. | CI is green for Linux. | T1 | Not started |
 
 ### Gate P: going public
@@ -82,6 +82,9 @@ Before the repository becomes public (D5):
 1. A check of all tracked files and of the full history for private content
    (names, private paths, secrets).
 2. The maintainer's word.
+
+**Passed 2026-11-30.** The check found no private content (three small notes,
+none to fix), and the maintainer said yes. The repository is public.
 
 Going public also makes GitHub Actions free for this repository. A private
 repository pays for Windows minutes. This is a reason to go public before CI
@@ -138,15 +141,38 @@ on the T2 numbers and real users (T4) agree.
 | B8 | **Packaging.** Signed installer, `winget`, Linux packages (Flatpak is difficult for `uinput`; see then). | A person installs it with no help. | T3, T4 |
 | B9 | **Release 1.0 of Part B.** Only when T2 numbers are better than Part A and testers agree. Part A then gets fixes only. | Testers say that they prefer it. | T4 |
 
+### Status of Part B
+
+- **B0, done for (a) and (b)** (2026-11-30): six synthetic scenarios, a replay
+  of the original tracker, and the same numbers on each run. Reference numbers
+  for Part A (`tools/bench/run-bench.ps1`; synthetic video of one still face
+  image, so the numbers are easy ones):
+
+  | Scenario | Jitter (px) | Residual (px) | Drift (px) | Correlation | Gain |
+  |---|---|---|---|---|---|
+  | still | 0.0061 | 0.0061 | 0.03 | - | - |
+  | slow-pan | - | 0.022 | 0.16 | 0.9998 | 1.0002 |
+  | circle | - | 0.028 | 0.86 | 0.9999 | 0.9994 |
+  | tremor | - | 0.272 | 0.27 | 0.971 | 1.0006 |
+  | jerks | 0.007 | 1.63 | 63.6 | 0.691 | 0.544 |
+  | pan-tremor | - | 0.276 | 1.24 | 0.986 | 0.998 |
+
+  The original tracker follows smooth movement well, but it loses its points
+  after sudden jerks and drifts by about 64 px. Still to do: more face images,
+  and recorded videos of real movement.
+- **B1, done** (2026-11-30): three crates (filter, pointer feel, dwell click),
+  77 unit tests. CI is green on Windows and Linux.
+
 ## Decisions that wait for the maintainer
 
 | No. | Question | Recommendation |
 |---|---|---|
 | Q1 | A3: remove the update check, or make it secure? | **Decided 2026-11-30: a secure update method (D10).** |
-| Q2 | When does the repository go public? | **Soon, before CI runs often.** A1 works (D5), and Actions minutes are free for public repositories. Gate P first. |
-| Q3 | A7: which installer? | **Inno Setup** (7.1.1). It is simple, free, well known, and it runs in CI. |
+| Q2 | When does the repository go public? | **Decided 2026-11-30: public now** (Gate P passed). |
+| Q3 | A7: which installer? | **Done 2026-11-30: Inno Setup 7.1.1**, made by CI (A7). |
 | Q4 | Find testers, and whom to ask. | The maintainer chooses. |
 | Q5 | The note to the original author. | Send it at R1, so that there is something to show. |
+| Q6 | The original program has a bug: when "wrap pointer" is on, a move past the left or top edge goes three times too far (`wxutil/mousecontrol.cpp`, the sign of the overshoot). Fix it in Part A? | **Yes, as a small separate change**, because users of the current program meet it. "Wrap pointer" is off by default. The Rust port keeps the old behaviour as the reference until then. |
 
 ## Estimate
 

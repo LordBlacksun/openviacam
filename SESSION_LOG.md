@@ -4,6 +4,102 @@
 Do not change or delete old entries: a correction is a new entry. If this log and the
 project board do not agree, the board is correct.*
 
+## 2026-11-30T11:55:33+01:00 — the long plan, CI, steps A3 to A7, B0 and B1, and going public
+
+**Context.** The maintainer asked for a long plan and as much work on it as one
+session can do. He is not the end user, so the plan is built around tests that do
+not need one. Three builder agents (Claude Sonnet 5.5) did A4, B0 and B1 in their
+own worktrees, at the maintainer's word; the lead reviewed and re-ran their checks.
+
+**Done.**
+- `docs/fork/PLAN.md` is the long plan: four ways to test (T1 automatic, T2
+  replay, T3 the maintainer's smoke test, T4 real users), steps A1 to A8 and B0 to
+  B9 with "done when" tests, Gate P, release R1, Part B technology with versions
+  looked up the same day, open questions and an estimate.
+- D10: the maintainer chose a secure update method. The old plain-HTTP check was
+  already compiled out (only Autotools could turn it on).
+- A2 (`647dcd6`): Windows CI with vcpkg at the exact baseline, a binary cache, and
+  actions pinned to commit hashes.
+- A5 (`5e85677`): one sentence on the wizard's click page that says how the dwell
+  click works. The original text is unchanged, so its translations stay correct.
+- A3 (`60a781b`): the update check asks the GitHub Releases API over HTTPS, reads
+  only a version number, and downloads nothing. It is off until the user says yes
+  on the last wizard page, under a new settings key, so an old "yes" is not used.
+  The links to the original website use HTTPS.
+- B1 (`2807f99`): Rust crates for the One Euro filter with a tremor dead zone, the
+  pointer feel and the dwell click; 77 unit tests. The ports keep odd C++
+  behaviour on purpose, each marked `ODD:`. One is a real bug: with "wrap
+  pointer" on, a move past the left or top edge goes three times too far
+  (`wxutil/mousecontrol.cpp`; now plan question Q6).
+- B0 (`2fde37a`): a test bench. Synthetic videos with known movement, and a replay
+  of the original tracker, unchanged, with reference numbers (in the plan). The
+  original tracker follows smooth movement well, but drifts by about 64 px after
+  sudden jerks.
+- Gate P: a scrub check of all 8 fork commits found no private content (three
+  advisory notes). The maintainer made the repository public. The first CI runs
+  had not started on the private repository (a billing limit); after the change
+  they ran.
+- A7 (`8795843`): an Inno Setup 7.1.1 installer, made by CI after a SHA-256 and
+  signature check of Inno Setup itself. It installs per user by default.
+- A4 (`38a76eb`): the 18 translations are compiled with CPython's `msgfmt.py`
+  (v3.15.2, unchanged). vcpkg's gettext was dropped at the maintainer's word,
+  because it took more than 90 minutes to build. A check makes the build fail if
+  a `.mo` file is missing.
+
+**Verified.**
+- CI on `2fde37a`: Rust green on Windows and Ubuntu; Windows build green, with
+  "eviacam.exe: x64, 11.3 MB, data files present." and the program as a download.
+- CI on the A7 branch (`8795843`): green; "Inno Setup: SHA-256 agrees", and
+  "OpenViacam-2.1.4-windows-x64-setup.exe: 10.2 MB".
+- B1: `cargo fmt --check`, `cargo clippy ... -D warnings` and `cargo test
+  --workspace` (77 passed) re-run by the lead with the same result.
+- B0: `tools\bench\run-bench.ps1` re-run by the lead: the same table to four
+  decimal places, and both runs of each scenario identical.
+- A3: a byte search of `eviacam.exe` finds the HTTPS addresses and no plain-HTTP
+  address of the original server.
+- A4: the missing-file check fired on a planted fault (the Italian `.mo` replaced
+  by a folder: exit 1), and passed after clean-up (exit 0, 18 files). The copied
+  `msgfmt.py` has the same git blob hash as CPython's.
+- Each rebase of the integration was built before `develop` moved.
+
+**Not tested.** Nothing of A2 to A7 has run in front of a person. Each needs the
+maintainer's T3 test (see the plan).
+
+### State
+
+Public repository `LordBlacksun/openviacam`, GPL-3.0-or-later. `develop` holds A1
+to A5, A7, B0 and B1, and this entry; it was pushed at close. `main` is `b2b297f`;
+`master` is upstream `a4032ed`. CI is green on `2fde37a` and on the A7 branch; the
+run for the final commit starts with the push. The local work branches and
+worktrees of this session (`claude/a2-ci`, `a3`, `a4`, `a5`, `a7`, `b0`, `b1`,
+`close-docs`) are merged into `develop` and stay until the maintainer says to
+remove them; so do the remote branches `claude/a1-cmake` and `claude/a7-installer`.
+
+### Brief
+
+OpenViacam is public, with CI green on Windows for the C++ program and on
+Windows and Linux for the new Rust crates. The program now has a secure,
+opt-in update check, compiled translations, a clearer click page and a Windows
+installer made by CI, all built but not yet tested by a person. A test bench
+measures the original tracker with numbers, and it drifts after sudden jerks.
+Next: the maintainer's smoke tests of A2 to A7, then A6, A8 and the first
+preview release.
+
+### Next (open ends)
+
+- The maintainer's T3 tests: the CI download on a clean PC (A2), the update check
+  (A3), the program in Italian or Spanish (A4), the click page (A5), install and
+  uninstall without administrator rights (A7).
+- Q6: fix the wrap pointer bug in Part A? (Recommendation: yes.)
+- The wxWidgets catalog for standard buttons (A4 follow-up).
+- A6 (camera list), A8 (Linux build in CI), release R1, then SignPath signing.
+- More face images for the bench, and recorded videos of real movement.
+- Cleanup of the merged branches and worktrees, on the maintainer's word.
+
+slug: viacam
+hash: the commit that adds this entry (on top of 38a76eb)
+signed: Claude Opus 5.5 (closer, lead, A2, A3, A5, A7) · Claude Sonnet 5.5 (A4, B0, B1)
+
 ## 2026-11-30T09:25:55+01:00 — start of the fork, step A1, and the project documents
 
 **Context.** This is the first entry. The work of 2026-11-30 before this entry had no
