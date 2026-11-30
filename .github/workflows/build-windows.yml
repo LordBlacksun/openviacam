@@ -46,6 +46,21 @@ jobs:
             exit 1
           }
 
+      - name: Check that the three version numbers agree
+        # The installer gets its version from vcpkg.json. The program gets its
+        # version (About box, update check) from CMakeLists.txt. The Linux
+        # build gets it from configure.ac. A release must change all three.
+        shell: pwsh
+        run: |
+          $v = [ordered]@{
+            'vcpkg.json'     = (Get-Content vcpkg.json -Raw | ConvertFrom-Json).'version-string'
+            'CMakeLists.txt' = [regex]::Match((Get-Content CMakeLists.txt -Raw), 'project\(\s*openviacam\s+VERSION\s+([0-9.]+)').Groups[1].Value
+            'configure.ac'   = [regex]::Match((Get-Content configure.ac -Raw), 'AC_INIT\(\[eviacam\],\s*\[?([0-9.]+)').Groups[1].Value
+          }
+          $v.GetEnumerator() | ForEach-Object { "{0}: {1}" -f $_.Key, $_.Value }
+          if (($v.Values | Where-Object { -not $_ }).Count -gt 0) { Write-Error "A version number was not found."; exit 1 }
+          if (($v.Values | Sort-Object -Unique).Count -ne 1) { Write-Error "The version numbers are not the same."; exit 1 }
+
       - name: Check out vcpkg at the baseline commit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -128,6 +143,12 @@ jobs:
             if (-not (Test-Path (Join-Path $dir $f))) { Write-Error "Missing next to eviacam.exe: $f"; exit 1 }
           }
           "eviacam.exe: x64, {0:N1} MB, data files present." -f ((Get-Item $exe).Length / 1MB)
+          # One language folder for each translation in po/. Without this
+          # check, a release could have only English and no error.
+          $mo = @(Get-ChildItem $dir -Directory | Where-Object { Test-Path (Join-Path $_.FullName "LC_MESSAGES\eviacam.mo") }).Count
+          $po = @(Get-ChildItem po -Filter *.po).Count
+          if ($mo -ne $po) { Write-Error "Translations: $mo next to eviacam.exe, but $po in po/."; exit 1 }
+          "Translations: $mo of $po."
           # The licence goes with the program.
           Copy-Item COPYING (Join-Path $dir "COPYING.txt")
           # The program links OpenCV, wxWidgets and their libraries statically.

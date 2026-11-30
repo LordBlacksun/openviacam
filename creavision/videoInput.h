@@ -267,6 +267,14 @@ class videoInput{
 		// Needs to be called after listDevices.
 		static const char * getDevicePath(int deviceID);
 
+		// OpenViacam (review before R1): the position of the device among all
+		// entries of the system list, also the entries that cannot be read.
+		// listDevices skips those entries, but getDevice (and so setupDevice)
+		// counts them, in this code and in OpenCV. Open a device with this
+		// number, not with its number in the list. -1 if there is no device.
+		// Needs to be called after listDevices.
+		static int getDeviceRawIndex(int deviceID);
+
 		//choose to use callback based capture - or single threaded
 		void setUseCallback(bool useCallback);	
 		
@@ -393,6 +401,7 @@ class videoInput{
 
 		static char deviceNames[VI_MAX_CAMERAS][255];
 		static char devicePaths[VI_MAX_CAMERAS][512];
+		static int deviceRawIndexes[VI_MAX_CAMERAS];	// OpenViacam (review before R1)
 
 };
 

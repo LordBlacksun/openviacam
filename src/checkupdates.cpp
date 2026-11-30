@@ -115,7 +115,7 @@ bool parse_tag_name(const std::string& json, std::string* version)
 // (the Autotools build has it off by default). Nothing calls this function
 // when ENABLE_UPDATES_CHECK is not defined.
 #if defined(ENABLE_UPDATES_CHECK)
-#error "The update check needs wxWidgets 3.3 or later. Use --disable-updates-check."
+#error "The update check needs wxWidgets 3.3 or later. Configure without --enable-updates-check (it is off by default)."
 #endif
 static
 int check_updates(std::string* new_version)

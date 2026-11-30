@@ -34,6 +34,10 @@ public:
 	// OpenViacam (A6): stable device ID (UTF-8), or NULL if the ID does not
 	// exist. See videoInput::getDevicePath.
 	static const char* GetDevicePath (unsigned int id);
+	// OpenViacam (review before R1): the number to open the camera with, in
+	// this driver and in OpenCV's DirectShow backend. See
+	// videoInput::getDeviceRawIndex. -1 if the camera does not exist.
+	static int GetDeviceRawIndex (unsigned int id);
 
 	virtual bool DoOpen();
 	virtual void DoClose();	
@@ -47,7 +51,7 @@ private:
 	static int g_numDevices;
 	static char g_deviceNames[MAX_CAM_DEVICES][CAM_DEVICE_NAME_LENGTH];
 
-	int m_Id;
+	int m_Id;	// OpenViacam (review before R1): the raw index, see the constructor
 	unsigned int m_Width, m_Height;
 	float m_FrameRate;
 	ov_dshow::videoInput* m_VI;

@@ -757,6 +757,16 @@ const char * videoInput::getDevicePath(int deviceID){
 	return devicePaths[deviceID];
 }
 
+// OpenViacam (review before R1): see getDeviceRawIndex in videoInput.h.
+int videoInput::deviceRawIndexes[VI_MAX_CAMERAS]={0};
+
+int videoInput::getDeviceRawIndex(int deviceID){
+	if( deviceID < 0 || deviceID >= VI_MAX_CAMERAS ){
+		return -1;
+	}
+	return deviceRawIndexes[deviceID];
+}
+
 // OpenViacam (A6): read a string property of a device as UTF-8 into dst.
 // Return true if the property exists and is not empty.
 static bool readPropertyUtf8(IPropertyBag *pPropBag, const wchar_t *name,
@@ -815,9 +825,11 @@ int videoInput::listDevices(bool silent){
 	   
 			 if(!silent)printf("SETUP: Looking For Capture Devices\n");
 			IMoniker *pMoniker = NULL;
+			int monikerIndex = 0;	// OpenViacam (review before R1): all entries
 
 			while (pEnum->Next(1, &pMoniker, NULL) == S_OK){
-			    
+
+			    const int rawIndex = monikerIndex++;	// OpenViacam (review before R1)
 			    IPropertyBag *pPropBag;
 			    hr = pMoniker->BindToStorage(0, 0, IID_IPropertyBag, 
 			        (void**)(&pPropBag));
@@ -856,6 +868,7 @@ int videoInput::listDevices(bool silent){
 			    // has a "DevicePath". A virtual camera (for example OBS) has
 			    // no path, but it has a CLSID.
 			    if (deviceCounter < VI_MAX_CAMERAS){
+				deviceRawIndexes[deviceCounter] = rawIndex;	// OpenViacam (review before R1)
 				if (!readPropertyUtf8(pPropBag, L"DevicePath", "",
 						devicePaths[deviceCounter], sizeof(devicePaths[0])))
 					readPropertyUtf8(pPropBag, L"CLSID", "CLSID:",

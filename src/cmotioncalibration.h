@@ -21,6 +21,8 @@
 /////////////////////////////////////////////////////////////////////////////
 #pragma once
 
+#include <wx/thread.h>	// OpenViacam (review before R1): wxCriticalSection
+
 class wxDialog;
 
 class CMotionCalibration {
@@ -42,4 +44,9 @@ private:
 	unsigned long m_lastTimestamp;
 	enum EState {BEFORE_WAITING_X, WAITING_X, MEASURING_X, BEFORE_WAITING_Y, WAITING_Y, MEASURING_Y, CONFIRMATION, ABORTING, FINISHED};
 	EState volatile m_state;
+	// OpenViacam (review before R1): ComputeMotionRange runs in the camera
+	// thread, and InitMotionCalibration in the GUI thread. Both change
+	// m_state. This lock keeps each change of m_state (and of m_pDialog) whole.
+	// Never hold it during ShowModal: the camera thread closes the dialogue.
+	wxCriticalSection m_stateLock;
 };

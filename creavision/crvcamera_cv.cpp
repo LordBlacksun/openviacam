@@ -139,7 +139,11 @@ bool CCameraCV::DoOpen ()
 	// comes from DirectShow, so the same number gives the same camera.
 	// DirectShow also has virtual cameras (for example OBS). The default
 	// backend (Media Foundation) has a different order and no such cameras.
-	m_pCvCapture->open(m_Id, cv::CAP_DSHOW);
+	// OpenViacam (review before R1): OpenCV opens a camera by its position
+	// among all entries of the DirectShow list (see
+	// videoInput::getDeviceRawIndex). With this number it opens the correct
+	// camera or none, never another camera.
+	m_pCvCapture->open(CCameraWDM::GetDeviceRawIndex(m_Id), cv::CAP_DSHOW);
 #else
 	m_pCvCapture->open(m_Id);
 #endif

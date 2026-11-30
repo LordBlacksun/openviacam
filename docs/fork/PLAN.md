@@ -209,6 +209,29 @@ default hotkeys are not affected); and the other `ODD:` places in the Rust port
 are harmless quirks (rounding, strict comparisons, the speed limit, the
 acceleration ramp, the 49.7-day timer wrap).
 
+### Questions from the review before R1 (2026-11-30)
+
+Two review agents read the release path (CI, installer, update check, Linux
+build) and the C++ changes of A6 and D14. The clear defects are fixed (see
+`CHANGES.md`). The items below change how R1 is published, or are small defects
+of the original program, so the maintainer decides.
+
+| No. | Question | Recommendation |
+|---|---|---|
+| Q23 | The update check asks GitHub for the latest release (`/releases/latest`). GitHub never gives a release that is marked "pre-release" there, and the check reads only a tag of digits and dots (`v2.2.0`). If R1 is a pre-release, or has a tag such as `v2.2.0-preview.1`, no program ever sees it as an update. How do we publish R1? | Publish R1 as a normal release with a numeric tag (for example `v2.2.0`), and say "preview" in its title and notes. |
+| Q24 | A GitHub rate limit (status 403) or another status gives the general message "Something bad happened" (`src/checkupdates.cpp`). | No change. The check runs only at the start of the program (when the user turned it on) and from the menu, so a rate limit is unlikely. Part A changes as little as possible. |
+| Q25 | A per-user install and an install for all users can be on one PC at the same time, each with its own uninstall entry (Inno Setup behaviour). | No change. Note it in the release notes if a tester meets it. |
+| Q26 | Original program: when the update check ends before its thread, it waits for the thread (`wxThread::This()->Sleep(1)` in a loop; `This()` is NULL on the main thread, but `Sleep` is static, so in practice this works). This occurs when the user closes the dialog of a check from the menu before the answer comes: then the window does not respond until the check ends, up to 20 seconds (two network timeouts of 10 seconds; `src/checkupdates.cpp`, `src/wviacam.cpp`). | No change. It occurs only with a slow network, and only after the user starts a check and closes it at once. |
+| Q27 | Original program: the dialog of a check from the menu is never deleted (`LaunchForeground` in `src/checkupdates_manager.cpp`). Each check from the menu keeps one closed dialog in memory until exit. | No change. The leak is small. |
+| Q28 | Original program: `CAutostart::IsEnabled` has `assert(false)` on Windows (`src/cautostart.cpp`). Nothing on Windows calls it. | No change. |
+
+Reviewed with no change: translations are found also when the program starts at
+sign-in with another working folder (wxWidgets also searches the folder of the
+program); the camera list is read once at start, so a camera plugged in during
+the start can change the numbers (very short window); and a USB camera with no
+serial number gets a new ID on another USB port. Then the program finds it by
+its name, or shows the camera list (test this in T3 for A6).
+
 ## Estimate
 
 These are estimates, not promises. A "session" is one working session with an

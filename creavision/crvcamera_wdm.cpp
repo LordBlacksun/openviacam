@@ -19,6 +19,7 @@
 #include <sys/timeb.h>
 #include <sys/types.h>
 #include <cassert>
+#include <cstring>	// OpenViacam (review before R1): strcmp
 #include <opencv2/opencv.hpp>
 #include "crvimage.h"
 #include "videoInput.h"
@@ -29,8 +30,14 @@ using ov_dshow::videoInput;	// OpenViacam (A6)
 CCameraWDM::CCameraWDM(int cameraId, unsigned int width, unsigned int height, float fr)
 {
 	if (cameraId>= GetNumDevices()) throw camera_exception("wrong camera id");
-    
-	m_Id= cameraId;
+
+	// OpenViacam (review before R1): videoInput opens a device by its
+	// position among all entries of the system list, not by its number in
+	// our list. m_Id is used only for videoInput calls, so it keeps that
+	// position. Before, a camera after an entry that cannot be read opened
+	// the wrong camera.
+	m_Id= GetDeviceRawIndex(cameraId);
+	if (m_Id< 0) throw camera_exception("wrong camera id");
 	m_Width= width;
 	m_Height= height;
 	m_FrameRate= fr;
@@ -132,5 +139,19 @@ const char* CCameraWDM::GetDevicePath (unsigned int id)
 	if ((int) id>= GetNumDevices()) return NULL;
 	const char* path= videoInput::getDevicePath(id);
 	if (path== NULL || path[0]== '\0') return NULL;
+	// OpenViacam (review before R1): an ID that two devices share is not an
+	// ID. This can occur with virtual cameras (one CLSID, more devices).
+	// Then the program finds the camera by its name, as before A6.
+	for (int i= 0; i< GetNumDevices(); ++i) {
+		if (i== (int) id) continue;
+		const char* other= videoInput::getDevicePath(i);
+		if (other && strcmp(other, path)== 0) return NULL;
+	}
 	return path;
+}
+
+int CCameraWDM::GetDeviceRawIndex (unsigned int id)
+{
+	if ((int) id>= GetNumDevices()) return -1;
+	return videoInput::getDeviceRawIndex(id);
 }

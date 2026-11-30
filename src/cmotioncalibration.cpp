@@ -108,8 +108,14 @@ bool CMotionCalibration::InitMotionCalibration()
 		//
 		// Calibration X dialogue
 		//
-		m_pDialog = new WMotionCalibrationX(NULL);
-		m_state = WAITING_X;
+		{
+			// OpenViacam (review before R1): the camera thread must not see
+			// WAITING_X before the dialogue exists.
+			wxDialog* dlg = new WMotionCalibrationX(NULL);
+			wxCriticalSectionLocker lock(m_stateLock);
+			m_pDialog = dlg;
+			m_state = WAITING_X;
+		}
 
 		// Show. The dialogue is closed form ComputeMotionRange
 		m_pDialog->ShowModal();
@@ -117,7 +123,12 @@ bool CMotionCalibration::InitMotionCalibration()
 		// close box). Then stop the calibration before the dialogue is
 		// destroyed, so that ComputeMotionRange (camera thread) does not use
 		// it. Before, the loop also started the calibration again.
-		if (m_state != ABORTING && m_state != BEFORE_WAITING_Y) m_state = FINISHED;
+		// OpenViacam (review before R1): under the lock, so that the camera
+		// thread cannot change m_state between the test and the change.
+		{
+			wxCriticalSectionLocker lock(m_stateLock);
+			if (m_state != ABORTING && m_state != BEFORE_WAITING_Y) m_state = FINISHED;
+		}
 		assert (m_state == ABORTING || m_state == BEFORE_WAITING_Y || m_state == FINISHED);
 
 		// Close dialogue
@@ -129,13 +140,21 @@ bool CMotionCalibration::InitMotionCalibration()
 		//
 		if (m_state == BEFORE_WAITING_Y) {
 			assert (m_pDialog == NULL);
-			m_pDialog = new WMotionCalibrationY(NULL);
-			m_state = WAITING_Y;
+			{
+				// OpenViacam (review before R1): as above.
+				wxDialog* dlg = new WMotionCalibrationY(NULL);
+				wxCriticalSectionLocker lock(m_stateLock);
+				m_pDialog = dlg;
+				m_state = WAITING_Y;
+			}
 
 			// Show. The dialogue is closed form ComputeMotionRange
 			m_pDialog->ShowModal();
-			// OpenViacam (Q9): as above.
-			if (m_state != ABORTING && m_state != CONFIRMATION) m_state = FINISHED;
+			// OpenViacam (Q9): as above. (Review before R1: under the lock.)
+			{
+				wxCriticalSectionLocker lock(m_stateLock);
+				if (m_state != ABORTING && m_state != CONFIRMATION) m_state = FINISHED;
+			}
 			assert (m_state == ABORTING || m_state == CONFIRMATION || m_state == FINISHED);
 
 			// Close dialogue
@@ -210,6 +229,9 @@ bool CMotionCalibration::InitMotionCalibration()
 
 void CMotionCalibration::ComputeMotionRange (float vx, float vy, bool warnFaceNotDetected)
 {
+	// OpenViacam (review before R1): see m_stateLock. This function only
+	// computes and posts events, so it does not wait while it holds the lock.
+	wxCriticalSectionLocker lock(m_stateLock);
 	switch (m_state)
 	{
 		case WAITING_X:

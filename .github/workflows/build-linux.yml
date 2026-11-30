@@ -62,5 +62,9 @@ jobs:
           echo "Translation files: $count"
           test "$count" -eq "$(ls po/*.po | wc -l)"
           # The build must not change any file that Git tracks.
+          # In the container, the checkout belongs to another user, so Git
+          # refuses it ("dubious ownership"). The checkout action allows it
+          # only in its own temporary settings, so allow it here too.
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
           git status --short
           test -z "$(git status --porcelain)"
