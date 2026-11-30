@@ -1,0 +1,16 @@
+name: An idea or a request
+description: Something that would make OpenViacam better for you or for the people you help.
+labels: ["idea"]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you need?
+      description: Describe the need first, then your idea for a solution, if you have one.
+    validations:
+      required: true
+  - type: textarea
+    id: who
+    attributes:
+      label: Who does it help?
+      description: For example, you, a person that you care for, or users with a specific kind of movement.

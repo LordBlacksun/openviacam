@@ -1,0 +1,44 @@
+# Contributing to OpenViacam
+
+Thank you for your help. OpenViacam is for people who cannot use a normal mouse.
+Every decision starts from what those users need.
+
+## The most useful help
+
+1. **Test it, if you use a head mouse.** Tell us what works and what does not:
+   your camera, your system, how you move, and how you click. You do not need
+   technical words.
+2. **Report problems.** Use the issue forms. A short video or a log helps a lot.
+3. **Help with setup.** Carers and therapists often install the software. If a
+   step is hard for you, that is a fault, and we want to know.
+4. **Translate.** The original program has many translations in `po/`.
+5. **Code.** See below.
+
+## Code
+
+- The branch `develop` is the integration branch. Make a branch from `develop` and
+  open a pull request back to `develop`.
+- The branch `main` holds releases only. `develop` goes into `main` at a release.
+- The branch `master` is the original eViacam code. Never change it.
+- Keep a pull request small and about one subject.
+- Say in the pull request how you tested the change. If you did not test it on a
+  real camera, say so.
+- Do not change the behaviour of the pointer or the clicks without a reason that
+  comes from a user. Users learn the feel of the pointer, and a change can make the
+  software harder to use for them.
+
+## Licence of contributions
+
+OpenViacam is licensed under GPL-3.0-or-later. When you send a contribution, you agree
+that it is licensed under the same terms. Keep all existing copyright lines. If you
+change a file, you may add your own copyright line.
+
+## Conduct
+
+Be kind and patient. Many people here have a disability, and some use slow input
+methods. A short reply can take a long time to type. Give people time, and do not
+make fun of anyone.
+
+## Security
+
+Do not report a security problem in a public issue. See [SECURITY.md](SECURITY.md).

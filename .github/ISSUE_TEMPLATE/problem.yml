@@ -1,0 +1,40 @@
+name: Something does not work
+description: Tell us about a problem. You do not need technical words.
+labels: ["problem"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Your system
+      placeholder: "Windows 11, 64-bit"
+    validations:
+      required: true
+  - type: input
+    id: camera
+    attributes:
+      label: Your camera
+      placeholder: "Logitech C920, or the camera built into the laptop"
+  - type: input
+    id: version
+    attributes:
+      label: OpenViacam version
+      description: Open "About" in the program. If you do not know, leave it empty.
+  - type: textarea
+    id: use
+    attributes:
+      label: How do you use it? (optional)
+      description: >
+        For example: how you move your head, how you click, or if you have
+        involuntary movement. This helps us to make the tracking better for you.
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: A screenshot, a short video, or a log file helps a lot.
