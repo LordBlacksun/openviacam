@@ -244,3 +244,20 @@ The maintainer accepted the recommendations.
    possible.
 
 Q24 to Q27 are still open.
+
+## D18. Q24 to Q27: no change (2026-12-01)
+
+The maintainer accepted the recommendations. Each one is "no change", because
+Part A changes as little as possible and each effect is small.
+
+1. **Q24:** a GitHub rate limit gives the general error message of the update
+   check. The check runs only at start (when the user turned it on) and from the
+   menu, so a rate limit is unlikely.
+2. **Q25:** a per-user install and an install for all users can be on one PC at
+   the same time. If a tester meets this, write it in the release notes.
+3. **Q26:** when the user closes a check from the menu before the answer comes,
+   the window can stop for up to 20 seconds. This occurs only with a slow network.
+4. **Q27:** each check from the menu keeps one closed dialog in memory until exit.
+
+All questions from the review before R1 (Q23 to Q28) are now decided (D16, D17,
+D18).

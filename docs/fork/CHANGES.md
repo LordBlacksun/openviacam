@@ -81,3 +81,4 @@ this repository.
 | 2026-11-30 | Review before R1: the Windows CI checks that `vcpkg.json`, `CMakeLists.txt` and `configure.ac` have the same version, and that there is one language folder for each `.po` file. | `.github/workflows/build-windows.yml` |
 | 2026-11-30 | Review before R1: the Linux CI allows Git to use the checkout in the container (`safe.directory`). Before, the last check stopped with "dubious ownership", after a build that passed. | `.github/workflows/build-linux.yml` |
 | 2026-12-01 | Decisions D16 (how R1 is published) and D17 (Q21 and Q28: no change), and the T3 checklist for R1. No original file changed. | `docs/fork/DECISIONS.md`, `docs/fork/PLAN.md`, `docs/fork/TEST-T3.md` (new) |
+| 2026-12-01 | Decision D18 (Q24 to Q27: no change). No original file changed. | `docs/fork/DECISIONS.md`, `docs/fork/PLAN.md` |
