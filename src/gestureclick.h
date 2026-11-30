@@ -84,28 +84,28 @@ public:
 	EAction GetActionLeft() const {	return m_actionLeft; }
 	void SetActionLeft(EAction action) {
 		assert (GetPossibleActionsCount()> action);
-		if (GetPossibleActionsCount()<= action) action= DISABLE;
+		if (action< 0 || GetPossibleActionsCount()<= action) action= DISABLE;
 		m_actionLeft = action; 
 	}
 
 	EAction GetActionRight() const { return m_actionRight; }
 	void SetActionRight(EAction action) {
 		assert (GetPossibleActionsCount()> action);
-		if (GetPossibleActionsCount()<= action) action= DISABLE;
+		if (action< 0 || GetPossibleActionsCount()<= action) action= DISABLE;
 		m_actionRight = action; 
 	}
 
 	EAction GetActionTop() const { return m_actionTop; }
 	void SetActionTop(EAction action) {
 		assert (GetPossibleActionsCount()> action);
-		if (GetPossibleActionsCount()<= action) action= DISABLE;
+		if (action< 0 || GetPossibleActionsCount()<= action) action= DISABLE;
 		m_actionTop = action; 
 	}
 
 	EAction GetActionBottom() const { return m_actionBottom; }
 	void SetActionBottom(EAction action) {
 		assert (GetPossibleActionsCount()> action);
-		if (GetPossibleActionsCount()<= action) action= DISABLE;
+		if (action< 0 || GetPossibleActionsCount()<= action) action= DISABLE;
 		m_actionBottom = action; 
 	}
 

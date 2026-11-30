@@ -60,6 +60,7 @@ void SLOG_DECLSPEC slog_write (slog_priority_t prio, const char* fmt, ...)
 	va_start (ap, fmt);
 
 	if (g_slog_callback) g_slog_callback(prio, fmt, ap);
+	va_end (ap);
 }
 
 static FILE* g_slog_stream_file= NULL;

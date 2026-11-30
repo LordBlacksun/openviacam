@@ -57,6 +57,12 @@ CClickWindowController::CClickWindowController(CViacamController & pViacamContro
 {
 	m_pViacamController= &pViacamController;
 
+	// OpenViacam: InitDefaults reads these before it sets them
+	m_fastMode= false;
+	m_design= NORMAL;
+	m_location= FLOATING_HORIZONTAL;
+	m_autohide= false;
+
 	// Create text window
 	m_pWindowText= new CClickWindowText (NULL, CLICK_WINDOW_TEXT);
 	m_pWindowText->SetController (*this);	

@@ -31,6 +31,7 @@
 
 CPointerAction::CPointerAction() 
 : m_enabled(false)
+, m_clickMode(NONE) // OpenViacam: InitDefaults reads it before it is set
 {
 	m_pClickSound= new wxSound (eviacam::GetDataDir() + _T("/click.wav"));
 	m_pLeftUpClickSound= new wxSound (eviacam::GetDataDir() + _T("/click2.wav"));

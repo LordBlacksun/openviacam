@@ -127,7 +127,10 @@ CMouseControl::~CMouseControl()
 void CMouseControl::GetScreenSize()
 {
 #if defined(WIN32)
+	// OpenViacam: EnumDisplaySettings needs dmSize and dmDriverExtra to be set
 	DEVMODE devMode;
+	memset (&devMode, 0, sizeof(devMode));
+	devMode.dmSize= sizeof(devMode);
 	// Get screen size. TODO: test with multiple displays
 	BOOL retval= EnumDisplaySettings(NULL, ENUM_CURRENT_SETTINGS, &devMode);
 	if (!retval) { exit (-1); }

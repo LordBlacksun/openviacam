@@ -418,7 +418,7 @@ void CVisionPipeline::SetThreadPeriod (int value)
 			m_threadPeriod= LOWEST;
 			break;
 		case LOW:
-			m_threadPeriod= LOWEST;
+			m_threadPeriod= LOW;
 			break;
 		case HIGH:
 			m_threadPeriod= HIGH;
