@@ -68,12 +68,18 @@ maintainer's T3 test (see the plan).
 ### State
 
 Public repository `LordBlacksun/openviacam`, GPL-3.0-or-later. `develop` holds A1
-to A5, A7, B0 and B1, and this entry; it was pushed at close. `main` is `b2b297f`;
-`master` is upstream `a4032ed`. CI is green on `2fde37a` and on the A7 branch; the
-run for the final commit starts with the push. The local work branches and
-worktrees of this session (`claude/a2-ci`, `a3`, `a4`, `a5`, `a7`, `b0`, `b1`,
-`close-docs`) are merged into `develop` and stay until the maintainer says to
-remove them; so do the remote branches `claude/a1-cmake` and `claude/a7-installer`.
+to A5, A7, B0, B1, D11 and this entry; it was pushed at close. `main` is
+`b2b297f`; `master` is upstream `a4032ed`. At the maintainer's word, all work
+branches and worktrees of this session were removed after their work was in
+`develop`, and so were the remote branches `claude/a1-cmake` and
+`claude/a7-installer`. The repository now has only the branches `develop`, `main`
+and `master`, and one worktree.
+
+**After the entry (2026-11-30, 12:06 to 12:15).** D11 (how the software reaches
+users: Inno for Part A, `winget` at R2, Velopack for Part B, the Microsoft Store
+only after a test at the UAC prompt) was committed as `b1023ba` and pushed. CI on
+`b1023ba`: Rust green on Windows and Ubuntu. The merged branches and worktrees
+were removed (each was checked first: no uncommitted work, fully merged).
 
 ### Brief
 
@@ -94,11 +100,12 @@ preview release.
 - The wxWidgets catalog for standard buttons (A4 follow-up).
 - A6 (camera list), A8 (Linux build in CI), release R1, then SignPath signing.
 - More face images for the bench, and recorded videos of real movement.
-- Cleanup of the merged branches and worktrees, on the maintainer's word.
+- D11: the Microsoft Store test (can a packaged head mouse use the pointer at a
+  UAC prompt?) before any Store release.
 
 slug: viacam
-hash: the commit that adds this entry (on top of 38a76eb)
-signed: Claude Opus 5.5 (closer, lead, A2, A3, A5, A7) · Claude Sonnet 5.5 (A4, B0, B1)
+hash: the commits that add and complete this entry (2df93dd, and the commit on top of b1023ba)
+signed: Claude Opus 5.5 (closer, lead, A2, A3, A5, A7, D11) · Claude Sonnet 5.5 (A4, B0, B1)
 
 ## 2026-11-30T09:25:55+01:00 — start of the fork, step A1, and the project documents
 
