@@ -157,3 +157,10 @@ add_custom_command(TARGET eviacam POST_BUILD
     COMMENT "Copy run-time data next to eviacam.exe"
     VERBATIM
 )
+
+# ------------------------------------------------------------- test bench
+# Optional command-line tools to measure the tracker (plan step B0).
+option(OV_BUILD_TOOLS "Build the test bench tools (tools/bench)" OFF)
+if(OV_BUILD_TOOLS)
+    add_subdirectory(tools/bench)
+endif()
