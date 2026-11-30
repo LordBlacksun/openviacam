@@ -43,6 +43,10 @@ About 34,000 lines of C++ (C++98 style), with a wxWidgets user interface.
 | A4 | Fix the camera list: stable device IDs, virtual cameras. | Two cameras are listed and opened correctly. |
 | A5 | Installer for Windows x64. First public release. | A person who does not build software can install it. |
 
+Status: A1 is done (2026-11-30). It builds, and the maintainer moved the pointer
+with a real webcam. A finding from that test: the first run must show clearly how
+to click (dwell click: keep the pointer still). A2 is next.
+
 ## Part B: new software (Rust)
 
 | Step | Work | Done when |

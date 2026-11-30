@@ -75,3 +75,21 @@ original code (for example the autostart code) works without change.
 | OpenCV | 5.1.0 (2026-11-06) | 4.14.0 | vcpkg has no OpenCV 5 port yet. | vcpkg publishes an `opencv5` port. Then the build moves to it. |
 | wxWidgets | 3.3.4 (2026-10-10) | 3.3.3 | The vcpkg port is at 3.3.3. | The vcpkg port reaches 3.3.4 or later. |
 | CMake | 4.5.1 (2026-11-19) | 4.3.1 | The version inside Visual Studio Build Tools 2026. | Visual Studio updates it, or CI pins a newer one. |
+
+## D8. Pull requests are for outside contributors (2026-11-30)
+
+The maintainer's own work does not use pull requests. It goes from a work branch
+into `develop` by fast-forward, when the maintainer says so. Outside contributors
+open a pull request to `develop`, as D6 and `CONTRIBUTING.md` say.
+
+The maintainer's words: "the PRs are only for people who want to contribute."
+
+Pull request #1 (step A1) was open before this decision. It stays as it is.
+
+## D9. Simple documents in Simplified Technical English (2026-11-30)
+
+All documents are very simple and use ASD-STE100 Simplified Technical English:
+the README, the contributing guide, the plan, the decisions and the user help.
+
+Reasons: many readers do not have English as their first language, and some are
+carers or therapists, not software people. Short, clear sentences help them all.
