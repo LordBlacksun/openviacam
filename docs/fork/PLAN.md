@@ -74,7 +74,7 @@ Part A changes as little as possible. Each change goes into `CHANGES.md`.
 | A5 | First run: explain the click. Change the text of the first-run wizard so that it says how the dwell click works (keep the pointer still), and where the click bar is. Text only. | A person who never used the program clicks a button in the first minute, with no help. | T3, then T4 | Built (2026-11-30). Not tested. |
 | A6 | Camera list: stable device IDs, and virtual cameras (for example OBS). | Two cameras are listed and opened correctly. The choice is the same after a restart. | T3 (the OBS virtual camera can be the second camera) | Built (2026-11-30). A test program with the camera library listed two cameras on the maintainer's PC, a webcam and the OBS virtual camera, each with a stable ID, and read a frame from each. Not tested in the program (T3): select the second camera, restart, and check that it is the same camera. |
 | A7 | Installer for Windows x64 (Inno Setup, see Q3), made by CI. Start menu entry, uninstall, optional start with Windows. | A person who does not build software installs it, uses it and removes it. | T3, then T4 | Built in CI (2026-11-30): a 10.2 MB setup file, not signed yet. Not tested (T3). |
-| A8 | Linux: the original Autotools build in CI on the current Ubuntu. Fix only what stops the build. | CI is green for Linux. | T1 | Built (2026-11-30): the full build passes in an Ubuntu 26.10 container on the maintainer's PC (the program and 18 translation files; no tracked file changes). Not yet: the CI run on GitHub. |
+| A8 | Linux: the original Autotools build in CI on the current Ubuntu. Fix only what stops the build. | CI is green for Linux. | T1 | Built (2026-11-30): the full build passes in an Ubuntu 26.10 container on the maintainer's PC (the program and 18 translation files; no tracked file changes). CI on GitHub green on `develop` (2026-11-30). |
 
 ### Gate P: going public
 
@@ -97,6 +97,8 @@ After A2, A3, A5 and A7, and Gate P:
 
 1. A preview release on GitHub Releases: the installer and a zip file. The page
    says that it is a preview, which tests it passed, and that it is not signed yet.
+   It is a normal release (not marked "pre-release"), with a tag of digits and
+   dots only, so that the update check can find it (D16).
 2. Apply to SignPath Foundation for free code signing. Their conditions include
    a public repository, an open-source licence, an automatic build, and an earlier
    release. R1 gives the earlier release.
@@ -218,7 +220,7 @@ of the original program, so the maintainer decides.
 
 | No. | Question | Recommendation |
 |---|---|---|
-| Q23 | The update check asks GitHub for the latest release (`/releases/latest`). GitHub never gives a release that is marked "pre-release" there, and the check reads only a tag of digits and dots (`v2.2.0`). If R1 is a pre-release, or has a tag such as `v2.2.0-preview.1`, no program ever sees it as an update. How do we publish R1? | Publish R1 as a normal release with a numeric tag (for example `v2.2.0`), and say "preview" in its title and notes. |
+| Q23 | The update check asks GitHub for the latest release (`/releases/latest`). GitHub never gives a release that is marked "pre-release" there, and the check reads only a tag of digits and dots (`v2.2.0`). If R1 is a pre-release, or has a tag such as `v2.2.0-preview.1`, no program ever sees it as an update. How do we publish R1? | **Decided 2026-12-01: a normal release with a numeric tag** (D16), for example `v2.2.0`. Its title and notes say "preview". |
 | Q24 | A GitHub rate limit (status 403) or another status gives the general message "Something bad happened" (`src/checkupdates.cpp`). | No change. The check runs only at the start of the program (when the user turned it on) and from the menu, so a rate limit is unlikely. Part A changes as little as possible. |
 | Q25 | A per-user install and an install for all users can be on one PC at the same time, each with its own uninstall entry (Inno Setup behaviour). | No change. Note it in the release notes if a tester meets it. |
 | Q26 | Original program: when the update check ends before its thread, it waits for the thread (`wxThread::This()->Sleep(1)` in a loop; `This()` is NULL on the main thread, but `Sleep` is static, so in practice this works). This occurs when the user closes the dialog of a check from the menu before the answer comes: then the window does not respond until the check ends, up to 20 seconds (two network timeouts of 10 seconds; `src/checkupdates.cpp`, `src/wviacam.cpp`). | No change. It occurs only with a slow network, and only after the user starts a check and closes it at once. |

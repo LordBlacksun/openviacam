@@ -220,3 +220,14 @@ changed no file in Git.
 
 **This ends when** OpenViacam stops support for Ubuntu 24.04 LTS and Debian 12.
 Then use the oldest gettext of the Linux releases that are still supported.
+
+## D16. R1 is a normal release with a numeric tag (2026-12-01)
+
+R1 goes on GitHub Releases as a normal release, not marked "pre-release". Its
+tag has digits and dots only, for example `v2.2.0`. Its title and notes say that
+it is a preview.
+
+Reason: the update check (A3) asks GitHub for the latest release
+(`/releases/latest`). GitHub never gives a pre-release there, and the check
+reads only a tag of digits and dots. A pre-release, or a tag such as
+`v2.2.0-preview.1`, is never shown to users as an update (Q23).
