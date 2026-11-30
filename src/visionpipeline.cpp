@@ -33,6 +33,7 @@
 #include <math.h>
 #include <wx/msgdlg.h>
 #include <wx/stdpaths.h>
+#include <wx/app.h> // OpenViacam (Q10): wxTheApp->CallAfter
 
 // Constants
 #define DEFAULT_TRACK_AREA_WIDTH_PERCENT 0.50f
@@ -68,6 +69,7 @@ CVisionPipeline::CVisionPipeline (wxThreadKind kind)
 // is not used at all.
 , m_condition(m_mutex)
 , m_faceLocationStatus(0) // 0 -> not available, 1 -> available
+, m_trackerFailed(false) // OpenViacam (Q10)
 {
 	InitDefaults();
 
@@ -143,10 +145,15 @@ wxThread::ExitCode CVisionPipeline::Entry( )
 		unsigned long now = CTimeUtil::GetMiliCount();
 		if (now - ts1>= (unsigned long) m_threadPeriod) {
 			ts1 = CTimeUtil::GetMiliCount();
-			if (m_imgPrev.empty()) continue;
-			m_imageCopyMutex.Enter();
-			m_imgPrev.copyTo(m_imgThread);
-			m_imageCopyMutex.Leave();
+			// OpenViacam (Q16): look at the image and copy it under the lock.
+			// The camera thread writes m_imgPrev.
+			bool haveImage;
+			{
+				wxCriticalSectionLocker lock(m_imageCopyMutex);
+				haveImage = !m_imgPrev.empty();
+				if (haveImage) m_imgPrev.copyTo(m_imgThread);
+			}
+			if (!haveImage) continue;
 
 			ComputeFaceTrackArea(m_imgThread);
 		}
@@ -167,6 +174,9 @@ void CVisionPipeline::ComputeFaceTrackArea (const cv::Mat& image)
 		cv::Size(65, 65));
 	
 	if (faces.size()> 0) {
+		// OpenViacam (Q16): the camera thread reads these values. Write them
+		// under the lock.
+		wxCriticalSectionLocker lock(m_imageCopyMutex);
 		m_faceLocation = faces[0];
 		m_faceLocationStatus = 1;
 
@@ -330,22 +340,31 @@ void CVisionPipeline::NewTracker(cv::Mat &image, float &xVel, float &yVel)
 
 bool CVisionPipeline::ProcessImage (cv::Mat& image, float& xVel, float& yVel)
 {
+	// OpenViacam (Q10): after an error, the tracker stays stopped.
+	if (m_trackerFailed) {
+		xVel = yVel = 0;
+		return false;
+	}
+
 	try {
 		cv::cvtColor(image, m_imgCurr, cv::COLOR_BGR2GRAY);
-		
-		// Initialize on first frame
-		if (m_imgPrev.empty()) {
-			m_imgCurr.copyTo(m_imgPrev);
+
+		{
+			// OpenViacam (Q16): take the lock before the first frame is copied
+			// too. The locker also releases the lock when an exception occurs.
+			// TODO: fine grained synchronization
+			wxCriticalSectionLocker lock(m_imageCopyMutex);
+
+			// Initialize on first frame
+			if (m_imgPrev.empty()) {
+				m_imgCurr.copyTo(m_imgPrev);
+			}
+
+			NewTracker(image, xVel, yVel);
+
+			// Store current image as previous
+			cv::swap(m_imgPrev, m_imgCurr);
 		}
-		
-		// TODO: fine grained synchronization
-		m_imageCopyMutex.Enter();
-
-		NewTracker(image, xVel, yVel);
-
-		// Store current image as previous
-		cv::swap(m_imgPrev, m_imgCurr);
-		m_imageCopyMutex.Leave();
 
 		// Notifies face detection thread when needed
 		if (m_trackFace) {
@@ -359,8 +378,19 @@ bool CVisionPipeline::ProcessImage (cv::Mat& image, float& xVel, float& yVel)
 			return true;
 	}
 	catch (const std::exception& e) {
+		// OpenViacam (Q10): before, the program ended here at once, with no
+		// message, and the user lost the pointer with no warning. Now the
+		// error goes to the log, the tracker stops, and the user gets a
+		// message (on the GUI thread, because this is the camera thread).
 		SLOG_ERR("Exception: %s\n", e.what());
-		exit(1);
+		m_trackerFailed = true;
+		xVel = yVel = 0;
+		if (wxTheApp) {
+			wxTheApp->CallAfter([] {
+				wxMessageBox(_("The motion tracker stopped because of an error. The pointer does not move now. Restart eViacam."),
+					_T("Enable Viacam"), wxICON_ERROR | wxOK);
+			});
+		}
 	}
 
 	return false;
@@ -493,7 +523,11 @@ void CVisionPipeline::ReadProfileData(wxConfigBase* pConfObj)
 	pConfObj->Read (_T("threadPeriod"), &threadPeriod);
 	
 	SetThreadPeriod(threadPeriod);
-	
+
+	// OpenViacam (Q17): a negative value became a very long wait. Use the
+	// default value.
+	if (locateFaceTimeout < 0) locateFaceTimeout = DEFAULT_FACE_DETECTION_TIMEOUT;
+
 	m_trackArea.SetSize ((float) width, (float)height);
 	m_waitTime.SetWaitTimeMs(locateFaceTimeout);
 

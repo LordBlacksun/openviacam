@@ -26,6 +26,11 @@
 //! The C++ behaviour is the reference, also where it looks wrong. Each such
 //! place has a comment that starts with `ODD:`.
 //!
+//! Exception (decision D14 in `docs/fork/DECISIONS.md`): the tolerance is
+//! for the distance from the place where the countdown started, not for the
+//! movement of one frame (Q20). Each place that is different has a comment
+//! that starts with `Q20 (D14)`.
+//!
 //! Time is an input. Every call that needs the time gets `now_ms`, a
 //! millisecond counter that the caller reads from its own clock. The counter
 //! is a `u32` that wraps, like `GetTickCount` on Windows. This crate never
@@ -139,12 +144,12 @@ impl Countdown {
 
     /// Percentage that passed, 0 to 100.
     ///
-    /// ODD: with a wait time of 0 and an elapsed time of 0, the C++ code
-    /// divides 0 by 0 and converts the NaN to an int. That is not defined in
-    /// C++. This port gives 0.
+    /// Q22 (D14): with a wait time of 0 the result is 100. Before, the C++
+    /// code divided 0 by 0 here (not defined in C++). The C++ code now has
+    /// the same guard.
     fn percentage_passed(&self, now_ms: u32) -> i32 {
         let elapsed = self.elapsed(now_ms);
-        if elapsed > self.wait_ms {
+        if elapsed > self.wait_ms || self.wait_ms == 0 {
             return 100;
         }
         // C++: (int) (100.0f * (float) elapsed / (float) wait). The cast
@@ -159,10 +164,15 @@ pub struct DwellClick {
     enabled: bool,
     consecutive_clicks_allowed: bool,
     visual_alerts_enabled: bool,
-    /// Largest movement of one frame, in pixels, that still counts as
-    /// still.
-    tolerance_area: f32,
+    /// Largest distance, in pixels, from the place where the countdown
+    /// started that still counts as still (Q20, D14).
+    tolerance_area: u32,
     countdown: Countdown,
+    /// Pointer movement since the countdown started, in pixels. It is set
+    /// to 0 at each restart, so its length is at most the tolerance (8)
+    /// before a frame adds to it.
+    drift_x: i64,
+    drift_y: i64,
 }
 
 impl DwellClick {
@@ -175,8 +185,10 @@ impl DwellClick {
             enabled: false,
             consecutive_clicks_allowed: false,
             visual_alerts_enabled: true,
-            tolerance_area: 3.0,
+            tolerance_area: 3,
             countdown: Countdown::new(1000, now_ms),
+            drift_x: 0,
+            drift_y: 0,
         }
     }
 
@@ -196,10 +208,13 @@ impl DwellClick {
         }
     }
 
-    /// Reset the countdown. The caller must also hide the progress
+    /// Reset the countdown. The current pointer position becomes the place
+    /// where the countdown starts. The caller must also hide the progress
     /// indicator (the C++ code does that here).
     pub fn reset(&mut self, now_ms: u32) {
         self.countdown.reset(now_ms);
+        self.drift_x = 0;
+        self.drift_y = 0;
     }
 
     /// True if the click repeats while the pointer stays still.
@@ -237,12 +252,12 @@ impl DwellClick {
 
     /// Tolerance in pixels (0 to 8).
     pub fn tolerance_area(&self) -> u32 {
-        self.tolerance_area as u32
+        self.tolerance_area
     }
 
     /// Set the tolerance in pixels. A value above 8 is set to 8.
     pub fn set_tolerance_area(&mut self, value: u32) {
-        self.tolerance_area = value.min(8) as f32;
+        self.tolerance_area = value.min(8);
     }
 
     /// Process the motion of one frame (`CDwellClick::ProcessMotion`).
@@ -260,22 +275,24 @@ impl DwellClick {
     /// How it works:
     ///
     /// 1. If dwell click is off, nothing happens.
-    /// 2. If the movement of this frame is longer than the tolerance, the
-    ///    countdown restarts.
+    /// 2. If the pointer is farther than the tolerance from the place where
+    ///    the countdown started, the countdown restarts at the current
+    ///    place.
     /// 3. Otherwise the pointer is still. If `get_action` gives
     ///    [`MouseCommand::NoClick`], the countdown restarts.
     /// 4. Otherwise, when the countdown has expired, the command is sent
     ///    once. With consecutive clicks on, the countdown then restarts. With
-    ///    them off, it stays expired until the pointer moves.
+    ///    them off, it stays expired until the pointer moves out of the
+    ///    tolerance area.
     ///
-    /// ODD: the tolerance is compared with the movement of one frame, not
-    /// with the distance from the place where the countdown started (the
-    /// C++ code has a TODO for this). A slow drift of 2 pixels each frame
-    /// never restarts the countdown, and the pointer can leave the area by
-    /// far before the click.
+    /// Q20 (D14): this is different from the C++ code. The C++ code
+    /// compares the tolerance with the movement of one frame (it has a TODO
+    /// for this). There, a slow drift of 2 pixels each frame never restarts
+    /// the countdown, and the click comes far from where the pointer
+    /// stopped. Part A keeps the C++ behaviour.
     ///
-    /// ODD: the comparison is strict. A movement equal to the tolerance
-    /// counts as still. A tolerance of 0 allows only a movement of 0.
+    /// ODD: the comparison is strict. A distance equal to the tolerance
+    /// counts as still. A tolerance of 0 allows only a distance of 0.
     pub fn process_motion(
         &mut self,
         now_ms: u32,
@@ -292,17 +309,23 @@ impl DwellClick {
             return none(alert);
         }
 
-        // C++: sqrtf((float)(dxPix * dxPix + dyPix * dyPix)). The sum is an
-        // int sum. This port uses 64 bits so it cannot overflow.
-        let sum = i64::from(dx_pix) * i64::from(dx_pix) + i64::from(dy_pix) * i64::from(dy_pix);
-        let despl = (sum as f32).sqrt();
+        // Q20 (D14): add this frame to the movement since the countdown
+        // started. The C++ code used only this frame. The drift is at most 8
+        // before the add, so i64 holds it.
+        self.drift_x += i64::from(dx_pix);
+        self.drift_y += i64::from(dy_pix);
 
-        if despl > self.tolerance_area {
+        // C++: sqrtf(dx * dx + dy * dy) > tolerance. The tolerance is a
+        // whole number, so `length > t` is the same as `dx² + dy² > t²`.
+        // i128 holds the squares of any i64 drift here with no overflow.
+        let sq = |v: i64| i128::from(v) * i128::from(v);
+        let tolerance = i128::from(self.tolerance_area);
+        if sq(self.drift_x) + sq(self.drift_y) > tolerance * tolerance {
             // The pointer is moving.
             if self.visual_alerts_enabled {
                 alert.end = true;
             }
-            self.countdown.reset(now_ms);
+            self.reset(now_ms);
             return none(alert);
         }
 
@@ -316,7 +339,7 @@ impl DwellClick {
             if self.visual_alerts_enabled {
                 alert.end = true;
             }
-            self.countdown.reset(now_ms);
+            self.reset(now_ms);
             return none(alert);
         }
 
@@ -325,7 +348,7 @@ impl DwellClick {
                 alert.end = true;
             }
             if self.consecutive_clicks_allowed {
-                self.countdown.reset(now_ms);
+                self.reset(now_ms);
             }
             return DwellOutput {
                 command: action,
@@ -447,16 +470,69 @@ mod tests {
     }
 
     #[test]
-    fn slow_drift_does_not_reset() {
-        // ODD: the tolerance is for one frame, not for the distance from
-        // the start. A drift of 2 pixels each frame never resets.
-        // 12 frames of 100 ms: the pointer moved 24 pixels, and the click
-        // still comes at t = 1100.
+    fn slow_drift_resets_when_it_leaves_the_area() {
+        // Q20 (D14): the tolerance is for the distance from the place where
+        // the countdown started. A drift of 2 pixels each frame is 4 pixels
+        // after two frames, more than 3, so the countdown restarts at
+        // t = 200, 400, ... 3000. No click while the drift continues.
+        let mut d = on();
+        for t in (100..=3000).step_by(100) {
+            assert_eq!(step(&mut d, t, 2, 0), MouseCommand::NoClick, "t = {t}");
+        }
+        // The pointer stops. The last restart was at t = 3000.
+        assert_eq!(still(&mut d, 4000), MouseCommand::NoClick);
+        assert_eq!(still(&mut d, 4100), MouseCommand::LeftClick);
+    }
+
+    #[test]
+    fn small_moves_add_up_from_the_start_place() {
+        // Q20 (D14): three moves of (1, 0) are 3 pixels from the start: not
+        // more than 3, so still. The fourth is 4 pixels: the countdown
+        // restarts at t = 400. The click comes at t = 1500, not at 1100.
+        let mut d = on();
+        for t in [100, 200, 300] {
+            assert_eq!(step(&mut d, t, 1, 0), MouseCommand::NoClick);
+        }
+        assert_eq!(step(&mut d, 400, 1, 0), MouseCommand::NoClick);
+        assert_eq!(still(&mut d, 1100), MouseCommand::NoClick);
+        assert_eq!(still(&mut d, 1400), MouseCommand::NoClick);
+        assert_eq!(still(&mut d, 1500), MouseCommand::LeftClick);
+    }
+
+    #[test]
+    fn moves_that_come_back_keep_the_countdown() {
+        // Q20 (D14): the distance counts, not the length of the path. Moves
+        // of (2, 0) and (-2, 0) stay within 2 pixels of the start, so the
+        // click comes at t = 1100.
         let mut d = on();
         for t in (100..=1000).step_by(100) {
-            assert_eq!(step(&mut d, t, 2, 0), MouseCommand::NoClick);
+            let dx = if (t / 100) % 2 == 1 { 2 } else { -2 };
+            assert_eq!(step(&mut d, t, dx, 0), MouseCommand::NoClick, "t = {t}");
         }
         assert_eq!(step(&mut d, 1100, 2, 0), MouseCommand::LeftClick);
+    }
+
+    #[test]
+    fn a_restart_moves_the_start_place() {
+        // Q20 (D14): after a restart, the distance counts from the new
+        // place. Move (5, 0) at t = 100: restart. Then (2, 0) and (1, 0):
+        // 3 pixels from the new place, so still. Click at t = 1200.
+        let mut d = on();
+        assert_eq!(step(&mut d, 100, 5, 0), MouseCommand::NoClick);
+        assert_eq!(step(&mut d, 200, 2, 0), MouseCommand::NoClick);
+        assert_eq!(step(&mut d, 300, 1, 0), MouseCommand::NoClick);
+        assert_eq!(still(&mut d, 1100), MouseCommand::NoClick);
+        assert_eq!(still(&mut d, 1200), MouseCommand::LeftClick);
+    }
+
+    #[test]
+    fn very_large_movement_does_not_overflow() {
+        // The squared length of (i32::MIN, i32::MIN) is 2^63, more than
+        // i64::MAX. It must count as a movement, not overflow.
+        let mut d = on();
+        assert_eq!(step(&mut d, 100, i32::MIN, i32::MIN), MouseCommand::NoClick);
+        assert_eq!(still(&mut d, 1100), MouseCommand::NoClick);
+        assert_eq!(still(&mut d, 1200), MouseCommand::LeftClick);
     }
 
     #[test]
@@ -585,12 +661,13 @@ mod tests {
     }
 
     #[test]
-    fn dwell_time_zero_progress_is_zero_not_nan() {
-        // ODD: 100 * 0 / 0 is NaN in C++. Here the result is 0.
+    fn dwell_time_zero_progress_is_100() {
+        // Q22 (D14): with a wait time of 0 the progress is 100. Before, the
+        // C++ code divided 0 by 0.
         let mut d = on();
         d.set_dwell_time(0);
         let out = d.process_motion(0, 0, 0, || MouseCommand::LeftClick);
-        assert_eq!(out.alert.progress, Some(0));
+        assert_eq!(out.alert.progress, Some(100));
     }
 
     #[test]

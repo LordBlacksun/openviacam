@@ -95,6 +95,7 @@ private:
 	// Face location detection
 	cv::Rect m_faceLocation;
 	int m_faceLocationStatus; // 0 -> not available, 1 -> available
+	bool m_trackerFailed; // OpenViacam (Q10): true after an error in the tracker
 
 	enum { NUM_CORNERS = 20 };
     std::vector<cv::Point2f> m_corners;

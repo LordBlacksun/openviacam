@@ -113,7 +113,12 @@ bool CMotionCalibration::InitMotionCalibration()
 
 		// Show. The dialogue is closed form ComputeMotionRange
 		m_pDialog->ShowModal();
-		assert (m_state == ABORTING || m_state == BEFORE_WAITING_Y);
+		// OpenViacam (Q9): the user can close the dialogue early (Esc or the
+		// close box). Then stop the calibration before the dialogue is
+		// destroyed, so that ComputeMotionRange (camera thread) does not use
+		// it. Before, the loop also started the calibration again.
+		if (m_state != ABORTING && m_state != BEFORE_WAITING_Y) m_state = FINISHED;
+		assert (m_state == ABORTING || m_state == BEFORE_WAITING_Y || m_state == FINISHED);
 
 		// Close dialogue
 		m_pDialog->Destroy();
@@ -129,7 +134,9 @@ bool CMotionCalibration::InitMotionCalibration()
 
 			// Show. The dialogue is closed form ComputeMotionRange
 			m_pDialog->ShowModal();
-			assert (m_state == ABORTING || m_state == CONFIRMATION);
+			// OpenViacam (Q9): as above.
+			if (m_state != ABORTING && m_state != CONFIRMATION) m_state = FINISHED;
+			assert (m_state == ABORTING || m_state == CONFIRMATION || m_state == FINISHED);
 
 			// Close dialogue
 			m_pDialog->Destroy();

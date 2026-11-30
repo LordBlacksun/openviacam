@@ -174,3 +174,34 @@ Reason: before the first release, `main` shows an old state of the project. With
 
 **This ends when** release R1 goes into `main`. Then the default branch is `main`
 again.
+
+## D14. The questions from the code review, Q8 to Q22 (2026-11-30)
+
+The maintainer accepted the recommendation of each question in the plan.
+
+1. **Fixed in Part A (C++):** Q8, Q9, Q10, Q11, Q12, Q13, Q14, Q15, Q16, Q17 and
+   Q22. Each fix is small. Each has a comment `OpenViacam (Qn)` in the code and a
+   line in `CHANGES.md`.
+2. **Changed in Part B only:** Q20. The Rust dwell click now compares the
+   tolerance with the distance from the place where the countdown started, not
+   with the movement of one frame. Part A keeps the old rule, because its users
+   know how it feels. This is an exception to the rule that the Rust port gives
+   the same results as the C++ code. The places in the port have a comment
+   `Q20 (D14)`.
+3. **Q22 in both:** with a dwell time of 0, the progress is 100%. The C++ code
+   divided 0 by 0 there.
+4. **No change:** Q18 and Q19.
+5. **Still open:** Q21. Ask a user of a head mouse first.
+
+Two findings were different when we checked them again:
+
+- **Q8.** On Windows, the last page of the wizard has no "start with Windows"
+  box. That box is only in the Linux build. The box with the defect is "Enable
+  eViacam at startup" (start with the pointer control on).
+- **Q11.** When a camera read fails, OpenCV 4.14.0 empties the frame, so the
+  capture loop waits. The loop used an old frame with no pause only when the
+  camera was not open. The fix covers both cases.
+
+Reason: the review found these defects, and the recommendations keep Part A
+small. Only the maintainer can test with a real webcam, so each fix is "built,
+not tested" until he does.

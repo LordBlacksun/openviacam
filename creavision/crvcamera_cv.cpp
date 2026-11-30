@@ -113,9 +113,10 @@ CCameraCV::CCameraCV(int cameraId, unsigned int width, int unsigned height, floa
 	m_FrameRate= fr;
 	m_pCvCapture = new cv::VideoCapture();
 
-#if defined(WIN32)
-	VfwCamFpsWorkaround ();
-#endif
+	// OpenViacam (Q15): the program does not call VfwCamFpsWorkaround now. It
+	// wrote a value under HKEY_LOCAL_MACHINE at each start. A user program must
+	// not change machine settings, and without administrator rights the write
+	// failed. The function stays, but nothing calls it.
 }
 
 CCameraCV::~CCameraCV(void)

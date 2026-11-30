@@ -77,9 +77,12 @@ wxThread::ExitCode CCaptureThread::Entry( )
 	{
 		if (TestDestroy()) break;
 		
-		m_pCamera->QueryFrame(frame);
+		// OpenViacam (Q11): also use the result of QueryFrame. When the camera is
+		// not open, QueryFrame returns false and keeps the old frame. Then the
+		// loop used the old frame again with no pause.
+		bool gotFrame = m_pCamera->QueryFrame(frame);
 
-		if (frame.empty()) wxMilliSleep(20); // If no result wait some time to avoid consuming all CPU
+		if (!gotFrame || frame.empty()) wxMilliSleep(20); // If no result wait some time to avoid consuming all CPU
 		else {
 			if (m_pProcessImage) m_pProcessImage->ProcessImage (frame);
 			if (m_pCamWindow) m_pCamWindow->DrawCam (frame);

@@ -64,6 +64,9 @@ int CWaitTime::PercentagePassed() const
 {
 	unsigned long now= CTimeUtil::GetMiliCount();
 	if ((now - m_timeCountMs)> m_waitTimeMs) return 100;
+	// OpenViacam (Q22): with a wait time of 0 the line below divides 0 by 0,
+	// and the conversion of NaN to int is not defined in C++.
+	if (m_waitTimeMs == 0) return 100;
 	float percentage = 100.0f * (float) (now - m_timeCountMs) / (float) m_waitTimeMs;
 	return (int) percentage;
 }

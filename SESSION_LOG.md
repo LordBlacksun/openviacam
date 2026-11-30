@@ -4,6 +4,66 @@
 Do not change or delete old entries: a correction is a new entry. If this log and the
 project board do not agree, the board is correct.*
 
+## 2026-11-30T17:43:42+01:00 — the rulings on Q8 to Q22, and the clean-up
+
+**Context.** The maintainer said to do two open ends of the last entry: the
+rulings on Q8 to Q22 (he accepted each recommendation), and the clean-up of
+branches, worktrees and the local build folder.
+
+**Done.**
+- Clean-up, at the maintainer's word: the merged branches `claude/q6-wrap` (also
+  on GitHub), `claude/fix-program`, `claude/fix-vision`, `claude/tidy` and
+  `claude/questions` and their three worktrees are removed. None had work that
+  was not in `develop`. The local `origin/HEAD` now points to `develop`.
+- The local build folder works again: `cmake --preset windows-x64-release
+  --fresh`. vcpkg took OpenCV and wxWidgets from its cache. Nothing was deleted.
+- D14: fixes in the C++ program for Q8, Q9, Q10, Q11, Q12, Q13, Q14, Q15, Q16,
+  Q17 and Q22. Q20 changed in the Rust port only. Q22 also in the Rust port. No
+  change for Q18 and Q19. Q21 stays open.
+- Two findings were different when they were checked again (see D14): the Q8
+  box is "Enable eViacam at startup", and for Q11 OpenCV 4.14.0 already empties
+  the frame when a read fails (from its source, `VideoCapture::read`).
+- Q10 needed Q16 first: with `exit(1)` removed, an exception would leave the
+  tracker lock locked. The lock is now a scoped `wxCriticalSectionLocker`.
+
+**Verified.**
+- Full local release build of `develop` and of this branch: 73 of 73 steps,
+  exit 0. The only compiler warning (`keyboardcode.cpp`, `_WIN32_WINNT`) is in
+  both builds, so the fixes add no warning.
+- Rust, test first: four new tests failed on the old code (two show the old
+  drift rule, one the old 0% progress, one an `i64` overflow panic), then
+  passed. `cargo test --workspace`: 82 passed (30 dwell, 20, 32). `cargo
+  clippy --all-targets` and `cargo fmt --check` clean.
+
+**Not tested.** No fix ran in front of a person. Each is "built, not tested".
+
+### State
+
+`develop` = `f9843f2` plus the commit with this entry, on branch
+`claude/review-fixes` in worktree `.worktrees/claude-review-fixes`. The local
+build folder works. Only `develop`, `main` and `master` are left as branches.
+
+### Brief
+
+OpenViacam has the maintainer's rulings on the code review: eleven more fixes
+in the C++ program, among them a calibration that could not be cancelled and a
+tracker error that closed the program with no message, and a better dwell rule
+in the Rust port. The old branches are removed and the local build works again.
+Nothing new is tested by a person yet. Next: the maintainer's T3 tests, Q21,
+then A6, A8 and R1.
+
+### Next (open ends)
+
+- The maintainer's T3 tests of A2 to A7, Q6, Q7, the 12 earlier fixes and the
+  fixes of D14. For D14: cancel a motion calibration with Esc; open the wizard
+  two times; use the hotkeys, then close the program; read the last line of the
+  About box.
+- Q21: ask a user of a head mouse.
+
+slug: viacam
+hash: the commit that adds this entry (on top of f9843f2)
+signed: Claude Opus 5.5 (closer, D14 fixes, clean-up)
+
 ## 2026-11-30T13:45:35+01:00 — wrap fixes, a code review with 12 fixes, and the public pages
 
 **Context.** The maintainer asked for the Q6 fix, then for Q7, then for a bug-fixing

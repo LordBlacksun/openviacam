@@ -43,6 +43,10 @@ void WWizardManager::Open(wxWindow* parent)
 
 void WWizardManager::OnWwizardClosed( wxWizardEvent& event )
 {
+	// OpenViacam (Q13): wxWidgets only hides a wizard that is not modal. Destroy
+	// it, or each run keeps one hidden window until exit. Destroy() deletes a
+	// top-level window later, at idle time, so the wizard can end this event.
+	if (m_wizard) m_wizard->Destroy();
 	m_wizard= NULL;
 	event.Skip(true);
 }

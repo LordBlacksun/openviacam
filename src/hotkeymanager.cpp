@@ -143,20 +143,28 @@ HotkeyManager::HotkeyManager() {
 	// Bind hotkey handler
 	#if defined(__WXMSW__)
 		wxWindow* mainWin = wxGetApp().GetController().GetMainWindow();
-		mainWin->Bind(wxEVT_HOTKEY,	[this](wxKeyEvent& e) {	this->HotkeyEventHandler(e); });
+		// OpenViacam (Q12): bind the method, not a lambda, so that the
+		// destructor can unbind it.
+		mainWin->Bind(wxEVT_HOTKEY, &HotkeyManager::HotkeyEventHandler, this);
 	#endif
 }
 
 HotkeyManager::~HotkeyManager() {
+#if defined(__WXMSW__)
+	// OpenViacam (Q12): unregister the hot keys and unbind the handler before
+	// the hot keys are deleted. Before, a hot key message that came after
+	// this point (the main window closes later) called a deleted object.
+	wxWindow* mainWin = wxGetApp().GetController().GetMainWindow();
+	if (mainWin) {
+		ResetHotKeys();
+		mainWin->Unbind(wxEVT_HOTKEY, &HotkeyManager::HotkeyEventHandler, this);
+	}
+#endif
+
 	// free memory
 	for (size_t i= 0; i< m_HotKeys.size(); i++) {
 		delete m_HotKeys[i];
 	}
-
-#if defined(__WXMSW__)
-	// TODO: unbind handler. See:
-	// http://docs.wxwidgets.org/trunk/classwx_evt_handler.html#a2b7df8272075a96daea78cdd799c00da
-#endif
 }
 
 void HotkeyManager::ResetHotKeys() {

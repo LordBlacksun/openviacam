@@ -1786,7 +1786,9 @@ void WizardPage4::OnCheckboxStartupClick( wxCommandEvent& event )
 
 void WizardPage4::OnWizardpageFinalPageChanged( wxWizardEvent& event )
 {
-	m_chkEnabledAtStartup->SetValue(false);
+	// OpenViacam (Q8): show the saved value. Before, the box always showed
+	// "off", but the saved setting did not change.
+	m_chkEnabledAtStartup->SetValue(wxGetApp().GetController().GetEnabledAtStartup());
 	wxGetApp().GetController().SetRunWizardAtStartup (false);
 	event.Skip(false);
 }

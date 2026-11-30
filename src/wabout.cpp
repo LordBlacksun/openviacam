@@ -186,10 +186,10 @@ void WAbout::CreateControls()
 
 	if (thanksFile.Open())
 	{
-		wxString str;
-
-		for ( str = thanksFile.GetFirstLine(); !thanksFile.Eof(); str = thanksFile.GetNextLine() )
-		{	page.Append (str);
+		// OpenViacam (Q14): use the line count. The old loop with Eof() did not
+		// show the last line.
+		for ( size_t i = 0; i < thanksFile.GetLineCount(); i++ )
+		{	page.Append (thanksFile.GetLine(i));
 			page.Append (_T("<br>"));
 		}
 	}
