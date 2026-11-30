@@ -21,6 +21,11 @@
 #include <sys/types.h>
 #include <stdio.h>
 #include <cassert>
+#if defined(WIN32)
+// OpenViacam (A6). Before <windows.h>: its min and max macros break the
+// OpenCV headers that crvcamera_wdm.h includes.
+#include "crvcamera_wdm.h"
+#endif
 
 bool CCameraCV::g_cvInitialized= false;
 int CCameraCV::g_numDevices= 0;
@@ -129,7 +134,15 @@ CCameraCV::~CCameraCV(void)
 bool CCameraCV::DoOpen ()
 {
 	if (m_pCvCapture->isOpened()) return true;	// Already opened
+#if defined(WIN32)
+	// OpenViacam (A6): open with DirectShow. The camera list (CCameraWDM)
+	// comes from DirectShow, so the same number gives the same camera.
+	// DirectShow also has virtual cameras (for example OBS). The default
+	// backend (Media Foundation) has a different order and no such cameras.
+	m_pCvCapture->open(m_Id, cv::CAP_DSHOW);
+#else
 	m_pCvCapture->open(m_Id);
+#endif
 	if (!m_pCvCapture->isOpened()) return false;
 	
 	// Try to set capture parameters although not always works
@@ -171,6 +184,17 @@ int CCameraCV::GetNumDevices()
 	if (!g_cvInitialized) {		
 		g_cvInitialized= true; 
 
+#if defined(WIN32)
+		// OpenViacam (A6): count the cameras from the DirectShow list. The
+		// old code opened each camera in turn and stopped at the first one
+		// that did not open (for example, one in use by another program), so
+		// the cameras after it were not in the list.
+		int n= CCameraWDM::GetNumDevices();
+		if (n> MAX_CV_DEVICES) n= MAX_CV_DEVICES;
+		for (int i= 0; i< n; ++i)
+			snprintf (g_deviceNames[i], sizeof(g_deviceNames[i]), "Camera (Id:%d)", i);
+		g_numDevices= n;
+#else
 		int i;
 		cv::VideoCapture tmpCapture;
 
@@ -184,6 +208,7 @@ int CCameraCV::GetNumDevices()
 			sprintf (g_deviceNames[i], "Camera (Id:%d)", i);
 		}		
 		g_numDevices= i;
+#endif
 	}
 	return g_numDevices;
 }

@@ -51,7 +51,19 @@ public:
 		@return the name of the device or NULL if does not exists
 	*/
 	static const char *getDeviceName(int driverId, int camId);
-	
+
+	/**
+		OpenViacam (A6): return a stable ID of a camera. The ID does not
+		change when the order of the cameras changes. Windows only.
+
+		@param driverId driver identifier (both drivers use the same
+			camera numbers on Windows)
+		@param camId number of camera
+
+		@return the ID as UTF-8, or NULL if there is no ID
+	*/
+	static const char *getDeviceStableId(int driverId, int camId);
+
 	/**
 		Create a camera instace
 		

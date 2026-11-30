@@ -166,8 +166,15 @@ struct ISampleGrabber;
 struct IMediaEventEx;
 struct IAMStreamConfig;
 struct _AMMediaType;
-class SampleGrabberCallback;
 typedef _AMMediaType AM_MEDIA_TYPE;
+
+// OpenViacam (A6): OpenCV's DirectShow backend has its own copy of this code,
+// with the same class names in the global namespace. Both are in the same
+// program, so this copy has its own namespace. Without it, the link fails,
+// and inline methods of classes with the same name are merged with no error.
+namespace ov_dshow {
+
+class SampleGrabberCallback;
 
 //keeps track of how many instances of VI are being used
 //don't touch
@@ -253,7 +260,13 @@ class videoInput{
 
 		//needs to be called after listDevices - otherwise returns NULL
 		static char * getDeviceName(int deviceID);
-		
+
+		// OpenViacam (A6): a stable ID of the device, as UTF-8. It is the
+		// "DevicePath" of the device, or "CLSID:" and the CLSID for a device
+		// with no path (for example a virtual camera). Empty if there is no ID.
+		// Needs to be called after listDevices.
+		static const char * getDevicePath(int deviceID);
+
 		//choose to use callback based capture - or single threaded
 		void setUseCallback(bool useCallback);	
 		
@@ -379,7 +392,10 @@ class videoInput{
 		static void __cdecl basicThread(void * objPtr);
 
 		static char deviceNames[VI_MAX_CAMERAS][255];
+		static char devicePaths[VI_MAX_CAMERAS][512];
 
-}; 
+};
+
+} // namespace ov_dshow (OpenViacam, A6)
   
  #endif

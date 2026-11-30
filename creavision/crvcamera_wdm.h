@@ -19,7 +19,8 @@
 
 #include "crvcamera.h"
 #include "crvimage.h"
-class videoInput;
+// OpenViacam (A6): videoInput is in its own namespace (see videoInput.h).
+namespace ov_dshow { class videoInput; }
 
 class CCameraWDM : public CCamera
 {
@@ -30,6 +31,9 @@ public:
 
 	static int GetNumDevices();
 	static const char* GetDeviceName (unsigned int id);
+	// OpenViacam (A6): stable device ID (UTF-8), or NULL if the ID does not
+	// exist. See videoInput::getDevicePath.
+	static const char* GetDevicePath (unsigned int id);
 
 	virtual bool DoOpen();
 	virtual void DoClose();	
@@ -46,7 +50,7 @@ private:
 	int m_Id;
 	unsigned int m_Width, m_Height;
 	float m_FrameRate;
-	videoInput* m_VI;
+	ov_dshow::videoInput* m_VI;
 	CIplImage m_Image;
 };
 

@@ -21,7 +21,7 @@ About 34,000 lines of C++ (C++98 style), with a wxWidgets user interface.
 | Pointer feel | `src/pointeraction.cpp` | Speed, acceleration, smoothness and "easy stop". |
 | Clicks | `src/dwellclick.cpp`, `src/gestureclick.cpp`, `src/clickwindow*.cpp` | Dwell click, gesture click, and the click bar. |
 | Mouse output | `wxutil/mousecontrol.cpp` | `SendInput` on Windows, X11 XTest on Linux. |
-| Camera input | `creavision/` | DirectShow (`videoInput.cpp`) on Windows, V4L2 on Linux. |
+| Camera input | `creavision/` | DirectShow (the list in `videoInput.cpp`, and OpenCV's DirectShow backend since A6) on Windows, V4L2 on Linux. |
 | Build | `CMakeLists.txt` (new), `configure.ac` | CMake and vcpkg on Windows x64 (step A1). Autotools on Linux. |
 | Update check | `src/checkupdates*.cpp` | In the original: plain HTTP to `eviacam.crea-si.com` at each start. Replaced by an HTTPS check in step A3. |
 | Translations | `po/` | 18 languages. The CMake build compiles them (step A4). |
@@ -72,7 +72,7 @@ Part A changes as little as possible. Each change goes into `CHANGES.md`.
 | A3 | A secure update check (D10). The old plain-HTTP check is already off: only Autotools can turn it on, and its default is "off". Replace it with a check over HTTPS against GitHub Releases, which only shows a message. Off until the user says yes. Hide the settings box when the check is not in the build. | No plain-HTTP request in any build. With the check on, a newer test release shows the message; with a bad certificate, the check fails safely. | T1, T3 | Stage 1 built (2026-11-30). Not tested (T3). |
 | A4 | Compile the translations (`po/*.po` to `.mo`) in the CMake build and put them next to the program. | The program shows its menus in Spanish and in Italian when the system language is Spanish or Italian. | T3 | Built (2026-11-30): 18 catalogs, with CPython's `msgfmt.py`. Not tested: the program in another language (T3). Still open: the wxWidgets catalog for standard buttons (they stay in English). |
 | A5 | First run: explain the click. Change the text of the first-run wizard so that it says how the dwell click works (keep the pointer still), and where the click bar is. Text only. | A person who never used the program clicks a button in the first minute, with no help. | T3, then T4 | Built (2026-11-30). Not tested. |
-| A6 | Camera list: stable device IDs, and virtual cameras (for example OBS). | Two cameras are listed and opened correctly. The choice is the same after a restart. | T3 (the OBS virtual camera can be the second camera) | Not started |
+| A6 | Camera list: stable device IDs, and virtual cameras (for example OBS). | Two cameras are listed and opened correctly. The choice is the same after a restart. | T3 (the OBS virtual camera can be the second camera) | Built (2026-11-30). A test program with the camera library listed two cameras on the maintainer's PC, a webcam and the OBS virtual camera, each with a stable ID, and read a frame from each. Not tested in the program (T3): select the second camera, restart, and check that it is the same camera. |
 | A7 | Installer for Windows x64 (Inno Setup, see Q3), made by CI. Start menu entry, uninstall, optional start with Windows. | A person who does not build software installs it, uses it and removes it. | T3, then T4 | Built in CI (2026-11-30): a 10.2 MB setup file, not signed yet. Not tested (T3). |
 | A8 | Linux: the original Autotools build in CI on the current Ubuntu. Fix only what stops the build. | CI is green for Linux. | T1 | Not started |
 

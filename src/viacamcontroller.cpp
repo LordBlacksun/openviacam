@@ -62,6 +62,7 @@ CViacamController::CViacamController(void)
 , m_wCameraDialogListener(*this)
 , m_pCheckUpdateManager(NULL)
 , m_cameraName()
+, m_cameraPath()
 , m_enabled(false)
 , m_enabledAtStartup(false)
 , m_languageId(wxLANGUAGE_DEFAULT)
@@ -199,7 +200,26 @@ CCamera* CViacamController::SetUpCamera()
 	*/
 	int camId = -1;
 	const char * camName= NULL;
-	if (m_cameraName.Length()> 0) {
+
+	// OpenViacam (A6): first find the camera by its stable ID. The name has
+	// the number of the camera in the list, so it changes when the order of
+	// the cameras changes, and two cameras of the same model have the same
+	// name text.
+	if (m_cameraPath.Length()> 0) {
+		SLOG_INFO("Previous used camera ID: %s... ", (const char *) m_cameraPath.utf8_str());
+		for (int i = 0; i < CCameraEnum::getNumDevices(0); i++) {
+			const char* camPath = CCameraEnum::getDeviceStableId(0, i);
+			if (camPath && wxString::FromUTF8(camPath) == m_cameraPath) {
+				SLOG_INFO("FOUND");
+				camId = i;
+				break;
+			}
+		}
+		if (camId == -1) SLOG_INFO("NOT FOUND");
+	}
+
+	// Then by its name (settings from before A6, or a camera with no ID).
+	if (camId == -1 && m_cameraName.Length()> 0) {
 		SLOG_INFO("Previous used camera: %s... ", (const char *) m_cameraName.mb_str());
 		for (camId = 0; camId < CCameraEnum::getNumDevices(0); camId++) {
 			camName = CCameraEnum::getDeviceName(0, camId);
@@ -238,8 +258,16 @@ CCamera* CViacamController::SetUpCamera()
 		} 
 		else {
 			camId= 0;
-			m_cameraName = wxString(CCameraEnum::getDeviceName(0, camId), wxConvLibc);
 		}
+	}
+
+	// OpenViacam (A6): keep the current name and the stable ID of the camera.
+	// When the camera was found by its ID, its number (and so its name) can
+	// be different from the last start.
+	m_cameraName = wxString(CCameraEnum::getDeviceName(0, camId), wxConvLibc);
+	{
+		const char* camPath = CCameraEnum::getDeviceStableId(0, camId);
+		m_cameraPath = camPath ? wxString::FromUTF8(camPath) : wxString();
 	}
 
 	/*
@@ -408,6 +436,7 @@ void CViacamController::WriteAppData(wxConfigBase* pConfObj)
 	// General options
 	m_configManager->WriteLanguage (m_languageId);
 	pConfObj->Write(_T("cameraName"), m_cameraName);
+	pConfObj->Write(_T("cameraPath"), m_cameraPath);	// OpenViacam (A6)
 	// OpenViacam (D10): a new key, so that the "yes" that old eViacam saved by
 	// default for its plain-HTTP check is not used for the new HTTPS check.
 	pConfObj->Write(_T("checkUpdatesHttpsAtStartup"), m_checkUpdatesAtStartup);
@@ -431,6 +460,7 @@ void CViacamController::ReadAppData(wxConfigBase* pConfObj)
 	// General options
 	SetLanguage (m_configManager->ReadLanguage());	// Only load, dont't apply
 	pConfObj->Read(_T("cameraName"), &m_cameraName);
+	pConfObj->Read(_T("cameraPath"), &m_cameraPath);	// OpenViacam (A6)
 	pConfObj->Read(_T("checkUpdatesHttpsAtStartup"), &m_checkUpdatesAtStartup);
 }
 
@@ -559,6 +589,7 @@ const bool CViacamController::CameraHasSettingsDialog () const
 void CViacamController::ChangeCamera ()
 {
 	m_cameraName.Clear();
+	m_cameraPath.Clear();	// OpenViacam (A6)
 }
 
 void CViacamController::ShowCameraSettingsDialog ()

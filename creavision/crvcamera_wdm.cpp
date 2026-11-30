@@ -24,6 +24,8 @@
 #include "videoInput.h"
 #include "simplelog.h"
 
+using ov_dshow::videoInput;	// OpenViacam (A6)
+
 CCameraWDM::CCameraWDM(int cameraId, unsigned int width, unsigned int height, float fr)
 {
 	if (cameraId>= GetNumDevices()) throw camera_exception("wrong camera id");
@@ -123,4 +125,12 @@ const char* CCameraWDM::GetDeviceName (unsigned int id)
 { 
 	if ((int) id>= GetNumDevices()) return NULL;
 	return g_deviceNames[id];
+}
+
+const char* CCameraWDM::GetDevicePath (unsigned int id)
+{
+	if ((int) id>= GetNumDevices()) return NULL;
+	const char* path= videoInput::getDevicePath(id);
+	if (path== NULL || path[0]== '\0') return NULL;
+	return path;
 }

@@ -54,6 +54,9 @@ static GUID FOURCCMap(DWORD fcc) {
 CFactoryTemplate * g_Templates;
 int g_cTemplates= 0;
 
+// OpenViacam (A6): see the namespace in videoInput.h. It ends at the end of
+// this file.
+namespace ov_dshow {
 
 ///////////////////////////  HANDY FUNCTIONS  /////////////////////////////
 
@@ -744,6 +747,40 @@ char * videoInput::getDeviceName(int deviceID){
 	return deviceNames[deviceID];
 }
 
+// OpenViacam (A6): stable device IDs.
+char videoInput::devicePaths[VI_MAX_CAMERAS][512]={{0}};
+
+const char * videoInput::getDevicePath(int deviceID){
+	if( deviceID < 0 || deviceID >= VI_MAX_CAMERAS ){
+		return NULL;
+	}
+	return devicePaths[deviceID];
+}
+
+// OpenViacam (A6): read a string property of a device as UTF-8 into dst.
+// Return true if the property exists and is not empty.
+static bool readPropertyUtf8(IPropertyBag *pPropBag, const wchar_t *name,
+	const char *prefix, char *dst, int dstSize){
+	VARIANT var;
+	VariantInit(&var);
+	bool ok = false;
+	HRESULT hr = pPropBag->Read(name, &var, 0);
+	if (SUCCEEDED(hr) && var.vt == VT_BSTR && var.bstrVal && var.bstrVal[0] != 0){
+		int prefixLen = (int) strlen(prefix);
+		if (prefixLen < dstSize - 1){
+			memcpy(dst, prefix, prefixLen);
+			int n = WideCharToMultiByte(CP_UTF8, 0, var.bstrVal, -1,
+				dst + prefixLen, dstSize - prefixLen, NULL, NULL);
+			// n is 0 if the buffer is too small. Then the ID is not used,
+			// because a cut ID is not stable.
+			ok = (n > 0);
+		}
+	}
+	VariantClear(&var);
+	if (!ok) dst[0] = 0;
+	return ok;
+}
+
 
 // ---------------------------------------------------------------------- 
 // Our static function for finding num devices available etc
@@ -814,7 +851,17 @@ int videoInput::listDevices(bool silent){
 			                          
 			        if(!silent)printf("SETUP: %i) %s \n",deviceCounter, deviceNames[deviceCounter]);
 			    }
-			    
+
+			    // OpenViacam (A6): a stable ID for this device. A real camera
+			    // has a "DevicePath". A virtual camera (for example OBS) has
+			    // no path, but it has a CLSID.
+			    if (deviceCounter < VI_MAX_CAMERAS){
+				if (!readPropertyUtf8(pPropBag, L"DevicePath", "",
+						devicePaths[deviceCounter], sizeof(devicePaths[0])))
+					readPropertyUtf8(pPropBag, L"CLSID", "CLSID:",
+						devicePaths[deviceCounter], sizeof(devicePaths[0]));
+			    }
+
 			    pPropBag->Release();
 			    pPropBag = NULL;
 			    
@@ -2373,3 +2420,5 @@ HRESULT videoInput::routeCrossbar(ICaptureGraphBuilder2 **ppBuild, IBaseFilter *
 	return hr;
 }
    
+
+} // namespace ov_dshow (OpenViacam, A6)

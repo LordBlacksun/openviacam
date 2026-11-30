@@ -183,6 +183,8 @@ private:
 
 
 	wxString m_cameraName;
+	// OpenViacam (A6): stable ID of the selected camera (empty if none).
+	wxString m_cameraPath;
 	volatile bool m_enabled;
 	bool m_enabledAtStartup;
 	int m_languageId;

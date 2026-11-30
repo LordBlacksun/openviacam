@@ -59,6 +59,20 @@ const char* CCameraEnum::getDeviceName(int driverId, int camId)
 	}
 }
 
+const char* CCameraEnum::getDeviceStableId(int driverId, int camId)
+{
+	if (camId < 0 || camId >= getNumDevices(driverId)) return NULL;
+#ifdef WIN32
+	// OpenViacam (A6): on Windows, the OpenCV driver opens the cameras with
+	// DirectShow, in the same order as the native list. So both drivers use
+	// the IDs of the native list.
+	return CCameraWDM::GetDevicePath(camId);
+#else
+	(void) driverId;
+	return NULL;
+#endif
+}
+
 CCamera* CCameraEnum::getCamera(int driverId, int camId, unsigned int width, unsigned int height, float frameRate)
 {
 	if (camId>= getNumDevices(driverId)) return NULL;
