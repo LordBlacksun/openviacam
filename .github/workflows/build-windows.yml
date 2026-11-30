@@ -165,6 +165,8 @@ jobs:
           Copy-Item (Join-Path $source "eviacam.exe"), (Join-Path $source "COPYING.txt") $stage
           Get-ChildItem $source -File | Where-Object { $_.Extension -in '.png', '.wav', '.xml' } | Copy-Item -Destination $stage
           Copy-Item (Join-Path $source "help"), (Join-Path $source "resources") $stage -Recurse
+          # The translations: one folder for each language, with LC_MESSAGES\eviacam.mo inside.
+          Get-ChildItem $source -Directory | Where-Object { Test-Path (Join-Path $_.FullName "LC_MESSAGES\eviacam.mo") } | Copy-Item -Destination $stage -Recurse
           & $env:ISCC "/DAppVersion=$version" "/DSourceDir=$stage" installer\openviacam.iss
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $setup = Get-ChildItem out\installer\*.exe
@@ -192,4 +194,5 @@ jobs:
             out/build/windows-x64-release/*.xml
             out/build/windows-x64-release/help/
             out/build/windows-x64-release/resources/
+            out/build/windows-x64-release/*/LC_MESSAGES/eviacam.mo
             out/build/windows-x64-release/COPYING.txt

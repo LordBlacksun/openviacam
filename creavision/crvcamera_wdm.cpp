@@ -110,6 +110,9 @@ int CCameraWDM::GetNumDevices()
 		for (int i= 0; i< g_numDevices; ++i) {
 			// Prepend device number and append device name
 			_snprintf (g_deviceNames[i], CAM_DEVICE_NAME_LENGTH, " (Id:%d) %s\0", i, videoInput::getDeviceName(i));
+			// OpenViacam: _snprintf does not write the end of string when the
+			// name is too long for the buffer.
+			g_deviceNames[i][CAM_DEVICE_NAME_LENGTH - 1]= '\0';
 		}		
 	}
 

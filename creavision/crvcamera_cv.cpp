@@ -86,10 +86,12 @@ int VfwCamFpsWorkaround ()
 				retCode= RegOpenKeyEx(hKey, achKey, 0, KEY_WRITE, &hKeyValue);
 				if (retCode== ERROR_SUCCESS) {
 					DWORD value= 333330;
-					retCode= RegSetValueEx(hKeyValue, TEXT("AvgTimePerFrame"), 0, REG_DWORD, 
+					retCode= RegSetValueEx(hKeyValue, TEXT("AvgTimePerFrame"), 0, REG_DWORD,
 											(const BYTE *) &value, sizeof(DWORD));
+					// OpenViacam: close the key only if it was opened.
+					// hKeyValue has no value when RegOpenKeyEx fails.
+					RegCloseKey(hKeyValue);
 				}
-				RegCloseKey(hKeyValue);
 			}
 		}
 	} 

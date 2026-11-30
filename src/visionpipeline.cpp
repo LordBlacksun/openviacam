@@ -230,7 +230,9 @@ void CVisionPipeline::NewTracker(cv::Mat &image, float &xVel, float &yVel)
 		
         goodFeaturesToTrack(prevImg, m_corners, NUM_CORNERS, QUALITY_LEVEL, MIN_DISTANTE);
         TermCriteria termcrit(TermCriteria::COUNT|TermCriteria::EPS,20,0.03);
-        if (m_corners.size()) {
+        // OpenViacam: cornerSubPix throws if the image is smaller than 15 x 15
+        // pixels (2 * 5 + 5). The exception ends the program.
+        if (m_corners.size() && prevImg.cols >= 15 && prevImg.rows >= 15) {
 		    cornerSubPix(prevImg, m_corners, Size(5, 5), Size(-1, -1), termcrit);
         }
 		

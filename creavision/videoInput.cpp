@@ -798,8 +798,10 @@ int videoInput::listDevices(bool silent){
 		    			    
 			    if (FAILED(hr)) hr = pPropBag->Read(L"FriendlyName", &varName, 0);
 			  
-			    if (SUCCEEDED(hr)){
-			    
+			    // OpenViacam: deviceNames has VI_MAX_CAMERAS entries. Count the
+			    // device, but do not write past the end of the array.
+			    if (SUCCEEDED(hr) && deviceCounter < VI_MAX_CAMERAS){
+
 			    	hr = pPropBag->Read(L"FriendlyName", &varName, 0);
 			     	
 					int count = 0;
@@ -1372,6 +1374,12 @@ videoInput::~videoInput(){
 // (do we need to worry about multithreaded apps?)                                             
 // ---------------------------------------------------------------------- 
 
+// OpenViacam: true if the call of CoInitializeEx in comInit worked. Only a call
+// that worked may be matched by CoUninitialize. wxWidgets starts OLE (a
+// single-threaded apartment) first, so this call fails with
+// RPC_E_CHANGED_MODE, and CoUninitialize would stop the COM of the program.
+static bool comInitWorked = false;
+
 bool videoInput::comInit(){
 	HRESULT hr = NULL;
 
@@ -1391,6 +1399,7 @@ bool videoInput::comInit(){
 		if( hr == RPC_E_CHANGED_MODE){
 			 if(verbose)printf("SETUP - COM already setup - threaded VI might not be possible\n");
 		}
+		comInitWorked= SUCCEEDED(hr);
 	}
 
 	comInitCount++; 
@@ -1407,7 +1416,10 @@ bool videoInput::comUnInit(){
 	if(comInitCount > 0)comInitCount--;		//decrease the count of instances using com
 
    	if(comInitCount == 0){
-   		CoUninitialize();	//if there are no instances left - uninitialize com
+   		if(comInitWorked){
+			CoUninitialize();	//if there are no instances left - uninitialize com
+			comInitWorked= false;
+		}
 		return true;	
 	}
 	

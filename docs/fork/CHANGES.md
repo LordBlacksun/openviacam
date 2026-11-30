@@ -41,3 +41,9 @@ this repository.
 | 2026-11-30 | The click window controller sets `m_fastMode`, `m_design`, `m_location` and `m_autohide` in the constructor. `InitDefaults` read them before they had a value. | `src/clickwindowcontroller.cpp` |
 | 2026-11-30 | A negative gesture action from the settings file is now changed to "disabled". Before, it was used as an index into an empty list, outside its limits. | `src/gestureclick.h` |
 | 2026-11-30 | `slog_write` calls `va_end` after `va_start`, as the C standard needs. | `simplelog/simplelog.c` |
+| 2026-11-30 | The registry helper for old cameras closes a registry key only when the key was opened. Before, it closed a key handle that had no value if the open failed. | `creavision/crvcamera_cv.cpp` |
+| 2026-11-30 | The camera names always end with an end of string. `_snprintf` does not write it when a name is too long for the buffer, so a long camera name could be read past the end. | `creavision/crvcamera_wdm.cpp` |
+| 2026-11-30 | The camera list does not write past the end of its array. With more than 20 video devices, the old code wrote outside `deviceNames`. | `creavision/videoInput.cpp` |
+| 2026-11-30 | The camera code calls `CoUninitialize` only if its own `CoInitializeEx` worked. wxWidgets starts OLE first, so the call fails, and the extra `CoUninitialize` could stop COM on the main thread. | `creavision/videoInput.cpp` |
+| 2026-11-30 | The tracker does not call `cornerSubPix` when the feature area is smaller than 15 x 15 pixels. OpenCV throws an exception there, and the program then ends. A very small tracking area caused this. | `src/visionpipeline.cpp` |
+| 2026-11-30 | The CI installer step and the program upload now include the translation folders (`<lang>/LC_MESSAGES/eviacam.mo`). Before, the installer had no translations. | `.github/workflows/build-windows.yml` |
