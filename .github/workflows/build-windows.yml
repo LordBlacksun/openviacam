@@ -130,6 +130,19 @@ jobs:
           "eviacam.exe: x64, {0:N1} MB, data files present." -f ((Get-Item $exe).Length / 1MB)
           # The licence goes with the program.
           Copy-Item COPYING (Join-Path $dir "COPYING.txt")
+          # The program links OpenCV, wxWidgets and their libraries statically.
+          # Their licences also go with it: one file for each vcpkg package.
+          $share = Join-Path $dir "vcpkg_installed\x64-windows-static\share"
+          $lic = Join-Path $dir "licences"
+          New-Item -ItemType Directory -Force $lic | Out-Null
+          Get-ChildItem $share -Directory | ForEach-Object {
+            $c = Join-Path $_.FullName "copyright"
+            if (Test-Path $c) { Copy-Item $c (Join-Path $lic ($_.Name + ".txt")) }
+          }
+          foreach ($p in @("opencv4", "wxwidgets")) {
+            if (-not (Test-Path (Join-Path $lic "$p.txt"))) { Write-Error "Missing licence: $p"; exit 1 }
+          }
+          "Third-party licences: {0} files." -f (Get-ChildItem $lic).Count
 
       - name: Install Inno Setup 7.1.1 (checked)
         # The SHA-256 comes from the official release page (jrsoftware/issrc,
@@ -164,7 +177,7 @@ jobs:
           New-Item -ItemType Directory -Force $stage | Out-Null
           Copy-Item (Join-Path $source "eviacam.exe"), (Join-Path $source "COPYING.txt") $stage
           Get-ChildItem $source -File | Where-Object { $_.Extension -in '.png', '.wav', '.xml' } | Copy-Item -Destination $stage
-          Copy-Item (Join-Path $source "help"), (Join-Path $source "resources") $stage -Recurse
+          Copy-Item (Join-Path $source "help"), (Join-Path $source "resources"), (Join-Path $source "licences") $stage -Recurse
           # The translations: one folder for each language, with LC_MESSAGES\eviacam.mo inside.
           Get-ChildItem $source -Directory | Where-Object { Test-Path (Join-Path $_.FullName "LC_MESSAGES\eviacam.mo") } | Copy-Item -Destination $stage -Recurse
           & $env:ISCC "/DAppVersion=$version" "/DSourceDir=$stage" installer\openviacam.iss
@@ -196,3 +209,4 @@ jobs:
             out/build/windows-x64-release/resources/
             out/build/windows-x64-release/*/LC_MESSAGES/eviacam.mo
             out/build/windows-x64-release/COPYING.txt
+            out/build/windows-x64-release/licences/

@@ -65,7 +65,9 @@ Name: "ru"; MessagesFile: "compiler:Languages\Russian.isl"
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
-Name: "startup"; Description: "Start OpenViacam when I sign in to Windows"; GroupDescription: "Start:"; Flags: unchecked
+; The description says "a user", because an install for all users starts the
+; program for each user (see [Registry]).
+Name: "startup"; Description: "Start OpenViacam when a user signs in to Windows"; GroupDescription: "Start:"; Flags: unchecked
 
 [Files]
 Source: "{#SourceDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
@@ -77,7 +79,11 @@ Name: "{autodesktop}\OpenViacam"; Filename: "{app}\eviacam.exe"; WorkingDir: "{a
 [Registry]
 ; "Start when I sign in": the original program has its own autostart only on
 ; Linux. On Windows the installer adds this value, and the uninstaller removes it.
-Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "OpenViacam"; ValueData: """{app}\eviacam.exe"""; Flags: uninsdeletevalue; Tasks: startup
+; HKA is HKCU in a per-user install and HKLM in an install for all users. In an
+; install for all users, Setup can run as an administrator account that is not
+; the user, so HKCU would be the administrator's (Inno Setup help, "Non
+; Administrative Install Mode").
+Root: HKA; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "OpenViacam"; ValueData: """{app}\eviacam.exe"""; Flags: uninsdeletevalue; Tasks: startup
 
 [Run]
 Filename: "{app}\eviacam.exe"; Description: "{cm:LaunchProgram,OpenViacam}"; WorkingDir: "{app}"; Flags: nowait postinstall skipifsilent

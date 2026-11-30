@@ -205,3 +205,18 @@ Two findings were different when we checked them again:
 Reason: the review found these defects, and the recommendations keep Part A
 small. Only the maintainer can test with a real webcam, so each fix is "built,
 not tested" until he does.
+
+## D15. The gettext files are from gettext 0.21 (2026-11-30)
+
+`configure.ac` asks for gettext 0.21 (`AM_GNU_GETTEXT_VERSION([0.21])`), and the
+files in `po/` are from that version. This is an exception to the rule "latest
+stable versions": newer gettext exists (Ubuntu 26.10 has 1.0).
+
+Reason: `autopoint` cannot install the files of a version that is newer than its
+own. With 0.23, it stops on Ubuntu 24.04 LTS and Debian 12, which have gettext
+0.21. Newer gettext accepts the 0.21 files. On 2026-11-30 the full Autotools
+build passed on Ubuntu 26.10 (gettext 1.0), Ubuntu 24.04 and Debian 12, and it
+changed no file in Git.
+
+**This ends when** OpenViacam stops support for Ubuntu 24.04 LTS and Debian 12.
+Then use the oldest gettext of the Linux releases that are still supported.
