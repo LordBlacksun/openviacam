@@ -93,3 +93,27 @@ the README, the contributing guide, the plan, the decisions and the user help.
 
 Reasons: many readers do not have English as their first language, and some are
 carers or therapists, not software people. Short, clear sentences help them all.
+
+## D10. A secure update method (2026-11-30)
+
+The maintainer wants a secure update method, not the removal of the update check.
+
+The original check used plain HTTP to a server of the original author. It is
+already off: the CMake build does not compile it, and the Autotools build compiles
+it only with `--enable-updates-check`. It stays off.
+
+The new method has two stages:
+
+1. **Notify only (step A3).** The program asks the GitHub Releases API for this
+   repository, over HTTPS only. The operating system checks the certificate. If a
+   newer version exists, the program shows a message with a link to the release
+   page. It does not download or run anything.
+2. **Download (after code signing, release R2).** The program can download the
+   installer. It runs the installer only if two checks pass: the SHA-256 of the
+   file agrees with the release, and the Authenticode signature is valid and names
+   the expected publisher. If one check fails, nothing runs.
+
+`winget` is a second secure way to update.
+
+Privacy: each check tells GitHub the IP address of the user. So the check is off
+until the user says yes. The first-run wizard asks.

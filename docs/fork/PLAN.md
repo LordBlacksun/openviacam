@@ -1,7 +1,9 @@
 # OpenViacam: plan
 
-Written 2026-11-30, from a survey of the original code at upstream commit
-`a4032ed` (eViacam 2.1.4 plus later fixes).
+First written 2026-11-30, from a survey of the original code at upstream commit
+`a4032ed` (eViacam 2.1.4 plus later fixes). Made longer on 2026-11-30, after
+step A1. The decisions and their reasons are in `DECISIONS.md`. This file says
+what to do, in which order, and how we know that a step is done.
 
 ## Purpose
 
@@ -20,43 +22,143 @@ About 34,000 lines of C++ (C++98 style), with a wxWidgets user interface.
 | Clicks | `src/dwellclick.cpp`, `src/gestureclick.cpp`, `src/clickwindow*.cpp` | Dwell click, gesture click, and the click bar. |
 | Mouse output | `wxutil/mousecontrol.cpp` | `SendInput` on Windows, X11 XTest on Linux. |
 | Camera input | `creavision/` | DirectShow (`videoInput.cpp`) on Windows, V4L2 on Linux. |
-| Build | `configure.ac`, `*.vcxproj` | Autotools on Linux, Visual Studio 2013 (Win32 only) on Windows. |
-| Update check | `src/checkupdates.cpp` | Plain HTTP to `eviacam.crea-si.com` at each start. |
+| Build | `CMakeLists.txt` (new), `configure.ac` | CMake and vcpkg on Windows x64 (step A1). Autotools on Linux. |
+| Update check | `src/checkupdates*.cpp` | Plain HTTP to `eviacam.crea-si.com` at each start. |
+| Translations | `po/` | 18 languages. The new Windows build does not compile them yet. |
 
 ## Main problems
 
 1. **The tracker drifts.** The face detector is from 2001. After detection, the
    tracker follows texture points with no outlier removal. Motion is relative only.
 2. **No Wayland.** On most current Linux desktops the pointer does not move.
-3. **No 64-bit Windows build**, and the build system is old.
-4. **The Windows camera layer is old**: wrong camera with more than one webcam, no
+3. **The Windows camera layer is old**: wrong camera with more than one webcam, no
    virtual cameras, no 60 fps, freezes.
-5. **Plain HTTP update check. No CI. No tests.**
+4. **Plain HTTP update check. No tests.**
+5. **New users do not find the click.** In the first test (2026-11-30) the
+   maintainer moved the pointer, but did not see how to click.
+
+## How we test
+
+The maintainer does not use a head mouse every day. So we test in four ways, and
+each step says which ways it needs.
+
+| Way | Who | What it proves | What it does not prove |
+|---|---|---|---|
+| **T1. Automatic tests** | CI, at each push | The code builds. Logic (filters, dwell timing, pointer maths) gives the expected numbers. | That a person can use it. |
+| **T2. Replay tests** | CI or a local run | The tracker gives the same numbers each time on the same video. Two trackers can be compared with numbers: jitter, drift, lag. | That the videos are like real users. |
+| **T3. Smoke test** | The maintainer, with his webcam | The program starts, the pointer moves, a click occurs, the settings save. | That it is good for daily use. |
+| **T4. Real users** | Testers who need a head mouse, and their carers or therapists | It is useful. | Nothing more is necessary. |
+
+Rules:
+
+- A step is not done until its "done when" test ran and could have failed.
+- The test videos for T2 are of two types. **Synthetic videos**: a still face
+  image that moves on a known path, with added tremor and jerks, so that the
+  correct answer is known. **Recorded videos**: real head movement from a webcam.
+  Videos of real faces are private data. They are never put in the repository
+  unless the person in them agrees in writing.
+- Synthetic tremor is only a model of involuntary movement. It does not replace T4.
+- Each release says which tests it passed.
 
 ## Part A: preserve the original (C++)
 
-| Step | Work | Done when |
-|---|---|---|
-| A1 | CMake + vcpkg build on Windows x64, with current OpenCV and wxWidgets. No change to logic. | It builds, and it moves the pointer with a real webcam. |
-| A2 | CI on GitHub Actions for the Windows build. | CI is green on each pull request. |
-| A3 | Remove the plain-HTTP update check, or move it to HTTPS and GitHub Releases. | No plain-HTTP request at start. |
-| A4 | Fix the camera list: stable device IDs, virtual cameras. | Two cameras are listed and opened correctly. |
-| A5 | Installer for Windows x64. First public release. | A person who does not build software can install it. |
+Part A changes as little as possible. Each change goes into `CHANGES.md`.
 
-Status: A1 is done (2026-11-30). It builds, and the maintainer moved the pointer
-with a real webcam. A finding from that test: the first run must show clearly how
-to click (dwell click: keep the pointer still). A2 is next.
+| Step | Work | Done when | Test | Status |
+|---|---|---|---|---|
+| A1 | CMake + vcpkg build on Windows x64, with current OpenCV and wxWidgets. | It builds, and it moves the pointer with a real webcam. | T3 | **Done** 2026-11-30 |
+| A2 | CI on GitHub Actions for the Windows build, with a vcpkg binary cache. The program is a download on each run. | The workflow is green on `develop`, and the download starts on a clean PC. | T1, T3 | Written, not run |
+| A3 | A secure update check (D10). The old plain-HTTP check is already off: only Autotools can turn it on, and its default is "off". Replace it with a check over HTTPS against GitHub Releases, which only shows a message. Off until the user says yes. Hide the settings box when the check is not in the build. | No plain-HTTP request in any build. With the check on, a newer test release shows the message; with a bad certificate, the check fails safely. | T1, T3 | Not started |
+| A4 | Compile the translations (`po/*.po` to `.mo`) in the CMake build and put them next to the program. | The program shows its menus in Spanish and in Italian when the system language is Spanish or Italian. | T3 | Not started |
+| A5 | First run: explain the click. Change the text of the first-run wizard so that it says how the dwell click works (keep the pointer still), and where the click bar is. Text only. | A person who never used the program clicks a button in the first minute, with no help. | T3, then T4 | Not started |
+| A6 | Camera list: stable device IDs, and virtual cameras (for example OBS). | Two cameras are listed and opened correctly. The choice is the same after a restart. | T3 (the OBS virtual camera can be the second camera) | Not started |
+| A7 | Installer for Windows x64 (Inno Setup, see Q3), made by CI. Start menu entry, uninstall, optional start with Windows. | A person who does not build software installs it, uses it and removes it. | T3, then T4 | Not started |
+| A8 | Linux: the original Autotools build in CI on the current Ubuntu. Fix only what stops the build. | CI is green for Linux. | T1 | Not started |
+
+### Gate P: going public
+
+Before the repository becomes public (D5):
+
+1. A check of all tracked files and of the full history for private content
+   (names, private paths, secrets).
+2. The maintainer's word.
+
+Going public also makes GitHub Actions free for this repository. A private
+repository pays for Windows minutes. This is a reason to go public before CI
+runs often (see Q2).
+
+### Release R1: the first public preview
+
+After A2, A3, A5 and A7, and Gate P:
+
+1. A preview release on GitHub Releases: the installer and a zip file. The page
+   says that it is a preview, which tests it passed, and that it is not signed yet.
+2. Apply to SignPath Foundation for free code signing. Their conditions include
+   a public repository, an open-source licence, an automatic build, and an earlier
+   release. R1 gives the earlier release.
+3. Then a signed release R2, and a `winget` package.
+4. Find testers (T4). For example: associations for people with cerebral palsy or
+   motor neurone disease, assistive technology services, and the users who open
+   issues on the original project. Only with the maintainer's word, and he
+   chooses who to ask.
+5. A short note to the original author that the fork exists. Only with the
+   maintainer's word.
 
 ## Part B: new software (Rust)
 
-| Step | Work | Done when |
+Part B is a new program. It takes the logic of the original (pointer feel, clicks,
+click bar), and it has a new tracker. It replaces Part A only when it is better
+on the T2 numbers and real users (T4) agree.
+
+### Technology choices (versions looked up 2026-11-30)
+
+| Area | Choice | Why |
 |---|---|---|
-| B0 | Record test videos of head movement, including involuntary movement. Run them through the Part A program to get reference numbers. | A video set and reference numbers exist. |
-| B1 | Skeleton: camera input, mouse output (`SendInput`, `uinput`), settings. | The pointer moves with a simple tracker. |
-| B2 | Face landmark model (ONNX) and head pose. One Euro filter. Tremor dead zone. | On the test videos: less jitter and no drift, against the reference. |
-| B3 | Port the pointer feel, dwell click, gestures and the click bar. | Same behaviour as the original on the test videos. |
-| B4 | Absolute mode. New click methods from landmarks (long blink, mouth open). | A user can click without dwell. |
-| B5 | Linux on Wayland through `uinput`. | The pointer moves on GNOME on Wayland. |
+| Language | Rust, latest stable (1.100.1) | D3. |
+| Inference | `tract` 0.23.11 | Pure Rust, stable, no large DLL. (`ort` 2.0 is a release candidate only, so it is not "latest stable".) |
+| Face detection | YuNet (OpenCV model zoo) | Small and fast. Licence to check in B2. |
+| Face landmarks | MediaPipe face landmark model (Apache-2.0), as ONNX | 478 points, head pose. Licence and conversion to check in B2. |
+| User interface | `egui` 0.37 with AccessKit | AccessKit makes the interface readable by screen readers and other assistive tools. |
+| Windows camera | Media Foundation through `windows` (windows-rs) | Direct access, 60 fps, virtual cameras. |
+| Linux camera and pointer | V4L2, and `uinput` for the pointer | `uinput` works on X11 and on Wayland. |
+| Settings | TOML files | Easy to read and to copy between computers. |
+
+### Steps
+
+| Step | Work | Done when | Test |
+|---|---|---|---|
+| B0 | **Test bench.** (a) A synthetic video maker: a still face image, a known path, added tremor and jerks. (b) A replay tool for the Part A tracker: it reads a video and writes the pointer movement to a CSV file. (c) Reference numbers for Part A: jitter, drift, lag. | A video set and reference numbers exist, and the same video gives the same numbers twice. | T1, T2 |
+| B1 | **Logic first, with no camera.** Rust workspace. Crates for: the One Euro filter and a tremor dead zone; the pointer feel (port of `pointeraction.cpp`); the dwell click state machine (port of `dwellclick.cpp`); the gesture click (port of `gestureclick.cpp`). Unit tests for each. | All unit tests pass in CI. Port tests show the same output as the C++ code on the same input. | T1 |
+| B2 | **Tracker.** Face detection, landmarks, head pose, in a library crate. Check the licence of each model. | On the T2 videos: less jitter and no drift, against the Part A reference. | T2 |
+| B3 | **Program skeleton.** Camera input (Media Foundation), pointer output (`SendInput`), settings, a tray icon, a window with the camera image. | The pointer moves with the webcam. | T3 |
+| B4 | **Clicks.** Dwell click, the click bar (left, right, double, drag), gesture click. | Same behaviour as Part A on the T2 videos. A person can click every button of a test window. | T2, T3 |
+| B5 | **New features.** Absolute mode (a neutral head is the screen centre), re-centre, new click methods from landmarks (long blink, mouth open, eyebrow raise). | A user can click without dwell. | T2, T3, T4 |
+| B6 | **First-run wizard for a carer or a therapist.** Camera position check, one test for each click method, a speed test, and profiles. | A carer who never saw the program sets it up for a user in ten minutes. | T4 |
+| B7 | **Linux.** V4L2 and `uinput`. | The pointer moves on GNOME on Wayland and on KDE Plasma. | T3 on a Linux PC or a virtual machine with a webcam |
+| B8 | **Packaging.** Signed installer, `winget`, Linux packages (Flatpak is difficult for `uinput`; see then). | A person installs it with no help. | T3, T4 |
+| B9 | **Release 1.0 of Part B.** Only when T2 numbers are better than Part A and testers agree. Part A then gets fixes only. | Testers say that they prefer it. | T4 |
+
+## Decisions that wait for the maintainer
+
+| No. | Question | Recommendation |
+|---|---|---|
+| Q1 | A3: remove the update check, or make it secure? | **Decided 2026-11-30: a secure update method (D10).** |
+| Q2 | When does the repository go public? | **Soon, before CI runs often.** A1 works (D5), and Actions minutes are free for public repositories. Gate P first. |
+| Q3 | A7: which installer? | **Inno Setup** (7.1.1). It is simple, free, well known, and it runs in CI. |
+| Q4 | Find testers, and whom to ask. | The maintainer chooses. |
+| Q5 | The note to the original author. | Send it at R1, so that there is something to show. |
+
+## Estimate
+
+These are estimates, not promises. A "session" is one working session with an
+AI assistant.
+
+| Work | Sessions |
+|---|---|
+| Part A to R1 (A2 to A7, Gate P) | 3 to 5 |
+| A8 and R2 (signing, `winget`) | 1 to 2, plus the wait for SignPath |
+| Part B to B4 (a program that can replace Part A) | 6 to 10 |
+| Part B to 1.0 (B5 to B9) | 6 to 10, plus time with testers |
 
 ## Rules for all steps
 
@@ -64,4 +166,6 @@ to click (dwell click: keep the pointer still). A2 is next.
   their own tests are not enough.
 - Setup must be easy for a carer or a therapist, not only for the user.
 - Use the latest stable version of each language, runtime and tool. Look up the
-  version from its source, at the time of the work.
+  version from its source, at the time of the work. Write each exception in
+  `DECISIONS.md` with the condition that ends it.
+- A build with no errors is not a test.

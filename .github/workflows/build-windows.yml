@@ -1,0 +1,145 @@
+# Build OpenViacam (Part A, the C++ program) on Windows x64.
+#
+# The first run compiles OpenCV and wxWidgets, which takes a long time.
+# The vcpkg binary cache then keeps the compiled libraries for later runs.
+# Each action is pinned to a full commit hash. The comment gives its version.
+
+name: Build (Windows x64)
+
+on:
+  push:
+    branches: [ develop, main, "claude/**" ]
+  pull_request:
+    branches: [ develop ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Must be the same as "builtin-baseline" in vcpkg.json.
+  VCPKG_COMMIT: ba33ef1a2fb3c6519e819cd767bb8fd1677f1323
+  VCPKG_BINARY_CACHE: ${{ github.workspace }}\..\vcpkg-binary-cache
+  VCPKG_DISABLE_METRICS: "1"
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 180
+
+    steps:
+      - name: Check out OpenViacam
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check that the vcpkg commit agrees with vcpkg.json
+        shell: pwsh
+        run: |
+          $baseline = (Get-Content vcpkg.json -Raw | ConvertFrom-Json).'builtin-baseline'
+          if ($baseline -ne $env:VCPKG_COMMIT) {
+            Write-Error "vcpkg.json has baseline $baseline, but the workflow has $env:VCPKG_COMMIT. Make them the same."
+            exit 1
+          }
+
+      - name: Check out vcpkg at the baseline commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: microsoft/vcpkg
+          ref: ${{ env.VCPKG_COMMIT }}
+          path: _vcpkg
+          fetch-depth: 1
+
+      - name: Bootstrap vcpkg
+        shell: pwsh
+        run: |
+          & "$env:GITHUB_WORKSPACE\_vcpkg\bootstrap-vcpkg.bat" -disableMetrics
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          New-Item -ItemType Directory -Force $env:VCPKG_BINARY_CACHE | Out-Null
+          "VCPKG_ROOT=$env:GITHUB_WORKSPACE\_vcpkg" >> $env:GITHUB_ENV
+          "VCPKG_BINARY_SOURCES=clear;files,$env:VCPKG_BINARY_CACHE,readwrite" >> $env:GITHUB_ENV
+
+      - name: Restore the vcpkg binary cache
+        id: cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ env.VCPKG_BINARY_CACHE }}
+          key: vcpkg-x64-windows-static-${{ hashFiles('vcpkg.json') }}-${{ github.run_id }}
+          restore-keys: |
+            vcpkg-x64-windows-static-${{ hashFiles('vcpkg.json') }}-
+            vcpkg-x64-windows-static-
+
+      - name: Set up the Visual Studio compiler (x64)
+        shell: pwsh
+        run: |
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $vs = & $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (-not $vs) { Write-Error "No Visual Studio with the C++ x64 tools was found."; exit 1 }
+          $vcvars = Join-Path $vs 'VC\Auxiliary\Build\vcvars64.bat'
+          # Copy the compiler environment into the next steps.
+          # VCPKG_ROOT is not copied, because this workflow uses its own vcpkg.
+          cmd /c "`"$vcvars`" >nul && set" | ForEach-Object {
+            if ($_ -match '^([^=]+)=(.*)$' -and $matches[1] -ne 'VCPKG_ROOT') {
+              "$($matches[1])=$($matches[2])" >> $env:GITHUB_ENV
+            }
+          }
+
+      - name: Show the tool versions
+        shell: pwsh
+        run: |
+          cmake --version
+          ninja --version
+          cl 2>&1 | Select-Object -First 1
+          & "$env:VCPKG_ROOT\vcpkg.exe" version | Select-Object -First 1
+
+      - name: Configure
+        shell: pwsh
+        run: cmake --preset windows-x64-release
+
+      - name: Save the vcpkg binary cache
+        # Save it also when a later step fails, so the slow part is kept.
+        # Each run saves a new entry; GitHub removes the oldest entries.
+        if: always()
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ env.VCPKG_BINARY_CACHE }}
+          key: vcpkg-x64-windows-static-${{ hashFiles('vcpkg.json') }}-${{ github.run_id }}
+
+      - name: Build
+        shell: pwsh
+        run: cmake --build --preset windows-x64-release
+
+      - name: Check the result
+        shell: pwsh
+        run: |
+          $dir = "out\build\windows-x64-release"
+          $exe = Join-Path $dir "eviacam.exe"
+          if (-not (Test-Path $exe)) { Write-Error "eviacam.exe was not made."; exit 1 }
+          # The PE header must say x64 (machine type 0x8664).
+          $bytes = [System.IO.File]::ReadAllBytes($exe)
+          $pe = [BitConverter]::ToInt32($bytes, 0x3C)
+          $machine = [BitConverter]::ToUInt16($bytes, $pe + 4)
+          if ($machine -ne 0x8664) { Write-Error ("eviacam.exe is not x64 (machine 0x{0:X})." -f $machine); exit 1 }
+          foreach ($f in @("haarcascade_frontalface_default.xml", "click.wav", "help", "resources")) {
+            if (-not (Test-Path (Join-Path $dir $f))) { Write-Error "Missing next to eviacam.exe: $f"; exit 1 }
+          }
+          "eviacam.exe: x64, {0:N1} MB, data files present." -f ((Get-Item $exe).Length / 1MB)
+          # The licence goes with the program.
+          Copy-Item COPYING (Join-Path $dir "COPYING.txt")
+
+      - name: Upload the program
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: openviacam-windows-x64
+          retention-days: 14
+          if-no-files-found: error
+          path: |
+            out/build/windows-x64-release/eviacam.exe
+            out/build/windows-x64-release/*.png
+            out/build/windows-x64-release/*.wav
+            out/build/windows-x64-release/*.xml
+            out/build/windows-x64-release/help/
+            out/build/windows-x64-release/resources/
+            out/build/windows-x64-release/COPYING.txt
