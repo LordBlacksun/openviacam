@@ -22,21 +22,19 @@
 #include "config.h"
 
 #include <wx/intl.h>
-#include <wx/protocol/http.h>
 #include <wx/thread.h>
+#include <wx/webrequest.h>
 
-#define UPDATE_HOSTNAME "eviacam.crea-si.com"
-#ifdef NDEBUG		
-	#define MODE_DEBUG _T("&m=r")
-#else
-	#define MODE_DEBUG _T("&m=d")
-#endif
+#include <cctype>
+#include <string>
 
-#if defined(__WXGTK__)
-	#define UPDATE_FILE _T("/version.php?cv=") _T(VERSION) _T("&p=linux") MODE_DEBUG
-#else
-	#define UPDATE_FILE _T("/version.php?cv=") _T(VERSION) _T("&p=windows") MODE_DEBUG
-#endif
+// OpenViacam (decision D10): the update check uses HTTPS only. It asks the
+// GitHub Releases API for the newest release of this repository. The operating
+// system checks the server certificate (WinHTTP on Windows). Never call
+// DisablePeerVerify() on this request. The check only reads a version number.
+// It does not download or run anything.
+#define UPDATE_HOSTNAME "api.github.com"
+#define UPDATE_URL "https://api.github.com/repos/LordBlacksun/openviacam/releases/latest"
 
 
 
@@ -65,80 +63,88 @@ int versionstrcmp(const char* s1, const char* s2)
 
 #define VERSION_STRING_MAX_SIZE	20
 
-// Check if a new version of the software is available by 
-// checking the contents of  
-// http://UPDATE_HOSTNAME/UPDATE_FILE
+// OpenViacam: get the version from the "tag_name" field of the GitHub answer.
+// For example, "v2.2.0" gives "2.2.0". Return false if the field is missing,
+// or if the value is empty, too long, or has characters other than digits and
+// dots. A value that is not correct is never used.
+static
+bool parse_tag_name(const std::string& json, std::string* version)
+{
+	const std::string key("\"tag_name\"");
+	std::string::size_type pos = json.find(key);
+	if (pos == std::string::npos) return false;
+	pos += key.size();
+	// Skip spaces, then expect ':'
+	while (pos < json.size() && isspace(static_cast<unsigned char>(json[pos]))) pos++;
+	if (pos >= json.size() || json[pos] != ':') return false;
+	pos++;
+	// Skip spaces, then expect the opening quote
+	while (pos < json.size() && isspace(static_cast<unsigned char>(json[pos]))) pos++;
+	if (pos >= json.size() || json[pos] != '"') return false;
+	pos++;
+	const std::string::size_type end = json.find('"', pos);
+	if (end == std::string::npos) return false;
+
+	std::string tag = json.substr(pos, end - pos);
+	if (!tag.empty() && (tag[0] == 'v' || tag[0] == 'V')) tag.erase(0, 1);
+	if (tag.empty() || tag.size() > VERSION_STRING_MAX_SIZE) return false;
+	if (tag[0] < '0' || tag[0] > '9') return false;
+	for (std::string::size_type i = 0; i < tag.size(); i++) {
+		const char c = tag[i];
+		if (!((c >= '0' && c <= '9') || c == '.')) return false;
+	}
+
+	if (version) (*version) = tag;
+	return true;
+}
+
+// Check if a new version of the software is available.
+// OpenViacam: this function now asks UPDATE_URL over HTTPS (see above).
+// It runs in a worker thread, so it uses a synchronous request.
 //
 // Return:
-//  1: newer version available 
-//  0: no newer version available
+//  1: newer version available
+//  0: no newer version available (also when no release exists yet)
 //	-1: local version newer than remote!
-//	-2: cannot resolve host name
-//	-3: cannot connect to host
-//  -4: file does not exist (on server)
-//  -5: generic error
+//	-3: cannot connect to host (this includes a certificate error)
+//  -5: generic error (wrong answer from the server)
 
-static 
+static
 int check_updates(std::string* new_version)
 {
-	// Create request on the heap as recommended in the documentation
-	wxHTTP* request= new wxHTTP();
-	if (!request) return -5;
+	wxWebRequestSync request =
+		wxWebSessionSync::GetDefault().CreateRequest(wxT(UPDATE_URL));
+	if (!request.IsOk()) return -5;
 
-	wxInputStream *httpStream = NULL;
-    
-	int retval= 0;
+	request.SetHeader(wxT("Accept"), wxT("application/vnd.github+json"));
+	request.SetHeader(wxT("X-GitHub-Api-Version"), wxT("2022-11-28"));
+	// GitHub requires a User-Agent. It names only the program and its version.
+	request.SetHeader(wxT("User-Agent"), wxT("OpenViacam/") wxT(VERSION));
+	request.SetTimeouts(10000, 10000); // 10 seconds
 
-	request->SetHeader(_T("Content-type"), _T("text/html; charset=utf-8"));
-	request->SetTimeout(10); // 10 seconds of timeout
+	const wxWebRequestBase::Result result = request.Execute();
+	if (result.state == wxWebRequestBase::State_Failed) return -3;
+	if (result.state != wxWebRequestBase::State_Completed) return -5;
 
-	// Start connection request (actually only resolve hostname)
-	if (!request->Connect(_T(UPDATE_HOSTNAME))) {
-		retval= -2;
-		goto check_update_error;
+	const wxWebResponse response = request.GetResponse();
+	if (!response.IsOk()) return -5;
+
+	// 404: the repository has no release yet. This is not an error.
+	if (response.GetStatus() == 404) {
+		if (new_version) (*new_version) = VERSION;
+		return 0;
 	}
+	if (response.GetStatus() != 200) return -5;
 
-	// Set file to request & make connection
-	httpStream = request->GetInputStream(UPDATE_FILE);
-	if (!httpStream) {
-		// Due to a buggy wxHTTP implementation, many errors are reported
-		// this way. User only sees "connection error".
-		retval= -3;
-		goto check_update_error;
-	}
+	// A release answer is a few kilobytes. Refuse a very large answer.
+	if (response.GetContentLength() > 1024 * 1024) return -5;
 
-	if (request->GetError()!= wxPROTO_NOERR) {
-		switch (request->GetError()) {
-			case wxPROTO_CONNERR: retval= -3; break;
-			case wxPROTO_NOFILE: retval= -4; break;
-			default: retval= -5;
-		}
-		goto check_update_error;
-	}
+	std::string version;
+	const wxString body = response.AsString();
+	if (!parse_tag_name(std::string(body.utf8_str()), &version)) return -5;
 
-	// Read file contents up to VERSION_STRING_MAX_SIZE bytes
-	char buffer[VERSION_STRING_MAX_SIZE + 1];
-	{
-		unsigned int read_count= 0;
-		bool is_eof= false;
-
-		while (read_count< VERSION_STRING_MAX_SIZE && !is_eof) {
-			httpStream->Read(&buffer[read_count], VERSION_STRING_MAX_SIZE - read_count);
-			read_count+= static_cast<unsigned int>(httpStream->LastRead());
-			is_eof= httpStream->Eof();
-		}
-		assert (read_count<= VERSION_STRING_MAX_SIZE);
-		buffer[read_count]= 0;	// String terminator
-	}
-
-	retval= versionstrcmp(buffer, VERSION);
-
-	if (new_version) (*new_version)= buffer;
-	 
-check_update_error:
-	if (httpStream) wxDELETE(httpStream);
-	if (request) request->Destroy();
-	return retval;	
+	if (new_version) (*new_version) = version;
+	return versionstrcmp(version.c_str(), VERSION);
 }
 
 DECLARE_EVENT_TYPE(THREAD_FINISHED_EVENT, wxCommandEvent);

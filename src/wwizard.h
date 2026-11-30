@@ -87,6 +87,7 @@ class wxStaticText;
 #define ID_CHECKBOX1 10092
 #define ID_CHECKBOX3 10101
 #define ID_CHECKBOX4 10123
+#define ID_CHECKBOX_UPDATES_AT_STARTUP 10950
 #define SYMBOL_WWIZARD_IDNAME ID_WWIZARD
 ////@end control identifiers
 
@@ -453,6 +454,11 @@ public:
     /// wxEVT_COMMAND_CHECKBOX_CLICKED event handler for ID_CHECKBOX4
     void OnCheckboxEnabledAtStartupClick( wxCommandEvent& event );
 
+#if defined(ENABLE_UPDATES_CHECK)
+    /// OpenViacam: the user says yes or no to the update check (D10).
+    void OnCheckboxUpdatesAtStartupClick( wxCommandEvent& event );
+#endif
+
 ////@end WizardPage4 event handler declarations
 
 ////@begin WizardPage4 member function declarations
@@ -473,6 +479,9 @@ public:
     wxCheckBox* m_chkStartup;
 #endif
     wxCheckBox* m_chkEnabledAtStartup;
+#if defined(ENABLE_UPDATES_CHECK)
+    wxCheckBox* m_chkUpdatesAtStartup;
+#endif
 ////@end WizardPage4 member variables
 	WWizard* m_wizardParent;
 };

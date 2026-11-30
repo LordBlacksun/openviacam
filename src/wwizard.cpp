@@ -1152,6 +1152,9 @@ BEGIN_EVENT_TABLE( WizardPage4, wxWizardPageSimple )
 #endif
 
     EVT_CHECKBOX( ID_CHECKBOX4, WizardPage4::OnCheckboxEnabledAtStartupClick )
+#if defined(ENABLE_UPDATES_CHECK)
+    EVT_CHECKBOX( ID_CHECKBOX_UPDATES_AT_STARTUP, WizardPage4::OnCheckboxUpdatesAtStartupClick )
+#endif
 ////@end WizardPage4 event table entries
 
 END_EVENT_TABLE()
@@ -1215,6 +1218,9 @@ void WizardPage4::Init()
     m_chkStartup = NULL;
 #endif
     m_chkEnabledAtStartup = NULL;
+#if defined(ENABLE_UPDATES_CHECK)
+    m_chkUpdatesAtStartup = NULL;
+#endif
 ////@end WizardPage4 member initialisation
 }
 
@@ -1260,6 +1266,13 @@ void WizardPage4::CreateControls()
         m_chkEnabledAtStartup->SetToolTip(_("If checked the program automatically \nenables cursor control at startup."));
     itemFlexGridSizer79->Add(m_chkEnabledAtStartup, 0, wxALIGN_LEFT|wxALIGN_CENTER_VERTICAL|wxALL, 5);
 
+#if defined(ENABLE_UPDATES_CHECK)
+    // OpenViacam (D10): the update check is off until the user says yes here.
+    m_chkUpdatesAtStartup = new wxCheckBox( itemWizardPageSimple75, ID_CHECKBOX_UPDATES_AT_STARTUP, _("Check for new versions at startup (the program asks GitHub over a secure connection)"), wxDefaultPosition, wxDefaultSize, 0 );
+    m_chkUpdatesAtStartup->SetValue(false);
+    itemFlexGridSizer79->Add(m_chkUpdatesAtStartup, 0, wxALIGN_LEFT|wxALIGN_CENTER_VERTICAL|wxALL, 5);
+#endif
+
     itemFlexGridSizer79->Add(5, 5, 0, wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL|wxALL, 5);
 
     wxStaticText* itemStaticText84 = new wxStaticText( itemWizardPageSimple75, wxID_STATIC, _("You may change the settings through Configuration -> Options"), wxDefaultPosition, wxDefaultSize, 0 );
@@ -1270,6 +1283,9 @@ void WizardPage4::CreateControls()
 
 ////@end WizardPage4 content construction
 	m_chkEnabledAtStartup->SetValue(wxGetApp().GetController().GetEnabledAtStartup());
+#if defined(ENABLE_UPDATES_CHECK)
+	m_chkUpdatesAtStartup->SetValue(wxGetApp().GetController().GetCheckUpdatesAtStartup());
+#endif
 #if defined(__WXGTK__)
 	m_chkStartup->SetValue(wxGetApp().GetController().GetAutostart().IsEnabled());
 #endif
@@ -1785,6 +1801,19 @@ void WizardPage4::OnCheckboxEnabledAtStartupClick( wxCommandEvent& event )
 	wxGetApp().GetController().SetEnabledAtStartup (m_chkEnabledAtStartup->GetValue());
 	event.Skip(false);
 }
+
+#if defined(ENABLE_UPDATES_CHECK)
+/*!
+ * OpenViacam: wxEVT_COMMAND_CHECKBOX_CLICKED event handler for
+ * ID_CHECKBOX_UPDATES_AT_STARTUP (decision D10)
+ */
+
+void WizardPage4::OnCheckboxUpdatesAtStartupClick( wxCommandEvent& event )
+{
+	wxGetApp().GetController().SetCheckUpdatesAtStartup (m_chkUpdatesAtStartup->GetValue());
+	event.Skip(false);
+}
+#endif
 
 
 /*!

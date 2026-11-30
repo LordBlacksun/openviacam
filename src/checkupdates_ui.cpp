@@ -225,7 +225,9 @@ void CheckUpdatesUI::OnButtonCheckupdateCloseClick( wxCommandEvent& event )
 
 void CheckUpdatesUI::OnHyperlinkctrlWebsiteHyperlinkClicked( wxHyperlinkEvent& event )
 {
-	eviacam::OpenEViacamWebsiteOnBrowser();
+	// OpenViacam (D10): new versions are on the GitHub releases page of this
+	// repository. Open it over HTTPS.
+	wxLaunchDefaultBrowser(_T("https://github.com/LordBlacksun/openviacam/releases/latest"));
     event.Skip(false);
 }
 

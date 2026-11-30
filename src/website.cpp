@@ -31,7 +31,8 @@ namespace eviacam {
 static
 wxString GetEViacamWesiteURL()
 {
-	wxString url(_T("http://eviacam.crea-si.com/land.php?lang="));
+	// OpenViacam: HTTPS. The original website redirects plain HTTP to HTTPS.
+	wxString url(_T("https://eviacam.crea-si.com/land.php?lang="));
 
 	url.Append(wxGetApp().GetController().GetLocale()->GetCanonicalName());
 

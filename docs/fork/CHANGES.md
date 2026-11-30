@@ -19,3 +19,10 @@ this repository.
 | 2026-11-30 | Added instructions for AI assistants and the session log. Added decisions D8 and D9 and the status of step A1. No original file changed. | `CLAUDE.md`, `SESSION_LOG.md` (new), `docs/fork/*` |
 | 2026-11-30 | Added a GitHub Actions workflow that builds the Windows x64 program (step A2). Made the plan longer: test methods, steps A1 to A8 and B0 to B9, and open questions. No original file changed. | `.github/workflows/build-windows.yml` (new), `docs/fork/PLAN.md` |
 | 2026-11-30 | Added a sentence to the "Click mode" page of the first-run wizard that says how the dwell click works (step A5). The original text does not change, so its translations stay correct. | `src/wwizard.cpp` |
+| 2026-11-30 | A secure update check (step A3, decision D10). The check now asks the GitHub Releases API over HTTPS (`wxWebRequestSync`), reads only the version number, and accepts only digits and dots. It does not download or run anything. "No release yet" is not an error. The old plain-HTTP request to the original author's server is removed. | `src/checkupdates.cpp` |
+| 2026-11-30 | The update check is off until the user says yes. The default changes from on to off, and the setting has a new key, `checkUpdatesHttpsAtStartup`, so that an old "yes" for the plain-HTTP check is not used. | `src/viacamcontroller.cpp` |
+| 2026-11-30 | The last page of the first-run wizard asks if the program can check for new versions. | `src/wwizard.cpp`, `src/wwizard.h` |
+| 2026-11-30 | The "Check for updates" box in the options shows only when the program has the update check. Its value is set only when the box exists. | `src/wconfiguration.cpp` |
+| 2026-11-30 | New CMake option `OV_UPDATES_CHECK` (on by default) builds the update check. | `CMakeLists.txt` |
+| 2026-11-30 | The link in the update message opens the GitHub releases page of this repository, over HTTPS. | `src/checkupdates_ui.cpp` |
+| 2026-11-30 | The links to the original website (About box and donations to the original author) use HTTPS in place of HTTP. They still go to the original author. | `src/website.cpp` |

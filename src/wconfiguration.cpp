@@ -833,12 +833,15 @@ void WConfiguration::CreateControls()
     m_choLanguage = new wxChoice( itemStaticBoxSizer122->GetStaticBox(), ID_CHOICE_LANGUAGE, wxDefaultPosition, wxDefaultSize, m_choLanguageStrings, 0 );
     itemFlexGridSizer123->Add(m_choLanguage, 0, wxALIGN_LEFT|wxALIGN_CENTER_VERTICAL|wxALL, 5);
 
+#if defined(ENABLE_UPDATES_CHECK)
+    // OpenViacam: show this box only when the program has the update check.
     wxStaticBox* itemStaticBoxSizer126Static = new wxStaticBox(itemPanel109, wxID_ANY, _("Check for updates"));
     wxStaticBoxSizer* itemStaticBoxSizer126 = new wxStaticBoxSizer(itemStaticBoxSizer126Static, wxVERTICAL);
     itemBoxSizer110->Add(itemStaticBoxSizer126, 0, wxGROW|wxALL, 5);
     m_chkCheckUpdatesAtStartup = new wxCheckBox( itemStaticBoxSizer126->GetStaticBox(), ID_CHECKBOX_CHECK_UPDATES, _("Automatically check for updates at startup"), wxDefaultPosition, wxDefaultSize, 0 );
     m_chkCheckUpdatesAtStartup->SetValue(false);
     itemStaticBoxSizer126->Add(m_chkCheckUpdatesAtStartup, 0, wxALIGN_LEFT|wxALL, 5);
+#endif
 
     itemListbook3->AddPage(itemPanel109, _("General options"), false, 1);
 
@@ -1084,7 +1087,9 @@ void WConfiguration::InitializeData ()
 		m_btnCameraSettings->Enable (false);
 
 	// Check updates at startup
-	m_chkCheckUpdatesAtStartup->SetValue(wxGetApp().GetController().GetCheckUpdatesAtStartup());
+	// OpenViacam: the check box exists only when the program has the update check.
+	if (m_chkCheckUpdatesAtStartup)
+		m_chkCheckUpdatesAtStartup->SetValue(wxGetApp().GetController().GetCheckUpdatesAtStartup());
 }
 
 void WConfiguration::UpdateGUIClickOptions()

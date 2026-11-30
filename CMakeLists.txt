@@ -36,6 +36,13 @@ set(OPENVIACAM_DEFINES
     _HAS_STD_BYTE=0
 )
 
+# The secure update check (decision D10): HTTPS to the GitHub Releases API,
+# notify only, off until the user says yes. Turn it off with -DOV_UPDATES_CHECK=OFF.
+option(OV_UPDATES_CHECK "Build the secure update check" ON)
+if(OV_UPDATES_CHECK)
+    list(APPEND OPENVIACAM_DEFINES ENABLE_UPDATES_CHECK)
+endif()
+
 # ---------------------------------------------------------------- simplelog
 add_library(ov_simplelog STATIC simplelog/simplelog.c)
 target_include_directories(ov_simplelog PUBLIC simplelog)

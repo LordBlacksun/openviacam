@@ -69,7 +69,7 @@ CViacamController::CViacamController(void)
 , m_frameRate(0)
 , m_motionCalibrationEnabled(false)
 , m_runWizardAtStartup(false)
-, m_checkUpdatesAtStartup(true)
+, m_checkUpdatesAtStartup(false) // OpenViacam (D10): off until the user says yes
 , m_minimisedAtStartup(false)
 {
 	m_locale= new wxLocale ();
@@ -408,7 +408,9 @@ void CViacamController::WriteAppData(wxConfigBase* pConfObj)
 	// General options
 	m_configManager->WriteLanguage (m_languageId);
 	pConfObj->Write(_T("cameraName"), m_cameraName);
-	pConfObj->Write(_T("checkUpdatesAtStartup"), m_checkUpdatesAtStartup);
+	// OpenViacam (D10): a new key, so that the "yes" that old eViacam saved by
+	// default for its plain-HTTP check is not used for the new HTTPS check.
+	pConfObj->Write(_T("checkUpdatesHttpsAtStartup"), m_checkUpdatesAtStartup);
 }
 
 void CViacamController::WriteProfileData(wxConfigBase* pConfObj)
@@ -429,7 +431,7 @@ void CViacamController::ReadAppData(wxConfigBase* pConfObj)
 	// General options
 	SetLanguage (m_configManager->ReadLanguage());	// Only load, dont't apply
 	pConfObj->Read(_T("cameraName"), &m_cameraName);
-	pConfObj->Read(_T("checkUpdatesAtStartup"), &m_checkUpdatesAtStartup);
+	pConfObj->Read(_T("checkUpdatesHttpsAtStartup"), &m_checkUpdatesAtStartup);
 }
 
 void CViacamController::ReadProfileData(wxConfigBase* pConfObj)
