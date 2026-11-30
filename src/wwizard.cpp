@@ -894,6 +894,13 @@ void WizardPage3::CreateControls()
     itemStaticText69->Wrap(450);
     itemBoxSizer65->Add(itemStaticText69, 0, wxGROW|wxALL, 5);
 
+    // OpenViacam: a new user did not find how to click (first test, 2026-11-30).
+    // This text is added below the original text, which does not change, so that
+    // the existing translations of the original text stay correct.
+    wxStaticText* itemStaticTextHowToClick = new wxStaticText( itemWizardPageSimple61, wxID_STATIC, _("How to click: move the pointer onto the target, then keep your head still. After a short time (1 second at first), the click occurs. Try it on the button \"Click here to test\" above. The click window at the top of the screen sets the type of the next click, for example a double click or a right click."), wxDefaultPosition, wxDefaultSize, 0 );
+    itemStaticTextHowToClick->Wrap(450);
+    itemBoxSizer65->Add(itemStaticTextHowToClick, 0, wxGROW|wxALL, 5);
+
 #if defined(__WXGTK__)
     m_rbGestureClick = new wxRadioButton( itemWizardPageSimple61, ID_RADIOBUTTON_GESTURE_CLICK, _("Gesture click"), wxDefaultPosition, wxDefaultSize, 0 );
     m_rbGestureClick->SetValue(false);

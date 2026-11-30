@@ -18,3 +18,4 @@ this repository.
 | 2026-11-30 | Renamed the local `roundf` to `eviacam_roundf`, because the C runtime now defines `roundf`. The behaviour does not change: an exact 0.5 still rounds down. | `wxutil/mousecontrol.cpp` |
 | 2026-11-30 | Added instructions for AI assistants and the session log. Added decisions D8 and D9 and the status of step A1. No original file changed. | `CLAUDE.md`, `SESSION_LOG.md` (new), `docs/fork/*` |
 | 2026-11-30 | Added a GitHub Actions workflow that builds the Windows x64 program (step A2). Made the plan longer: test methods, steps A1 to A8 and B0 to B9, and open questions. No original file changed. | `.github/workflows/build-windows.yml` (new), `docs/fork/PLAN.md` |
+| 2026-11-30 | Added a sentence to the "Click mode" page of the first-run wizard that says how the dwell click works (step A5). The original text does not change, so its translations stay correct. | `src/wwizard.cpp` |
