@@ -117,3 +117,30 @@ The new method has two stages:
 
 Privacy: each check tells GitHub the IP address of the user. So the check is off
 until the user says yes. The first-run wizard asks.
+
+## D11. How the software reaches users (2026-11-30)
+
+Three channels, in this order:
+
+1. **Part A: the Inno Setup installer** (`OpenViacam-<version>-windows-x64-setup.exe`,
+   made by CI), and a zip file, on GitHub Releases. Part A changes as little as
+   possible, so it keeps this simple, classic installer.
+2. **`winget`**, from release R2, when the installer is signed. A `winget` entry
+   only points to the installer and its SHA-256, so the language of the program
+   does not matter.
+3. **Part B: Velopack** (stable 1.2.161 on 2026-11-30; MIT licence; its core is in
+   Rust and it has an official Rust crate). It installs with one click and updates
+   in the background, and it checks the signature of each update. This gives the
+   second stage of D10 (secure download and install) without new code of our own.
+   It replaces the Inno installer when Part B replaces Part A.
+
+**Microsoft Store: only after a test.** The Store is the easiest channel for a carer:
+no administrator prompt, no warning from Windows, automatic updates, and the Store
+signs the package. But a head mouse must move the pointer over every window,
+also administrator windows and the Windows security prompt (UAC). On Windows this
+needs the `uiAccess` permission, and Store packages can limit it. A head mouse that
+stops at a security prompt is not acceptable. So the Store comes only if a test
+shows that the packaged program can use the pointer at a UAC prompt.
+
+Reason for the order: Part A must reach users soon and simply. Part B gets the
+modern channel, with secure updates.

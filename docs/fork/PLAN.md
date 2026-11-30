@@ -125,6 +125,7 @@ on the T2 numbers and real users (T4) agree.
 | Windows camera | Media Foundation through `windows` (windows-rs) | Direct access, 60 fps, virtual cameras. |
 | Linux camera and pointer | V4L2, and `uinput` for the pointer | `uinput` works on X11 and on Wayland. |
 | Settings | TOML files | Easy to read and to copy between computers. |
+| Install and update | Velopack 1.2.161 (D11) | One-click install, background updates with a signature check (D10 stage 2). Official Rust crate. |
 
 ### Steps
 
@@ -138,7 +139,7 @@ on the T2 numbers and real users (T4) agree.
 | B5 | **New features.** Absolute mode (a neutral head is the screen centre), re-centre, new click methods from landmarks (long blink, mouth open, eyebrow raise). | A user can click without dwell. | T2, T3, T4 |
 | B6 | **First-run wizard for a carer or a therapist.** Camera position check, one test for each click method, a speed test, and profiles. | A carer who never saw the program sets it up for a user in ten minutes. | T4 |
 | B7 | **Linux.** V4L2 and `uinput`. | The pointer moves on GNOME on Wayland and on KDE Plasma. | T3 on a Linux PC or a virtual machine with a webcam |
-| B8 | **Packaging.** Signed installer, `winget`, Linux packages (Flatpak is difficult for `uinput`; see then). | A person installs it with no help. | T3, T4 |
+| B8 | **Packaging (D11).** Velopack installer and signed updates; `winget`; a Microsoft Store test (can the packaged program use the pointer at a UAC prompt?); Linux packages (Flatpak is difficult for `uinput`; see then). | A person installs it with no help, and an update arrives and installs with no action from the user. | T3, T4 |
 | B9 | **Release 1.0 of Part B.** Only when T2 numbers are better than Part A and testers agree. Part A then gets fixes only. | Testers say that they prefer it. | T4 |
 
 ### Status of Part B
