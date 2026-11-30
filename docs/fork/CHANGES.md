@@ -32,3 +32,4 @@ this repository.
 | 2026-11-30 | The CMake build compiles the 18 translations (`po/*.po`) to `<lang>/LC_MESSAGES/eviacam.mo` next to the program (step A4), with `msgfmt.py` from CPython v3.15.2, copied without change. The build fails if a `.mo` file is missing. No original file changed. | `CMakeLists.txt`, `tools/i18n/` (new) |
 | 2026-11-30 | Updated the status of each step in the plan, and added the session log entry for this session. No original file changed. | `docs/fork/PLAN.md`, `SESSION_LOG.md` |
 | 2026-11-30 | Added decision D11 (how the software reaches users) and updated the plan for it. No original file changed. | `docs/fork/DECISIONS.md`, `docs/fork/PLAN.md` |
+| 2026-11-30 | Fixed the path of the vcpkg binary cache in the Windows CI workflow, so that the cache is saved. No original file changed. | `.github/workflows/build-windows.yml` |

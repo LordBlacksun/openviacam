@@ -23,7 +23,9 @@ concurrency:
 env:
   # Must be the same as "builtin-baseline" in vcpkg.json.
   VCPKG_COMMIT: ba33ef1a2fb3c6519e819cd767bb8fd1677f1323
-  VCPKG_BINARY_CACHE: ${{ github.workspace }}\..\vcpkg-binary-cache
+  # An absolute path with no "..": actions/cache does not accept ".." and
+  # only warns, so the cache was never saved (found 2026-11-30).
+  VCPKG_BINARY_CACHE: ${{ github.workspace }}\_vcpkg_bincache
   VCPKG_DISABLE_METRICS: "1"
 
 jobs:

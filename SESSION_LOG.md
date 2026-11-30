@@ -81,6 +81,13 @@ only after a test at the UAC prompt) was committed as `b1023ba` and pushed. CI o
 `b1023ba`: Rust green on Windows and Ubuntu. The merged branches and worktrees
 were removed (each was checked first: no uncommitted work, fully merged).
 
+**Correction (2026-11-30, 12:40).** The Windows CI cache never worked. The cache
+path had "..", which `actions/cache` does not accept; it only printed a warning
+and the step was green, so every run compiled OpenCV and wxWidgets again. Found in
+the log of the save step. The path is now absolute with no "..". The earlier
+statement that the cache "is saved also when a later step fails" was true of the
+design, not of the result.
+
 ### Brief
 
 OpenViacam is public, with CI green on Windows for the C++ program and on
