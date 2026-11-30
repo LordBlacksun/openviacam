@@ -177,6 +177,37 @@ on the T2 numbers and real users (T4) agree.
 | Q6 | The original program has a bug: when "wrap pointer" is on, a move past the left or top edge goes too far, by two times the distance from the pointer to the edge (`wxutil/mousecontrol.cpp`, the sign of the overshoot). Fix it in Part A? | **Decided 2026-11-30: fixed**, as a small separate change, in the C++ program and in the Rust port. Built, not tested by a person. |
 | Q7 | A second wrap bug in the original program: at a corner, a move crosses two edges, and the second warp uses the old position of the first axis, so it undoes the first warp (`wxutil/mousecontrol.cpp`). Fix it in Part A? | **Decided 2026-11-30: fixed**, in the C++ program and in the Rust port. After each warp, the position is set to the warp point. Built, not tested by a person. |
 
+### Questions from the code review of 2026-11-30
+
+Two review agents read the C++ program, the camera code, the Rust crates and the
+build. They fixed 11 clear defects in the code and one in CI (see `CHANGES.md`).
+The items below change behaviour, or are not certain, so the maintainer decides.
+Each item is a finding of a review. Check it again before a fix.
+
+| No. | Question | Recommendation |
+|---|---|---|
+| Q8 | Last page of the first-run wizard: the box "start with Windows" always shows "off", but the saved setting can stay "on" (`src/wwizard.cpp`, `OnWizardpageFinalPageChanged`). Fix it? | Yes: make the box show the true value. |
+| Q9 | Motion calibration: if the user closes a calibration dialog early (Esc), the program can use a NULL dialog pointer (`src/cmotioncalibration.cpp`, `InitMotionCalibration`). Fix it? | Yes: stop the calibration in a correct way when the dialog closes early. |
+| Q10 | Any OpenCV error during tracking ends the program at once, with no message (`src/visionpipeline.cpp`, `ProcessImage`, `exit(1)`). The user loses the pointer with no warning. Fix it? | Yes: write the error to the log, stop the tracker, and tell the user. |
+| Q11 | After a failed camera read, the capture thread uses the old frame again in a loop with no pause (`wxcamwindow/capturethread.cpp`, about line 80). Fix it? | Yes, after a check: a camera that is disconnected can use a full CPU core. |
+| Q12 | At exit, a hotkey message can call a deleted object (`src/hotkeymanager.cpp`; the code has a TODO). The time window is very small. Fix it? | Yes, when a person can test the hotkeys. |
+| Q13 | The wizard window is hidden at the end, never destroyed. Each wizard run keeps one hidden window until exit (`src/wwizardmanager.cpp`). Fix it? | Yes, with a test. |
+| Q14 | The About box does not show the last line of `THANKS` (`src/wabout.cpp`). Fix it? | Yes. It is credit to contributors. |
+| Q15 | The camera code writes a value under `HKEY_LOCAL_MACHINE` at each start (`creavision/crvcamera_cv.cpp`, `VfwCamFpsWorkaround`). It has no effect without administrator rights. Remove it? | Yes. A user program must not change machine settings. |
+| Q16 | Two small thread races in the tracker: the first frame is copied before the lock (`src/visionpipeline.cpp`, about line 335), and the face position has no lock. Fix them? | Yes, with care: this is the tracker of Part A. |
+| Q17 | A negative `locateFaceTimeout` in the settings file becomes a very long wait (`src/visionpipeline.cpp`, about line 496). Fix it? | Yes: ignore a negative value. |
+| Q18 | The camera list leaks a little memory once at each start (`creavision/videoInput.cpp`, `listDevices`). Fix it? | No. The amount is small and it does not grow. |
+| Q19 | Code that the Windows program never runs has defects: the DirectShow capture path (`CCameraWDM::DoQueryFrame`, `videoInput` capture). The program uses the OpenCV camera path. Fix it? | No. Fix it only if a step starts to use that code (for example A6). |
+| Q20 | The dwell click compares the movement of one frame with the tolerance, not the distance from the place where the countdown started (`src/dwellclick.cpp`, with a TODO; Rust `ODD:`). A slow drift of 2 pixels each frame clicks where the pointer ends. Change it? | Yes, in Part B. Part A keeps the feel that users know. |
+| Q21 | "Easy stop" works on each axis alone, not on the length of the movement (`wxutil/mousecontrol.cpp`; Rust `ODD:`). A diagonal movement with one small axis moves on the other axis only. Change it? | Ask a user of a head mouse first. It changes the feel, and it can be intended. |
+| Q22 | A dwell time of 0 (only from a settings file edited by hand) divides 0 by 0 (`wxutil/waittime.cpp`; Rust `ODD:`). The result is not defined in C++. Fix it? | The reviews do not agree. Review A: yes, return 100% when the wait time is 0, with a Rust test. Review B: no, it is harmless, because only one frame shows a wrong progress. The lead recommends A: the fix is one line, and it removes undefined behaviour. |
+
+Reviewed with no change: the wrap limit is one pixel past the screen (Windows
+limits the movement); five special keys use a different conversion path (the
+default hotkeys are not affected); and the other `ODD:` places in the Rust port
+are harmless quirks (rounding, strict comparisons, the speed limit, the
+acceleration ramp, the 49.7-day timer wrap).
+
 ## Estimate
 
 These are estimates, not promises. A "session" is one working session with an

@@ -4,6 +4,80 @@
 Do not change or delete old entries: a correction is a new entry. If this log and the
 project board do not agree, the board is correct.*
 
+## 2026-11-30T13:45:35+01:00 — wrap fixes, a code review with 12 fixes, and the public pages
+
+**Context.** The maintainer asked for the Q6 fix, then for Q7, then for a bug-fixing
+review by two agents (Claude Sonnet 5.5) at a stated cost, and for a professional
+repository. The lead checked each agent fix again before any commit.
+
+**Done.**
+- Q6 (`6219834`) and Q7 (`098868a`): the two "wrap pointer" bugs, fixed in the C++
+  program and in the Rust port, test first (D12).
+- Review A (`bf138ce`): six defects in `src/`, `wxutil/` and `simplelog/`. The most
+  visible: the CPU usage "Low" was stored as "Lowest". Review B found the same bug
+  on its own.
+- Review B (`66c1f67`): five defects in the camera code and the tracker, and one in
+  CI: the installer did not have the 18 translations.
+- Public pages (`7ef9a7c`): a README with the real status, badges and the test
+  build; `docs/fork/CREDITS.md`; a current `SECURITY.md`; D13.
+- GitHub settings, at the maintainer's word: `develop` is the default branch (D13);
+  ten topics; the empty wiki and Projects tab are off; private vulnerability
+  reporting is on (it was off, but `SECURITY.md` sent people to it).
+- The plan has Q8 to Q22: the review items that change behaviour or are not
+  certain.
+
+**Verified.**
+- Q6 and Q7: the Rust tests failed before each fix and passed after it. CI on
+  `098868a`: both workflows green, so the full C++ build has the wrap fixes.
+- Each of the 12 fixes was read again by the lead in its context. Each changed C++
+  file compiles with the release flags (`cl` exit 0), on the final `develop` too.
+- On `7ef9a7c`: `cargo fmt --check` and `cargo clippy -D warnings` clean, `cargo
+  test --workspace` 78 passed, no conflict markers, the commit messages are the
+  approved ones.
+- CI on `7ef9a7c`: Rust and Windows build green. The program download of that run
+  has all 18 translation files (`<lang>/LC_MESSAGES/eviacam.mo`); before review
+  B it had none. The installer grew from 10.2 MB to 10.3 MB. The installer itself
+  was not opened.
+
+**Not tested.** No fix of this session ran in front of a person. Each is "built,
+not tested".
+
+**A correction in the session.** When review B was rebased, one conflict marker
+line (`|||||||`) stayed in `CHANGES.md`. It was found in the output, removed and
+the commit amended before any push.
+
+### State
+
+`develop` = `7ef9a7c` plus this entry, pushed. It is the default branch. `main` is
+`b2b297f`; `master` is upstream `a4032ed`. The work branches `claude/q6-wrap`
+(also on GitHub), `claude/fix-program`, `claude/fix-vision` and `claude/tidy`, and
+their three worktrees, are merged and still exist; removing them needs the
+maintainer's word. The local build folder `out/build/windows-x64-release` still
+points to the folder where the repository was before it moved, so a full local
+build needs a new configure.
+
+### Brief
+
+OpenViacam fixed both "wrap pointer" bugs and 12 defects from a two-agent code
+review, among them a CPU setting that was never kept and an installer without its
+translations. The repository has current public pages, full credits, private
+security reporting, and `develop` as its default branch until R1. Nothing new is
+tested by a person yet. Next: the maintainer's T3 tests, his rulings on Q8 to Q22,
+then A6, A8 and R1.
+
+### Next (open ends)
+
+- The maintainer's T3 tests of A2 to A7, and now of Q6, Q7 and the 12 fixes
+  (for example: CPU usage "Low" stays "Low" after a restart; the installed program
+  shows Italian or Spanish menus).
+- Rulings on Q8 to Q22.
+- Delete the merged work branches and worktrees: on the maintainer's word.
+- A new configure of the local build folder.
+
+slug: viacam
+hash: the commit that adds this entry (on top of 7ef9a7c)
+signed: Claude Opus 5.5 (closer, lead, Q6, Q7, public pages) · Claude Sonnet 5.5 (review A, review B)
+
 ## 2026-11-30T11:55:33+01:00 — the long plan, CI, steps A3 to A7, B0 and B1, and going public
 
 **Context.** The maintainer asked for a long plan and as much work on it as one
