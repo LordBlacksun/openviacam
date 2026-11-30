@@ -17,6 +17,7 @@ it himself. Read these files first:
 | `docs/fork/PLAN.md` | The steps: Part A (preserve the C++ program), Part B (new software in Rust). |
 | `docs/fork/DECISIONS.md` | Each decision, with its date and reasons. |
 | `docs/fork/CHANGES.md` | Each change to the original code (the GPL requires this list). |
+| `docs/fork/CREDITS.md` | The people and the software that OpenViacam uses, with licences. |
 | `SESSION_LOG.md` | What each work session did. The newest entry is at the top. |
 | `.github/README.md`, `.github/CONTRIBUTING.md` | The public pages. |
 
@@ -30,7 +31,8 @@ also need his word.
 ## Branches
 
 - `master`: the original eViacam code from upstream (`cmauri/eviacam`). Never change it.
-- `develop`: the integration branch.
+- `develop`: the integration branch, and the default branch on GitHub until
+  release R1 (D13).
 - `main`: releases only. `develop` goes into `main` at a release.
 - Your own work goes on a branch named `claude/<task>`, made from `develop`. When
   the maintainer says so, it goes into `develop` by fast-forward. Do not open a
@@ -51,7 +53,8 @@ also need his word.
    errors is not a test. Only the maintainer can test with a real webcam. Write
    "built, not tested" until he does.
 6. **No private content** in any tracked file: no real names, no private paths, no
-   secrets. The repository will become public.
+   secrets. The repository is public. (Public credit to authors, contributors and
+   sources, as in `docs/fork/CREDITS.md`, is not private content.)
 
 ## Build on Windows x64
 

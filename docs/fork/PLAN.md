@@ -23,8 +23,8 @@ About 34,000 lines of C++ (C++98 style), with a wxWidgets user interface.
 | Mouse output | `wxutil/mousecontrol.cpp` | `SendInput` on Windows, X11 XTest on Linux. |
 | Camera input | `creavision/` | DirectShow (`videoInput.cpp`) on Windows, V4L2 on Linux. |
 | Build | `CMakeLists.txt` (new), `configure.ac` | CMake and vcpkg on Windows x64 (step A1). Autotools on Linux. |
-| Update check | `src/checkupdates*.cpp` | Plain HTTP to `eviacam.crea-si.com` at each start. |
-| Translations | `po/` | 18 languages. The new Windows build does not compile them yet. |
+| Update check | `src/checkupdates*.cpp` | In the original: plain HTTP to `eviacam.crea-si.com` at each start. Replaced by an HTTPS check in step A3. |
+| Translations | `po/` | 18 languages. The CMake build compiles them (step A4). |
 
 ## Main problems
 
@@ -33,7 +33,8 @@ About 34,000 lines of C++ (C++98 style), with a wxWidgets user interface.
 2. **No Wayland.** On most current Linux desktops the pointer does not move.
 3. **The Windows camera layer is old**: wrong camera with more than one webcam, no
    virtual cameras, no 60 fps, freezes.
-4. **Plain HTTP update check. No tests.**
+4. **Plain HTTP update check. No tests.** (Step A3 replaced the check. Step B1
+   added tests for the logic that Part B ports.)
 5. **New users do not find the click.** In the first test (2026-11-30) the
    maintainer moved the pointer, but did not see how to click.
 

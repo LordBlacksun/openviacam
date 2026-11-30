@@ -144,3 +144,33 @@ shows that the packaged program can use the pointer at a UAC prompt.
 
 Reason for the order: Part A must reach users soon and simply. Part B gets the
 modern channel, with secure updates.
+
+## D12. Two fixes to "wrap pointer" in Part A (2026-11-30)
+
+The maintainer decided to fix two bugs of the original program (plan questions Q6
+and Q7), in the C++ program and in the Rust port. "Wrap pointer" moves the pointer
+to the opposite edge when it goes past an edge. It is off by default.
+
+1. **Q6.** On the left and top edges, the rest of the movement after the wrap had
+   the wrong sign. The pointer went too far, by two times its distance from the
+   edge.
+2. **Q7.** At a corner, a movement crosses two edges. The second wrap used the old
+   position of the first axis, so it undid the first wrap.
+
+Reason: users of the current program meet these bugs, and each fix is small. Part A
+changes as little as possible, but a clear bug that users meet is a reason to
+change it.
+
+The Rust port had copied the old behaviour and marked it `ODD:`. With this
+decision, the port follows the fixed C++ code. The tests show the new values.
+
+## D13. `develop` is the default branch until the first release (2026-11-30)
+
+On GitHub, the default branch is `develop`, not `main`. D6 does not change: `main`
+gets only releases.
+
+Reason: before the first release, `main` shows an old state of the project. With
+`develop` as the default, a visitor sees the current README, plan and status.
+
+**This ends when** release R1 goes into `main`. Then the default branch is `main`
+again.
