@@ -39,9 +39,12 @@ branches, worktrees and the local build folder.
 
 ### State
 
-`develop` = `f9843f2` plus the commit with this entry, on branch
-`claude/review-fixes` in worktree `.worktrees/claude-review-fixes`. The local
-build folder works. Only `develop`, `main` and `master` are left as branches.
+`develop` = `1acef25` (the D14 fixes and this entry) plus a last commit that
+makes this State true, committed and pushed at close. CI on `1acef25`: Build
+(Windows x64) and Rust green; its installer is the one for the T3 tests. The
+work branch `claude/review-fixes` and its worktree are removed, at the
+maintainer's word. Only `develop`, `main` and `master` are left as branches.
+The local build folder works.
 
 ### Brief
 
@@ -61,7 +64,7 @@ then A6, A8 and R1.
 - Q21: ask a user of a head mouse.
 
 slug: viacam
-hash: the commit that adds this entry (on top of f9843f2)
+hash: 1acef25 (the closing correction of State is on top of it)
 signed: Claude Opus 5.5 (closer, D14 fixes, clean-up)
 
 ## 2026-11-30T13:45:35+01:00 — wrap fixes, a code review with 12 fixes, and the public pages

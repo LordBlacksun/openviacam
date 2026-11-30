@@ -62,3 +62,4 @@ this repository.
 | 2026-11-30 | Q22: with a dwell time of 0, the progress is 100%. Before, the code divided 0 by 0. The Rust port does the same, with a test. | `wxutil/waittime.cpp`, `rust/openviacam-dwell/src/lib.rs` |
 | 2026-11-30 | Q20 (Part B only): the Rust dwell click compares the tolerance with the distance from the place where the countdown started, not with the movement of one frame. A very large movement does not overflow now. New tests. The C++ program does not change. | `rust/openviacam-dwell/src/lib.rs` |
 | 2026-11-30 | Decision D14 (the rulings on Q8 to Q22), the plan shows each ruling, and the session log entry. No original file changed. | `docs/fork/DECISIONS.md`, `docs/fork/PLAN.md`, `SESSION_LOG.md` |
+| 2026-11-30 | The session log entry shows the state at the close (CI result, branch and worktree removed). No original file changed. | `SESSION_LOG.md` |
