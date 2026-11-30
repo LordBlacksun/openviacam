@@ -340,19 +340,23 @@ float CMouseControl::MovePointerRel (float dx, float dy, int* dxRes, int* dyRes)
 		GetPointerLocation(mouseX, mouseY);
 		if (mouseX + idx < minWrapX) {
 			idx += mouseX - minWrapX;
-			DoMovePointerAbs(maxWrapX, mouseY);
-		}		
+			mouseX= maxWrapX;
+			DoMovePointerAbs(mouseX, mouseY);
+		}
 		if (mouseX + idx > maxWrapX) {
 			idx -= maxWrapX - mouseX;
-			DoMovePointerAbs(minWrapX, mouseY);
+			mouseX= minWrapX;
+			DoMovePointerAbs(mouseX, mouseY);
 		}
 		if (mouseY + idy < minWrapY) {
 			idy += mouseY - minWrapY;
-			DoMovePointerAbs(mouseX, maxWrapY);
+			mouseY= maxWrapY;
+			DoMovePointerAbs(mouseX, mouseY);
 		}
 		if (mouseY + idy > maxWrapY) {
 			idy -= maxWrapY - mouseY;
-			DoMovePointerAbs(mouseX, minWrapY);
+			mouseY= minWrapY;
+			DoMovePointerAbs(mouseX, mouseY);
 		}
 	}
 

@@ -458,7 +458,7 @@ impl PointerFeel {
 
         let mut idx = eviacam_roundf(dx) as i32;
         let mut idy = eviacam_roundf(dy) as i32;
-        let (mouse_x, mouse_y) = pointer;
+        let (mut mouse_x, mut mouse_y) = pointer;
         let mut motion = Motion {
             dx: 0,
             dy: 0,
@@ -491,30 +491,35 @@ impl PointerFeel {
                 min_wy = area.min_y;
                 max_wy = area.max_y;
             }
-            // ODD: `mouse_x` and `mouse_y` are read once. They are not read
-            // again after a warp. So a warp on the second axis uses the old
-            // position of the first axis, and it undoes the first warp.
-            //
             // After a warp, only the overshoot is still to move. On the left
             // and top sides it is `idx + (mouse_x - min_wx)`. The original
             // C++ code had the wrong sign here (`-=`); OpenViacam fixed it in
             // both programs (plan question Q6). Example: pointer at x = 5,
             // move of -10: the overshoot is -5 (the old code gave -15).
+            //
+            // After each warp, the position is set to the warp point, so a
+            // warp on the second axis keeps the first warp (plan question
+            // Q7). The original C++ code read the position once only, so at
+            // a corner the second warp undid the first.
             if mouse_x + idx < min_wx {
                 idx += mouse_x - min_wx;
-                motion.push_warp(max_wx, mouse_y);
+                mouse_x = max_wx;
+                motion.push_warp(mouse_x, mouse_y);
             }
             if mouse_x + idx > max_wx {
                 idx -= max_wx - mouse_x;
-                motion.push_warp(min_wx, mouse_y);
+                mouse_x = min_wx;
+                motion.push_warp(mouse_x, mouse_y);
             }
             if mouse_y + idy < min_wy {
                 idy += mouse_y - min_wy;
-                motion.push_warp(mouse_x, max_wy);
+                mouse_y = max_wy;
+                motion.push_warp(mouse_x, mouse_y);
             }
             if mouse_y + idy > max_wy {
                 idy -= max_wy - mouse_y;
-                motion.push_warp(mouse_x, min_wy);
+                mouse_y = min_wy;
+                motion.push_warp(mouse_x, mouse_y);
             }
         }
 
@@ -986,16 +991,28 @@ mod tests {
     }
 
     #[test]
-    fn wrap_two_axes_second_warp_undoes_first() {
+    fn wrap_top_left_corner_keeps_both_warps() {
         // Pointer (5, 5), move (-10, -10).
         // x: 5 - 10 < 0: dx = -5, warp (1000, 5).
-        // y: uses the OLD position (5, 5): 5 - 10 < 0: dy = -5,
-        //    warp (5, 800). The x warp is lost: the caller sends (1000, 5)
-        //    and then (5, 800).
+        // y: 5 - 10 < 0: dy = -5, warp (1000, 800). The y warp uses the
+        //    new x, so the x warp is kept. The pointer ends at (995, 795).
+        //    Before the Q7 fix the y warp went to (5, 800) and undid the
+        //    x warp.
         let mut p = wrapper();
         let m = p.move_pointer_rel(-10.0, -10.0, (5, 5));
-        assert_eq!(m.warps(), &[(1000, 5), (5, 800)]);
+        assert_eq!(m.warps(), &[(1000, 5), (1000, 800)]);
         assert_eq!((m.dx, m.dy), (-5, -5));
+    }
+
+    #[test]
+    fn wrap_bottom_right_corner_keeps_both_warps() {
+        // Pointer (995, 795), move (+10, +10).
+        // x: 1005 > 1000: dx = 5, warp (0, 795).
+        // y: 805 > 800: dy = 5, warp (0, 0). The pointer ends at (5, 5).
+        let mut p = wrapper();
+        let m = p.move_pointer_rel(10.0, 10.0, (995, 795));
+        assert_eq!(m.warps(), &[(0, 795), (0, 0)]);
+        assert_eq!((m.dx, m.dy), (5, 5));
     }
 
     #[test]

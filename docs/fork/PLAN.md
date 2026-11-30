@@ -174,6 +174,7 @@ on the T2 numbers and real users (T4) agree.
 | Q4 | Find testers, and whom to ask. | The maintainer chooses. |
 | Q5 | The note to the original author. | Send it at R1, so that there is something to show. |
 | Q6 | The original program has a bug: when "wrap pointer" is on, a move past the left or top edge goes too far, by two times the distance from the pointer to the edge (`wxutil/mousecontrol.cpp`, the sign of the overshoot). Fix it in Part A? | **Decided 2026-11-30: fixed**, as a small separate change, in the C++ program and in the Rust port. Built, not tested by a person. |
+| Q7 | A second wrap bug in the original program: at a corner, a move crosses two edges, and the second warp uses the old position of the first axis, so it undoes the first warp (`wxutil/mousecontrol.cpp`). Fix it in Part A? | **Decided 2026-11-30: fixed**, in the C++ program and in the Rust port. After each warp, the position is set to the warp point. Built, not tested by a person. |
 
 ## Estimate
 
