@@ -67,3 +67,6 @@ src/gui-autosave.pjd
 
 # Eclipse CDT
 .settings/
+
+# OpenViacam CMake build (plan step A1)
+/out/

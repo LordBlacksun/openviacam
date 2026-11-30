@@ -10,3 +10,9 @@ this repository.
 | Date | Change | Files |
 |---|---|---|
 | 2026-11-30 | Added the fork's README, contributing guide, security policy, issue and pull request templates, and these plan documents. No original file changed. | `.github/README.md`, `.github/CONTRIBUTING.md`, `.github/SECURITY.md`, `.github/PULL_REQUEST_TEMPLATE.md`, `.github/ISSUE_TEMPLATE/*`, `docs/fork/*` |
+| 2026-11-30 | Added a CMake and vcpkg build for Windows x64 (step A1). | `CMakeLists.txt`, `CMakePresets.json`, `vcpkg.json`, `cmake/config.h.in` (new) |
+| 2026-11-30 | Added the CMake build folder `/out/` to the ignore list. | `.gitignore` (original file, two lines added) |
+| 2026-11-30 | Removed the include of `streams.h` (DirectShow BaseClasses, not in the Windows SDK) and added local replacements for the two items used from it: a forward declaration of `CFactoryTemplate`, and `FOURCCMap`. | `creavision/videoInput.cpp` |
+| 2026-11-30 | Changed `(char**)NULL` to `(void**)NULL` in the camera choice dialog, for the wxWidgets 3.3 API. | `src/viacamcontroller.cpp` |
+| 2026-11-30 | Put `case wxLANGUAGE_SPANISH_MODERN` behind a version check, because in wxWidgets 3.3 it has the same value as `wxLANGUAGE_SPANISH`. | `src/wviacam.cpp` |
+| 2026-11-30 | Renamed the local `roundf` to `eviacam_roundf`, because the C runtime now defines `roundf`. The behaviour does not change: an exact 0.5 still rounds down. | `wxutil/mousecontrol.cpp` |

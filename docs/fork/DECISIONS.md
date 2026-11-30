@@ -58,3 +58,20 @@ Reason: a public repository that does not build gives users nothing.
 - `develop`: the integration branch. Pull requests go here.
 - `main`: releases. `develop` goes into `main` at a release.
 - `master`: the original eViacam code from upstream, unchanged.
+
+## D7. Windows build: CMake, vcpkg, static (2026-11-30)
+
+The Windows build (step A1) uses CMake with vcpkg in manifest mode
+(`vcpkg.json`), the triplet `x64-windows-static`, and the Visual Studio 2026
+compiler. The result is one `eviacam.exe` with no separate DLLs.
+
+The executable keeps its original name `eviacam.exe` in Part A, so that the
+original code (for example the autostart code) works without change.
+
+**Exception to "latest stable" (written as the rule requires):**
+
+| Dependency | Latest stable upstream | Used | Reason | The exception ends when |
+|---|---|---|---|---|
+| OpenCV | 5.1.0 (2026-11-06) | 4.14.0 | vcpkg has no OpenCV 5 port yet. | vcpkg publishes an `opencv5` port. Then the build moves to it. |
+| wxWidgets | 3.3.4 (2026-10-10) | 3.3.3 | The vcpkg port is at 3.3.3. | The vcpkg port reaches 3.3.4 or later. |
+| CMake | 4.5.1 (2026-11-19) | 4.3.1 | The version inside Visual Studio Build Tools 2026. | Visual Studio updates it, or CI pins a newer one. |

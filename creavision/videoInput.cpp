@@ -33,7 +33,8 @@
 
 //Include Directshow stuff here so we don't worry about needing all the h files.
 #include "DShow.h"
-#include "streams.h"
+// OpenViacam: streams.h (DirectShow BaseClasses) is not used; this file has its own media-type helpers.
+// #include "streams.h"
 #include "qedit.h"
 #include "vector"
 #include "Aviriff.h"
@@ -41,6 +42,14 @@
 
 //for threading
 #include <process.h>
+
+// OpenViacam: replacements for the two DirectShow BaseClasses items that this
+// file uses, because streams.h is not included (see above).
+class CFactoryTemplate;
+static GUID FOURCCMap(DWORD fcc) {
+	GUID g = { fcc, 0x0000, 0x0010, { 0x80, 0x00, 0x00, 0xAA, 0x00, 0x38, 0x9B, 0x71 } };
+	return g;
+}
 
 CFactoryTemplate * g_Templates;
 int g_cTemplates= 0;

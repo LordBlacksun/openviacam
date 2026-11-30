@@ -38,7 +38,9 @@
 #include <windows.h>
 #define MOUSE_EXTRA_INFO 69
 
-inline float roundf(float x) { return (x-floorf(x))>0.5 ? ceilf(x) : floorf(x); }
+// OpenViacam: renamed from roundf, which the C runtime now defines. The name
+// changes, the behaviour does not: an exact 0.5 still rounds down.
+inline float eviacam_roundf(float x) { return (x-floorf(x))>0.5 ? ceilf(x) : floorf(x); }
 
 #else	// WIN32
 //
@@ -311,8 +313,8 @@ float CMouseControl::MovePointerRel (float dx, float dy, int* dxRes, int* dyRes)
 	if (-m_minDeltaThreshold < dx && dx < m_minDeltaThreshold) dx= 0.0f;
 	if (-m_minDeltaThreshold < dy && dy < m_minDeltaThreshold) dy= 0.0f;
 	
-	int idx= (int) roundf(dx);
-	int idy= (int) roundf(dy);
+	int idx= (int) eviacam_roundf(dx);
+	int idy= (int) eviacam_roundf(dy);
 	int mouseX, mouseY;
 	if (m_enabledRestrictedWorkingArea && !m_enabledWrapPointer) {
 		GetPointerLocation (mouseX, mouseY);

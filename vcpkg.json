@@ -1,0 +1,20 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+  "name": "openviacam",
+  "version-string": "2.1.4",
+  "description": "An open continuation of Enable Viacam (eViacam), the free webcam head mouse.",
+  "license": "GPL-3.0-or-later",
+  "builtin-baseline": "ba33ef1a2fb3c6519e819cd767bb8fd1677f1323",
+  "dependencies": [
+    {
+      "name": "opencv4",
+      "default-features": false,
+      "features": [ "calib3d", "msmf" ]
+    },
+    {
+      "name": "wxwidgets",
+      "default-features": false,
+      "features": [ "sound" ]
+    }
+  ]
+}
