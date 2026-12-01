@@ -166,6 +166,29 @@ foreach(po_file ${OV_PO_FILES})
     )
     list(APPEND OV_MO_STAMPS "${stamp}")
 endforeach()
+
+# The translations of wxWidgets itself (standard buttons such as "OK" and
+# "Cancel"), from the wxWidgets source of the version in vcpkg.json, in
+# po/wxstd/<lang>.po (see po/wxstd/SOURCE.md). The program loads the catalog
+# "wxstd" (src/viacamcontroller.cpp), so it goes next to eviacam.mo.
+file(GLOB OV_WXSTD_PO_FILES "${CMAKE_CURRENT_SOURCE_DIR}/po/wxstd/*.po")
+foreach(po_file ${OV_WXSTD_PO_FILES})
+    get_filename_component(lang "${po_file}" NAME_WE)
+    set(mo_dir "$<TARGET_FILE_DIR:eviacam>/${lang}/LC_MESSAGES")
+    set(stamp "${CMAKE_CURRENT_BINARY_DIR}/mo/wxstd-${lang}.stamp")
+    add_custom_command(
+        OUTPUT "${stamp}"
+        COMMAND ${CMAKE_COMMAND} -E make_directory "${mo_dir}"
+        COMMAND "${Python3_EXECUTABLE}" -I "${CMAKE_CURRENT_SOURCE_DIR}/tools/i18n/msgfmt.py"
+                -o "${mo_dir}/wxstd.mo" "${po_file}"
+        COMMAND ${CMAKE_COMMAND} -E sha256sum "${mo_dir}/wxstd.mo"
+        COMMAND ${CMAKE_COMMAND} -E touch "${stamp}"
+        DEPENDS "${po_file}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/i18n/msgfmt.py"
+        COMMENT "Compile wxWidgets translation ${lang}"
+        VERBATIM
+    )
+    list(APPEND OV_MO_STAMPS "${stamp}")
+endforeach()
 add_custom_target(translations ALL DEPENDS ${OV_MO_STAMPS})
 
 # --------------------------------------------------- run-time data files

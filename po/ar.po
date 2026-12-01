@@ -1339,3 +1339,48 @@ msgstr "#نقرتين#"
 
 #~ msgid "&Track face"
 #~ msgstr "&تتبع الوجه"
+
+#: ../src/wwizard.cpp:900
+#, fuzzy
+msgid "How to click: move the pointer onto the target, then keep your head still. After a short time (1 second at first), the click occurs. Try it on the button \"Click here to test\" above. The click window at the top of the screen sets the type of the next click, for example a double click or a right click."
+msgstr "كيفية النقر: حرّك المؤشر إلى الهدف، ثم أبقِ رأسك ثابتًا. بعد وقت قصير (ثانية واحدة في البداية)، تتم النقرة. جرّب ذلك على الزر \"انقر هنا للاختبار\" في الأعلى. تحدد نافذة النقر في أعلى الشاشة نوع النقرة التالية، مثل النقر المزدوج أو النقر بالزر الأيمن."
+
+#: ../src/wwizard.cpp:1271
+#, fuzzy
+msgid "Check for new versions at startup (the program asks GitHub over a secure connection)"
+msgstr "التحقق من وجود إصدارات جديدة عند البدء (يتصل البرنامج بـ GitHub عبر اتصال آمن)"
+
+#: ../src/visionpipeline.cpp:390
+#, fuzzy
+msgid "The motion tracker stopped because of an error. The pointer does not move now. Restart eViacam."
+msgstr "توقف تتبع الحركة بسبب خطأ. المؤشر لا يتحرك الآن. أعد تشغيل eViacam."
+
+#: ../src/viacamcontroller.cpp:528
+#, fuzzy
+msgid "\n\nIf the Windows on-screen keyboard does not start,\ntry another on-screen keyboard program."
+msgstr "\n\nإذا لم تبدأ لوحة المفاتيح على الشاشة في Windows،\nفجرّب برنامج لوحة مفاتيح على الشاشة آخر."
+
+#: ../src/wabout.h:51
+#, fuzzy
+msgid "About OpenViacam"
+msgstr "حول OpenViacam"
+
+#: ../src/wabout.cpp:165
+#, fuzzy
+msgid "Released by the OpenViacam project. Report problems to OpenViacam:"
+msgstr "أصدره مشروع OpenViacam. أبلغ عن المشاكل إلى OpenViacam:"
+
+#: ../src/wabout.cpp:167
+#, fuzzy
+msgid "OpenViacam on GitHub"
+msgstr "OpenViacam على GitHub"
+
+#: ../src/wabout.cpp:170
+#, fuzzy
+msgid "the OpenViacam contributors"
+msgstr "المساهمون في OpenViacam"
+
+#: ../src/wabout.cpp:175
+#, fuzzy
+msgid "Based on Enable Viacam"
+msgstr "مبني على Enable Viacam"

@@ -1294,3 +1294,48 @@ msgstr "#双击#"
 #~ msgstr ""
 #~ "键被其他命令使用。\n"
 #~ "你想试试其他键吗？"
+
+#: ../src/wwizard.cpp:900
+#, fuzzy
+msgid "How to click: move the pointer onto the target, then keep your head still. After a short time (1 second at first), the click occurs. Try it on the button \"Click here to test\" above. The click window at the top of the screen sets the type of the next click, for example a double click or a right click."
+msgstr "如何点击：将指针移到目标上，然后保持头部不动。片刻之后（开始时为 1 秒），即会点击。请在上方的“点这儿测试”按钮上试一试。屏幕顶部的点击窗口用于设置下一次点击的类型，例如双击或右键点击。"
+
+#: ../src/wwizard.cpp:1271
+#, fuzzy
+msgid "Check for new versions at startup (the program asks GitHub over a secure connection)"
+msgstr "启动时检查新版本（程序通过安全连接查询 GitHub）"
+
+#: ../src/visionpipeline.cpp:390
+#, fuzzy
+msgid "The motion tracker stopped because of an error. The pointer does not move now. Restart eViacam."
+msgstr "运动跟踪因错误而停止。指针现在不会移动。请重新启动 eViacam。"
+
+#: ../src/viacamcontroller.cpp:528
+#, fuzzy
+msgid "\n\nIf the Windows on-screen keyboard does not start,\ntry another on-screen keyboard program."
+msgstr "\n\n如果 Windows 屏幕键盘无法启动，\n请尝试其他屏幕键盘程序。"
+
+#: ../src/wabout.h:51
+#, fuzzy
+msgid "About OpenViacam"
+msgstr "关于 OpenViacam"
+
+#: ../src/wabout.cpp:165
+#, fuzzy
+msgid "Released by the OpenViacam project. Report problems to OpenViacam:"
+msgstr "由 OpenViacam 项目发布。请向 OpenViacam 报告问题："
+
+#: ../src/wabout.cpp:167
+#, fuzzy
+msgid "OpenViacam on GitHub"
+msgstr "GitHub 上的 OpenViacam"
+
+#: ../src/wabout.cpp:170
+#, fuzzy
+msgid "the OpenViacam contributors"
+msgstr "OpenViacam 贡献者"
+
+#: ../src/wabout.cpp:175
+#, fuzzy
+msgid "Based on Enable Viacam"
+msgstr "基于 Enable Viacam"

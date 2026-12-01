@@ -1322,3 +1322,48 @@ msgstr "#Clic maintenu#"
 #: ../src/resources/clickWindowTextVertical.xrc:62
 msgid "#Double Click#"
 msgstr "#Double clic#"
+
+#: ../src/wwizard.cpp:900
+#, fuzzy
+msgid "How to click: move the pointer onto the target, then keep your head still. After a short time (1 second at first), the click occurs. Try it on the button \"Click here to test\" above. The click window at the top of the screen sets the type of the next click, for example a double click or a right click."
+msgstr "Comment cliquer : placez le pointeur sur la cible, puis gardez la tête immobile. Après un court instant (1 seconde au début), le clic se produit. Essayez sur le bouton « Cliquez ici pour tester » ci-dessus. La fenêtre de clic en haut de l'écran définit le type du clic suivant, par exemple un double clic ou un clic droit."
+
+#: ../src/wwizard.cpp:1271
+#, fuzzy
+msgid "Check for new versions at startup (the program asks GitHub over a secure connection)"
+msgstr "Rechercher les nouvelles versions au démarrage (le programme interroge GitHub par une connexion sécurisée)"
+
+#: ../src/visionpipeline.cpp:390
+#, fuzzy
+msgid "The motion tracker stopped because of an error. The pointer does not move now. Restart eViacam."
+msgstr "Le suivi du mouvement s'est arrêté à cause d'une erreur. Le pointeur ne bouge plus. Redémarrez eViacam."
+
+#: ../src/viacamcontroller.cpp:528
+#, fuzzy
+msgid "\n\nIf the Windows on-screen keyboard does not start,\ntry another on-screen keyboard program."
+msgstr "\n\nSi le clavier visuel de Windows ne démarre pas,\nessayez un autre programme de clavier visuel."
+
+#: ../src/wabout.h:51
+#, fuzzy
+msgid "About OpenViacam"
+msgstr "À propos d'OpenViacam"
+
+#: ../src/wabout.cpp:165
+#, fuzzy
+msgid "Released by the OpenViacam project. Report problems to OpenViacam:"
+msgstr "Publié par le projet OpenViacam. Signalez les problèmes à OpenViacam :"
+
+#: ../src/wabout.cpp:167
+#, fuzzy
+msgid "OpenViacam on GitHub"
+msgstr "OpenViacam sur GitHub"
+
+#: ../src/wabout.cpp:170
+#, fuzzy
+msgid "the OpenViacam contributors"
+msgstr "les contributeurs d'OpenViacam"
+
+#: ../src/wabout.cpp:175
+#, fuzzy
+msgid "Based on Enable Viacam"
+msgstr "Basé sur Enable Viacam"

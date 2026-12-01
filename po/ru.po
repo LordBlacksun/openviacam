@@ -1329,3 +1329,48 @@ msgstr "#Двойной клик#"
 #~ msgstr ""
 #~ "Эта клавиша используется.\n"
 #~ "Хотите назначить другую?"
+
+#: ../src/wwizard.cpp:900
+#, fuzzy
+msgid "How to click: move the pointer onto the target, then keep your head still. After a short time (1 second at first), the click occurs. Try it on the button \"Click here to test\" above. The click window at the top of the screen sets the type of the next click, for example a double click or a right click."
+msgstr "Как нажать: наведите указатель на цель и держите голову неподвижно. Через короткое время (сначала 1 секунда) произойдёт щелчок. Попробуйте на кнопке «Кликните здесь для проверки» выше. Окно щелчков в верхней части экрана задаёт тип следующего щелчка, например двойной щелчок или щелчок правой кнопкой."
+
+#: ../src/wwizard.cpp:1271
+#, fuzzy
+msgid "Check for new versions at startup (the program asks GitHub over a secure connection)"
+msgstr "Проверять новые версии при запуске (программа обращается к GitHub по защищённому соединению)"
+
+#: ../src/visionpipeline.cpp:390
+#, fuzzy
+msgid "The motion tracker stopped because of an error. The pointer does not move now. Restart eViacam."
+msgstr "Отслеживание движения остановлено из-за ошибки. Указатель сейчас не двигается. Перезапустите eViacam."
+
+#: ../src/viacamcontroller.cpp:528
+#, fuzzy
+msgid "\n\nIf the Windows on-screen keyboard does not start,\ntry another on-screen keyboard program."
+msgstr "\n\nЕсли экранная клавиатура Windows не запускается,\nпопробуйте другую программу экранной клавиатуры."
+
+#: ../src/wabout.h:51
+#, fuzzy
+msgid "About OpenViacam"
+msgstr "О программе OpenViacam"
+
+#: ../src/wabout.cpp:165
+#, fuzzy
+msgid "Released by the OpenViacam project. Report problems to OpenViacam:"
+msgstr "Выпущено проектом OpenViacam. Сообщайте о проблемах в OpenViacam:"
+
+#: ../src/wabout.cpp:167
+#, fuzzy
+msgid "OpenViacam on GitHub"
+msgstr "OpenViacam на GitHub"
+
+#: ../src/wabout.cpp:170
+#, fuzzy
+msgid "the OpenViacam contributors"
+msgstr "участники проекта OpenViacam"
+
+#: ../src/wabout.cpp:175
+#, fuzzy
+msgid "Based on Enable Viacam"
+msgstr "На основе Enable Viacam"

@@ -221,7 +221,11 @@ jobs:
           $helpSource = @(Get-ChildItem doc\help -Recurse -File).Count
           $helpStage = @(Get-ChildItem (Join-Path $stage "help") -Recurse -File).Count
           if ($helpSource -ne $helpStage) { Write-Error "Help files: $helpStage in the installer folder, $helpSource in doc\help."; exit 1 }
-          "Installer folder: {0} files checked, {1} help files." -f $want.Count, $helpStage
+          # The wxWidgets translations (po/wxstd): one wxstd.mo for each file.
+          $wxSource = @(Get-ChildItem po\wxstd -Filter *.po -File).Count
+          $wxStage = @(Get-ChildItem $stage -Recurse -Filter wxstd.mo -File).Count
+          if ($wxSource -ne $wxStage) { Write-Error "wxWidgets translations: $wxStage in the installer folder, $wxSource in po\wxstd."; exit 1 }
+          "Installer folder: {0} files checked, {1} help files, {2} wxWidgets translations." -f $want.Count, $helpStage, $wxStage
           & $env:ISCC "/DAppVersion=$version" "/DSourceDir=$stage" installer\openviacam.iss
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $setup = Get-ChildItem out\installer\*.exe
@@ -262,6 +266,7 @@ jobs:
             out/build/windows-x64-release/help/
             out/build/windows-x64-release/resources/
             out/build/windows-x64-release/*/LC_MESSAGES/eviacam.mo
+            out/build/windows-x64-release/*/LC_MESSAGES/wxstd.mo
             out/build/windows-x64-release/COPYING.txt
             out/build/windows-x64-release/THANKS
             out/build/windows-x64-release/licences/

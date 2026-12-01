@@ -1319,3 +1319,48 @@ msgstr "#Dvigubas paspaudimas#"
 #~ msgstr ""
 #~ "Šis raktas yra naudojamas kitos komandos. \n"
 #~ "Norite pabandyti kitą raktą ?"
+
+#: ../src/wwizard.cpp:900
+#, fuzzy
+msgid "How to click: move the pointer onto the target, then keep your head still. After a short time (1 second at first), the click occurs. Try it on the button \"Click here to test\" above. The click window at the top of the screen sets the type of the next click, for example a double click or a right click."
+msgstr "Kaip spustelėti: nuveskite žymeklį ant tikslo, tada laikykite galvą nejudančią. Po trumpo laiko (iš pradžių 1 sekundės) įvyksta spustelėjimas. Išbandykite tai su mygtuku „Spauskite čia norėdami išbandyti“ viršuje. Spustelėjimų langas ekrano viršuje nustato kito spustelėjimo tipą, pavyzdžiui, dvigubą arba dešinįjį spustelėjimą."
+
+#: ../src/wwizard.cpp:1271
+#, fuzzy
+msgid "Check for new versions at startup (the program asks GitHub over a secure connection)"
+msgstr "Paleidžiant tikrinti, ar yra naujų versijų (programa saugiu ryšiu kreipiasi į GitHub)"
+
+#: ../src/visionpipeline.cpp:390
+#, fuzzy
+msgid "The motion tracker stopped because of an error. The pointer does not move now. Restart eViacam."
+msgstr "Judesio sekimas sustojo dėl klaidos. Žymeklis dabar nejuda. Paleiskite eViacam iš naujo."
+
+#: ../src/viacamcontroller.cpp:528
+#, fuzzy
+msgid "\n\nIf the Windows on-screen keyboard does not start,\ntry another on-screen keyboard program."
+msgstr "\n\nJei Windows ekrano klaviatūra nepasileidžia,\nišbandykite kitą ekrano klaviatūros programą."
+
+#: ../src/wabout.h:51
+#, fuzzy
+msgid "About OpenViacam"
+msgstr "Apie OpenViacam"
+
+#: ../src/wabout.cpp:165
+#, fuzzy
+msgid "Released by the OpenViacam project. Report problems to OpenViacam:"
+msgstr "Išleido projektas OpenViacam. Apie problemas praneškite OpenViacam:"
+
+#: ../src/wabout.cpp:167
+#, fuzzy
+msgid "OpenViacam on GitHub"
+msgstr "OpenViacam GitHub svetainėje"
+
+#: ../src/wabout.cpp:170
+#, fuzzy
+msgid "the OpenViacam contributors"
+msgstr "OpenViacam bendraautoriai"
+
+#: ../src/wabout.cpp:175
+#, fuzzy
+msgid "Based on Enable Viacam"
+msgstr "Sukurta pagal Enable Viacam"

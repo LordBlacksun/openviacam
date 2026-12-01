@@ -11,7 +11,12 @@ Every decision starts from what those users need.
 2. **Report problems.** Use the issue forms. A short video or a log helps a lot.
 3. **Help with setup.** Carers and therapists often install the software. If a
    step is hard for you, that is a fault, and we want to know.
-4. **Translate.** The original program has many translations in `po/`.
+4. **Translate.** The original program has translations in 18 languages in `po/`.
+   OpenViacam added a few new texts. Each has a machine draft, marked "fuzzy",
+   which the program does not show until a person who speaks the language checks
+   it. A Weblate page for translators is planned, so that you can translate in
+   your browser. Until then, open an issue, or a pull request on `po/<language>.po`.
+   Do not change `po/wxstd/`: those are the translations of wxWidgets itself.
 5. **Code.** See below.
 
 ## Code

@@ -40,6 +40,7 @@ The full history of the original project is in this repository, on the branch
 | [wxWidgets](https://www.wxwidgets.org) 3.3.3 | The user interface | wxWindows Library Licence | Built by vcpkg (D7) |
 | videoInput, by Theodore Watson | Camera input on Windows (DirectShow) | MIT-style (the text is in the file) | `creavision/videoInput.*` |
 | libwebcam, by Logitech | Camera controls on Linux | LGPL-3.0-or-later | `creavision/libwebcam/` (Linux build only) |
+| The translations of wxWidgets 3.3.3 (15 languages), by the wxWidgets translators | The standard buttons and dialogs in other languages | wxWindows Library Licence | `po/wxstd/` (see `SOURCE.md` there) |
 | `msgfmt.py`, from CPython v3.15.2 (written by Martin v. Löwis) | Compiles the translations | PSF License Version 2 | `tools/i18n/` (see `SOURCE.md` there) |
 | NASA portrait of astronaut Chris Cassidy (photographer Josh Valcarcel) | Test input for the bench only. It is not in the program. | Public domain (United States government work) | `tools/bench/data/` (see `SOURCE.md` there) |
 | [Inno Setup](https://jrsoftware.org/isinfo.php) 7.1.1 | Makes the Windows installer | Inno Setup License | Downloaded by CI. Not in this repository. |

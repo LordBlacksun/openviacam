@@ -1203,3 +1203,39 @@ msgstr ""
 #: ../src/resources/clickWindowTextVertical.xrc:62
 msgid "#Double Click#"
 msgstr ""
+
+#: ../src/wwizard.cpp:900
+msgid "How to click: move the pointer onto the target, then keep your head still. After a short time (1 second at first), the click occurs. Try it on the button \"Click here to test\" above. The click window at the top of the screen sets the type of the next click, for example a double click or a right click."
+msgstr ""
+
+#: ../src/wwizard.cpp:1271
+msgid "Check for new versions at startup (the program asks GitHub over a secure connection)"
+msgstr ""
+
+#: ../src/visionpipeline.cpp:390
+msgid "The motion tracker stopped because of an error. The pointer does not move now. Restart eViacam."
+msgstr ""
+
+#: ../src/viacamcontroller.cpp:528
+msgid "\n\nIf the Windows on-screen keyboard does not start,\ntry another on-screen keyboard program."
+msgstr ""
+
+#: ../src/wabout.h:51
+msgid "About OpenViacam"
+msgstr ""
+
+#: ../src/wabout.cpp:165
+msgid "Released by the OpenViacam project. Report problems to OpenViacam:"
+msgstr ""
+
+#: ../src/wabout.cpp:167
+msgid "OpenViacam on GitHub"
+msgstr ""
+
+#: ../src/wabout.cpp:170
+msgid "the OpenViacam contributors"
+msgstr ""
+
+#: ../src/wabout.cpp:175
+msgid "Based on Enable Viacam"
+msgstr ""
