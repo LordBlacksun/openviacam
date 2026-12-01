@@ -522,7 +522,10 @@ void CViacamController::OpenOnScreenKeyboard()
 
 			errMsg.Printf (_("Can't execute on-screen keyboard program.\nCommand %s failed.\nPlease, configure it through options dialog."), m_onScreenKeyboardCommand.c_str());
 #if defined(__WXMSW__)
-			errMsg.Append (_("\n\nOn Windows Vista/7 several problems have been reported\nwith the system's default on-screen keyboard (osk). These\nissues are under investigation. Meanwhile you might want\nto disable User Account Control (UAC) to avoid such problems\nor try another osk, e.g. Click-N-Type."));
+			// OpenViacam (Q55): the original text told the user to disable
+			// User Account Control (UAC). That is unsafe advice. Keep only the
+			// safe part: try another on-screen keyboard.
+			errMsg.Append (_("\n\nIf the Windows on-screen keyboard does not start,\ntry another on-screen keyboard program."));
 #endif
 			wxMessageDialog dlg (NULL, errMsg, _("eViacam error"), wxOK | wxICON_ERROR);
 			dlg.ShowModal();

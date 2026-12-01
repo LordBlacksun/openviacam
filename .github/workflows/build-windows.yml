@@ -32,6 +32,12 @@ jobs:
   build:
     runs-on: windows-latest
     timeout-minutes: 180
+    # The build attestation (below) needs a short-lived signing certificate
+    # (id-token) and the right to store the attestation (attestations).
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
 
     steps:
       - name: Check out OpenViacam
@@ -207,6 +213,18 @@ jobs:
           $setup = Get-ChildItem out\installer\*.exe
           if ($setup.Count -ne 1) { Write-Error "Expected one installer, found $($setup.Count)."; exit 1 }
           "{0}: {1:N1} MB" -f $setup.Name, ($setup.Length / 1MB)
+
+      # A signed statement that this workflow built these files from this
+      # commit. Anyone can check a download with:
+      #   gh attestation verify <file> -R LordBlacksun/openviacam
+      # Not for pull requests: a build of outside code must not get our name.
+      - name: Attest the build
+        if: github.event_name != 'pull_request'
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: |
+            out/installer/*.exe
+            out/build/windows-x64-release/eviacam.exe
 
       - name: Upload the installer
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
