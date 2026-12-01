@@ -4,6 +4,82 @@
 Do not change or delete old entries: a correction is a new entry. If this log and the
 project board do not agree, the board is correct.*
 
+## 2026-12-01T01:05:09+01:00 — A6 and A8 landed after a power cut, the review before R1, and the T3 checklist
+
+**Context.** A power cut stopped the session after the last entry. That session
+had committed A6 (`87db3a2`) and A8 (`c93ed9c`) on their branches, and had
+started a review before R1 by two agents (the release path, and the C++ changes
+of A6 and D14). Nothing of it was logged. This session checked the damage,
+landed the work, and finished the review at the maintainer's word.
+
+**Done.**
+- After the power cut: the system event log confirms the unexpected shut-down.
+  The repository and its worktrees were checked: Git objects intact, no damaged
+  tracked file. A6 and A8 went into `develop` by fast-forward.
+- `b91c359`: three release findings fixed (gettext 0.21 for Ubuntu 24.04 LTS and
+  Debian 12, D15; the start-at-sign-in value with `Root: HKA`; a licences folder
+  in the installer and the zip).
+- `59f15ec`: the rest of the review. The cameras now open by their raw position
+  in the DirectShow list, in both camera drivers (one unreadable entry made each
+  later camera open another camera); an ID that two cameras share is not used;
+  the calibration state changes under a lock (Q9); the Windows CI checks that
+  the three version numbers agree and that each `.po` file gives a language
+  folder; the Linux CI allows Git to use the checkout (`safe.directory`).
+- Rulings, all from the maintainer: D16 (Q23: R1 is a normal release with a
+  numeric tag, such as `v2.2.0`, with "preview" in its title), D17 (Q21: no
+  change until a user of a head mouse is asked; Q28: no change), D18 (Q24 to
+  Q27: no change). No review question waits for a ruling now.
+- `docs/fork/TEST-T3.md`: the T3 checklist for R1, nine sections, with the menu
+  and button names read from the source. R1 needs sections 1, 2, 3, 8 and 9.
+
+**Verified.**
+- Windows: release build after the camera and lock fixes, 9 of 9 steps, exit 0,
+  no warning. A test program (not committed) read the DirectShow list with the
+  new code: two cameras, raw position equal to the list number, each with its
+  own ID; it opened no camera.
+- Linux: the CI steps in Docker pass on Ubuntu 26.10 (gettext 1.0) and Debian 12
+  (gettext 0.21), with 18 of 18 translations and no tracked file changed.
+- The new Windows CI checks ran locally: pass, a forced fail, 18 of 18.
+- CI on GitHub: on `b91c359`, Linux failed only at the last `git status` check
+  ("dubious ownership"). On `59f15ec`, `ec6f9f9` and `7bed360`, Rust, Linux and
+  Windows are all green, so the `safe.directory` fix and the new checks work.
+  The installer for T3 is the artifact `openviacam-windows-x64-setup` of the
+  Windows run on `ec6f9f9`.
+
+**Not tested.** No change ran in front of a person. Each is "built, not tested".
+Also not tested: a camera list with an entry that cannot be read (no such device
+here).
+
+### State
+
+`develop` = `7bed360` plus this entry, committed and pushed at close. CI on
+`7bed360`: Rust, Build (Linux) and Build (Windows x64) green. Every question
+from the reviews has a ruling (D14, D16, D17, D18). The merged work branches
+`claude/a6-cameras`, `claude/a8-linux` and `claude/review-fixes` and their
+worktrees still exist; removing them needs the maintainer's word. The main
+folder has `claude/a6-cameras` checked out, which is behind `develop`.
+
+### Brief
+
+OpenViacam's code for release R1 is complete: the camera selection (A6), the
+Linux build in CI (A8) and the fixes of a review before R1 are in `develop`,
+and CI is green on Windows, Linux and Rust. Every review question has a ruling;
+R1 will be a normal GitHub release with a numeric tag. Nothing is tested by a
+person yet. Next: the maintainer runs the T3 checklist (`docs/fork/TEST-T3.md`)
+with a webcam; if sections 1, 2, 3, 8 and 9 pass, tag and publish R1.
+
+### Next (open ends)
+
+- The maintainer's T3 test round with `docs/fork/TEST-T3.md`.
+- Then R1: choose the version number, set it in the three files, tag, publish.
+- Q21: ask a user of a head mouse during T4.
+- The removal of the three merged branches and their worktrees, at the
+  maintainer's word.
+
+slug: viacam
+hash: 7bed360 (this entry is on top of it)
+signed: Claude Opus 5.5 (closer; the session before the power cut was also Claude Opus 5.5)
+
 ## 2026-11-30T17:43:42+01:00 — the rulings on Q8 to Q22, and the clean-up
 
 **Context.** The maintainer said to do two open ends of the last entry: the
