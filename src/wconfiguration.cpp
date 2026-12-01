@@ -1412,8 +1412,11 @@ void WConfiguration::OnCheckboxShowClickwinClick( wxCommandEvent& event )
 	}
 #endif
 		
+	// OpenViacam (Q37): set the value of the check box. Before, this changed
+	// the old value. The Click Window button in the main window changes the
+	// same value, so the check box and the real state could be different.
 	wxGetApp().GetController().GetPointerAction().GetDwellClick().SetUseClickWindow(
-		!wxGetApp().GetController().GetPointerAction().GetDwellClick().GetUseClickWindow()
+		m_chkShowClickWin->IsChecked()
 	);
 	event.Skip(false);
 	Changed ();
@@ -1962,6 +1965,10 @@ void WConfiguration::OnHotkeyCheckboxClick( wxCommandEvent& event )
 	if (event.GetInt()) hkm.EnableHotKey(hk);
 	else hkm.DisableHotKey(hk);
 
+	// OpenViacam (Q36): the key can be in use by another program. Then the hot
+	// key stays off, so show the real state in the check box.
+	((wxCheckBox*)m_controlList[event.GetId()-FIRST_CONTROL_ID])->SetValue(hk.IsEnabled());
+
 	event.Skip(false);
 }
 
@@ -1984,6 +1991,9 @@ void WConfiguration::OnHotkeyButtonClick( wxCommandEvent& event )
 			break;
 		}
 	}
+
+	// OpenViacam (Q36): show the real state of the hot key in the check box.
+	((wxCheckBox*)m_controlList[event.GetId()-FIRST_CONTROL_ID-1])->SetValue(hk.IsEnabled());
 
 	event.Skip(false);
 }

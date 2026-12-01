@@ -196,12 +196,13 @@ bool CMotionCalibration::InitMotionCalibration()
 			if (retvalConfirm== BUTTON_REPEAT) m_state = BEFORE_WAITING_X;
 			else {
 				if (retvalConfirm== BUTTON_OK) changes = true;
-				else if (retvalConfirm== BUTTON_CANCEL) {
+				else {
+					// OpenViacam (Q38): BUTTON_CANCEL, or wxID_CANCEL when the
+					// user closes the dialogue with Alt+F4. Before, the second
+					// case kept the new speeds. Go back to the old speeds.
 					wxGetApp().GetController().GetPointerAction().SetXSpeed(xSpeedBackup);
 					wxGetApp().GetController().GetPointerAction().SetYSpeed(ySpeedBackup);	
 				}
-				else 
-					assert (false);
 
 				m_state = FINISHED;
 			}

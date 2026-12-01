@@ -597,7 +597,7 @@ void CViacamController::ChangeCamera ()
 
 void CViacamController::ShowCameraSettingsDialog ()
 {
-	if (m_enabled && !m_pCameraDialog) {
+	if (m_enabled && (!m_pCameraDialog || !m_pCameraDialog->IsShown())) {
 		wxMessageDialog dlg (
 			NULL, 
 			_("Note that adjusting the camera controls while eViacam\nis enabled may cause loss of pointer control.\nAre you sure you want to continue?"), 
@@ -615,8 +615,11 @@ void CViacamController::ShowCameraSettingsDialog ()
 				wxWindowDestroyEventHandler(CViacamController::WCameraDialogListener::OnDestroy), 
 				NULL, 
 				&m_wCameraDialogListener);
-			m_pCameraDialog->Show(true);
 		}
+		// OpenViacam (Q39): the Close button of the dialogue only hides it
+		// (wxWidgets does this for a dialogue that is not modal). Show it
+		// again here. Before, a second use of the button did nothing.
+		m_pCameraDialog->Show(true);
 		m_pCameraDialog->Raise();
 	}
 }

@@ -184,10 +184,20 @@ bool HotkeyManager::SetHotKeyKeyboardCode (HotKey& hk, KeyboardCode kc) {
 	}
 
 	bool wasEnabled= hk.IsEnabled();
+	KeyboardCode oldKey= hk.GetKey();
 	if (wasEnabled) DisableHotKey(hk);
 	hk.SetKey(kc);
 	bool result= true;
-	if (wasEnabled) result= EnableHotKey(hk);
+	if (wasEnabled) {
+		result= EnableHotKey(hk);
+		if (!result) {
+			// OpenViacam (Q36): the new key is in use. Before, the hot key
+			// stayed off with the new key, but the options window showed it
+			// as on. Go back to the old key and keep it on.
+			hk.SetKey(oldKey);
+			EnableHotKey(hk);
+		}
+	}
 	return result;
 }
 
@@ -228,7 +238,12 @@ void HotkeyManager::HotkeyEventHandler(wxKeyEvent& event) {
 	SLOG_DEBUG("HotKey Handler called, KeyboardCode: %d (%s)", kc.get_native(),
 		static_cast<const char*>(kc.GetName().mb_str()));
 
-	int i= FindByKeyboardCode(kc);
+	// OpenViacam (Q35): the system sends the id of the hot key (it is the
+	// index in m_HotKeys). Use it first. Two hot keys can have the same key
+	// when one of them could not register. A search by key then found the one
+	// that is off, and the other one never ran.
+	int i= event.GetId();
+	if (i< 0 || i>= (int) m_HotKeys.size()) i= FindByKeyboardCode(kc);
 	if (i== -1) return;
 	if (m_HotKeys[i]->IsEnabled()) m_HotKeys[i]->Command();
 }
