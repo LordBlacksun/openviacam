@@ -2,7 +2,10 @@
 # in this directory they are installed into the english dir
 
 SUBDIRS = $(AUTODIRS)  
-dist_pkgdata_DATA= appc_logo.png  stsi_logo.png  guadalinfo_logo.png eviacam_logo.png fve.png click.wav click2.wav
+# OpenViacam (Q46): also install the face detector file, as the Windows build does.
+# The program looks for it here first. Before, it used only the copy of the OpenCV package
+# of the system, so on a system without that package face tracking did not start.
+dist_pkgdata_DATA= appc_logo.png  stsi_logo.png  guadalinfo_logo.png eviacam_logo.png fve.png click.wav click2.wav haarcascade_frontalface_default.xml
 
 dist_noinst_DATA= opencvlicense.txt
 

@@ -208,6 +208,20 @@ jobs:
           Copy-Item (Join-Path $source "help"), (Join-Path $source "resources"), (Join-Path $source "licences") $stage -Recurse
           # The translations: one folder for each language, with LC_MESSAGES\eviacam.mo inside.
           Get-ChildItem $source -Directory | Where-Object { Test-Path (Join-Path $_.FullName "LC_MESSAGES\eviacam.mo") } | Copy-Item -Destination $stage -Recurse
+          # The copy steps above name files or extensions, so a run-time file of
+          # another kind can be left out with no error (this happened to THANKS,
+          # Q29). Check the folder against the source files that the program reads.
+          $want = @()
+          $want += Get-ChildItem doc -File | Where-Object { $_.Extension -in '.png', '.wav' } | ForEach-Object { $_.Name }
+          $want += Get-ChildItem src\data -File | ForEach-Object { $_.Name }
+          $want += 'eviacam.exe', 'COPYING.txt', 'THANKS'
+          $want += Get-ChildItem src\resources -File | Where-Object { $_.Extension -in '.xrc', '.xpm' } | ForEach-Object { "resources\" + $_.Name }
+          $lost = @($want | Where-Object { -not (Test-Path (Join-Path $stage $_)) })
+          if ($lost.Count -gt 0) { Write-Error ("Not in the installer folder: " + ($lost -join ', ')); exit 1 }
+          $helpSource = @(Get-ChildItem doc\help -Recurse -File).Count
+          $helpStage = @(Get-ChildItem (Join-Path $stage "help") -Recurse -File).Count
+          if ($helpSource -ne $helpStage) { Write-Error "Help files: $helpStage in the installer folder, $helpSource in doc\help."; exit 1 }
+          "Installer folder: {0} files checked, {1} help files." -f $want.Count, $helpStage
           & $env:ISCC "/DAppVersion=$version" "/DSourceDir=$stage" installer\openviacam.iss
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $setup = Get-ChildItem out\installer\*.exe

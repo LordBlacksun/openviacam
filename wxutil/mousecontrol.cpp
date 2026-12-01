@@ -131,16 +131,16 @@ CMouseControl::~CMouseControl()
 void CMouseControl::GetScreenSize()
 {
 #if defined(WIN32)
-	// OpenViacam: EnumDisplaySettings needs dmSize and dmDriverExtra to be set
-	DEVMODE devMode;
-	memset (&devMode, 0, sizeof(devMode));
-	devMode.dmSize= sizeof(devMode);
-	// Get screen size. TODO: test with multiple displays
-	BOOL retval= EnumDisplaySettings(NULL, ENUM_CURRENT_SETTINGS, &devMode);
-	if (!retval) { exit (-1); }
-
-	m_ScreenHeight= devMode.dmPelsHeight;
-	m_ScreenWidth= devMode.dmPelsWidth;
+	// OpenViacam (Q45): read the size of the primary screen with GetSystemMetrics.
+	// The program is not DPI aware, so with a display scale above 100%
+	// GetCursorInfo (GetPointerLocation) and the wxWidgets windows use scaled
+	// pixels, but EnumDisplaySettings gave the real pixels. Then the wrap,
+	// the working area and the return of the pointer after a gesture click
+	// used a wrong screen size. GetSystemMetrics uses the same pixels as
+	// GetCursorInfo, so all the pointer maths now use one unit.
+	// TODO: test with multiple displays (only the primary screen is used).
+	m_ScreenHeight= GetSystemMetrics(SM_CYSCREEN);
+	m_ScreenWidth= GetSystemMetrics(SM_CXSCREEN);
 #else // Linux
 	m_ScreenHeight= 
 		DisplayHeight (static_cast<Display*>(m_pDisplay), DefaultScreen (static_cast<Display*>(m_pDisplay)));

@@ -41,6 +41,12 @@ unsigned long CTimeUtil::GetMiliCount()
 	//struct timezone tz;
 	gettimeofday(&tv, NULL); //&tz);
 
-	return (((unsigned long) tv.tv_sec * 1000000 + (unsigned long) tv.tv_usec) / 1000);
+	// OpenViacam (Q47): the seconds are multiplied by 1000, not by 1000000.
+	// Where unsigned long has 32 bits (for example a 32-bit Linux), the old
+	// product wrapped every 71 minutes, then divided by 1000, so the count
+	// jumped back and a running wait time ended at once. Now the count wraps
+	// only at 2^32 ms, as GetTickCount does on Windows, and the wait time
+	// code (unsigned subtraction) handles that. The result is the same on 64 bits.
+	return ((unsigned long) tv.tv_sec * 1000UL + (unsigned long) tv.tv_usec / 1000UL);
 #endif	
 }
