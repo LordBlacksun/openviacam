@@ -4,6 +4,97 @@
 Do not change or delete old entries: a correction is a new entry. If this log and the
 project board do not agree, the board is correct.*
 
+## 2026-12-02T00:11:07+01:00 — the T3 test round, 14 fixes, the build attestation, the R1 page and the translations
+
+**Context.** The maintainer ran the T3 checklist (`docs/fork/TEST-T3.md`) with a
+webcam on Windows 11, one step at a time, with CI installers. The webcam is high
+above the desk, but it saw the face, so the tests with the head worked. Each
+fault found went into a fix, a new installer, and a test again.
+
+**Done.**
+- T3 found three faults, fixed at once: the installer did not contain `THANKS`,
+  so the About box showed an error (Q29, `4a6a02c`); the update check said
+  "Conection failed" for GitHub's 404 "no release yet", because wxWidgets 3.3
+  sets the state "failed" for a status of 400 or more (Q31, `578b5fb`); the
+  About box presented Enable Viacam, not OpenViacam (Q32). The maintainer chose
+  the layout of VeraCrypt's About box: OpenViacam first, then "Based on Enable
+  Viacam" with all the original credit (`62b83a9`).
+- T3 also found three things for after R1, recorded: a slow camera picture
+  while a dialog is open (Q30), a dwell click at start when pointer control is
+  on at startup (Q33), and the docked click window over title bars (Q34).
+- A security review at the maintainer's question found no path to remote code
+  execution. From it: the advice to turn off UAC is removed from an original
+  message (Q55), and each Windows build gets a GitHub build attestation
+  (`actions/attest` v4.2.2, looked up from its source), with the SHA-256 of
+  each file on the R1 page (Q56) (`c4cff92`).
+- At the maintainer's word, with the cost stated and confirmed: one Fable
+  agent made a list of 7 purposeful features (first: recovery when the camera
+  or the tracker fails), and two Sonnet agents found and fixed 9 faults. The
+  lead checked each fix against the code and the wxWidgets source before the
+  commit: Q35 to Q39 in `src/` (`1fcf93b`), Q45 to Q48 in the support code
+  and CI (`99c4479`).
+- `85c845b`: the R1 steps and release page (`docs/fork/RELEASE-R1.md`), and
+  the README, SECURITY.md, PLAN.md and TEST-T3.md made current, in STE.
+- `ac3a2aa`: the wxWidgets translations of 15 languages for the standard
+  buttons (Q57), and the nine new texts in the template and all 18 languages,
+  as hidden machine drafts (fuzzy) for translators (Q58). The maintainer chose
+  a Weblate project (Hosted Weblate, free Libre plan) over Transifex.
+
+**Verified.**
+- T3 by the maintainer, installer of `99c4479`: sections 1 (1.4 not done), 2,
+  3 and 8 pass. Also passed: 4.3 (full calibration) and 5.1.
+- CI on `99c4479`: Rust, Linux and Windows green; the new installer-folder
+  check passed. `gh attestation verify` accepted the downloaded installer: built
+  by `build-windows.yml` on `develop` from commit `99c4479`.
+- The 15 wxWidgets files are identical to upstream v3.3.3 (blob hashes checked
+  against GitHub). All 18 catalogs and the 15 wxWidgets catalogs compile with
+  `msgfmt.py`; the drafts stay hidden; all nine new texts match the program's
+  strings (Italian test with the fuzzy marks removed).
+- CI on `ac3a2aa`: Rust, Linux and Windows green; the installer check printed
+  "57 files checked, 218 help files, 15 wxWidgets translations".
+
+**Not tested.** The Sonnet fixes Q35 to Q39 and Q45 to Q47 ran in front of no
+person. Q45 needs a display scale of 125% or 150%; Q46 needs a Linux install.
+T3 sections 4.1, 4.2, 5.2 and 5.3, 6, 7 and 9 are not done.
+
+### State
+
+`develop` = the commit of this entry, on top of `ac3a2aa`, committed and pushed
+at close. T3: sections 1, 2, 3 and 8 pass; section 9 (uninstall) waits for the
+maintainer's next restart; then R1 can be tagged. The R1 steps and page are in
+`docs/fork/RELEASE-R1.md`; the version of R1 is not chosen yet (recommended
+2.2.0, in three files before the tag). Every Windows build has a verified
+GitHub build attestation. Questions Q29 to Q39, Q45 to Q48 and Q55 to Q58 are
+recorded in `PLAN.md`. The Italian drafts of the nine new texts wait for the
+maintainer's review; the other languages wait for translators on Weblate. The
+merged work branches `claude/thanks-file`, `claude/t3-fixes`,
+`claude/about-box`, `claude/release-trust`, `claude/bugs-src`,
+`claude/bugs-support`, `claude/docs-r1` and `claude/translations` and their
+worktrees remain; removing them needs the maintainer's word.
+
+### Brief
+
+The maintainer's T3 test passed sections 1, 2, 3 and 8; only section 9
+(uninstall) is left before R1, at the next restart. Tonight 14 faults were
+fixed, each Windows build now has a verified GitHub build attestation, the R1
+release page is drafted, and the standard buttons and new texts are ready for
+translation. Next: the Weblate project (Hosted Weblate, Libre plan), the
+Italian review, section 9, the R1 version (2.2.0 recommended), then the tag.
+
+### Next (open ends)
+
+- The Weblate project: account, project, the Libre plan request, the component
+  (`po/*.po`, template `po/eviacam.pot`, branch `develop`), pull requests back.
+- The maintainer reviews the Italian drafts (`clic` or `click`).
+- T3 section 9 at the next restart; the rest of section 5 if wanted.
+- The version of R1, then the steps of `docs/fork/RELEASE-R1.md`.
+- Removing the eight merged work branches and worktrees, at the maintainer's word.
+- The feature list for Part B (recovery first), and Q30, Q33, Q34 after R1.
+
+slug: viacam
+hash: ac3a2aa
+signed: Claude Opus 5.5 (closer, all of the session); Claude Fable 5.2 (feature list) and Claude Sonnet 5.5 (two subagents, Q35 to Q39 and Q45 to Q48), each checked by the closer
+
 ## 2026-12-01T01:05:09+01:00 — A6 and A8 landed after a power cut, the review before R1, and the T3 checklist
 
 **Context.** A power cut stopped the session after the last entry. That session
