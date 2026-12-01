@@ -15,13 +15,14 @@ Do them in this order.
 
 1. **T3 is complete.** Sections 1, 2, 3, 8 and 9 of `TEST-T3.md` pass. Write the
    results in its table.
-2. **Choose the version number.** The program still has the version of the
-   original (2.1.4). The tag of R1 must be higher, and the program must have the
-   same number as the tag. If not, the update check of R1 tells each user that
-   R1 itself is a newer version. Recommendation: **2.2.0**.
+2. **Choose the version number.** Done: **2.2.0** (D19). The tag of R1 must be
+   higher than the original (2.1.4), and the program must have the same number
+   as the tag. If not, the update check of R1 tells each user that R1 itself is
+   a newer version.
 3. **Change the version** in three files, in one commit: `vcpkg.json`
    (`version-string`), `CMakeLists.txt` (`project(... VERSION ...)`) and
-   `configure.ac` (`AC_INIT`). CI checks that the three agree.
+   `configure.ac` (`AC_INIT`). CI checks that the three agree. Done on
+   2026-12-02.
 4. **Bring `develop` into `main`** (fast-forward), and push `main`. The CI runs
    on `main` make the installer, the program folder and the build attestation.
    All three runs (Windows, Linux, Rust) must be green.

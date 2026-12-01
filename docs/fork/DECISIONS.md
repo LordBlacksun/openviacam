@@ -261,3 +261,14 @@ Part A changes as little as possible and each effect is small.
 
 All questions from the review before R1 (Q23 to Q28) are now decided (D16, D17,
 D18).
+
+## D19. The version of R1 is 2.2.0 (2026-12-02)
+
+R1 has the version 2.2.0, and its tag is `v2.2.0`. The maintainer accepted the
+recommendation.
+
+Reason: the last original release is eViacam 2.1.4 (2019). R1 adds new
+features (the installer, the update check, the click help in the wizard), so the
+second number goes up. The first number stays, because R1 is the same program
+with the same settings. The version is in three files: `vcpkg.json`,
+`CMakeLists.txt` and `configure.ac`. CI checks that the three agree.

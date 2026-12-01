@@ -105,7 +105,7 @@ The steps and the text of the release page are in [RELEASE-R1.md](RELEASE-R1.md)
    It is a normal release (not marked "pre-release"), with a tag of digits and
    dots only, so that the update check can find it (D16). The version of the
    program must go up to the version of the tag first; if not, the update check
-   of R1 shows R1 itself as a newer version.
+   of R1 shows R1 itself as a newer version. The version is 2.2.0 (D19).
 2. Apply to SignPath Foundation for free code signing. Their conditions include
    a public repository, an open-source licence, an automatic build, and an earlier
    release. R1 gives the earlier release.
