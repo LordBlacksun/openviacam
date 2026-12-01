@@ -196,7 +196,8 @@ jobs:
           # Make a clean copy of only the files that the program needs.
           $stage = Join-Path $env:RUNNER_TEMP "openviacam-stage"
           New-Item -ItemType Directory -Force $stage | Out-Null
-          Copy-Item (Join-Path $source "eviacam.exe"), (Join-Path $source "COPYING.txt") $stage
+          # THANKS has no extension, so name it here: the About box reads it.
+          Copy-Item (Join-Path $source "eviacam.exe"), (Join-Path $source "COPYING.txt"), (Join-Path $source "THANKS") $stage
           Get-ChildItem $source -File | Where-Object { $_.Extension -in '.png', '.wav', '.xml' } | Copy-Item -Destination $stage
           Copy-Item (Join-Path $source "help"), (Join-Path $source "resources"), (Join-Path $source "licences") $stage -Recurse
           # The translations: one folder for each language, with LC_MESSAGES\eviacam.mo inside.
@@ -230,4 +231,5 @@ jobs:
             out/build/windows-x64-release/resources/
             out/build/windows-x64-release/*/LC_MESSAGES/eviacam.mo
             out/build/windows-x64-release/COPYING.txt
+            out/build/windows-x64-release/THANKS
             out/build/windows-x64-release/licences/

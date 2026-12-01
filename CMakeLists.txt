@@ -175,6 +175,8 @@ set(OV_DATA_FILES
     "${CMAKE_CURRENT_SOURCE_DIR}/src/data/haarcascade_frontalface_default.xml"
     "${CMAKE_CURRENT_SOURCE_DIR}/doc/click.wav"
     "${CMAKE_CURRENT_SOURCE_DIR}/doc/click2.wav"
+    # The About box reads THANKS (src/wabout.cpp).
+    "${CMAKE_CURRENT_SOURCE_DIR}/THANKS"
 )
 file(GLOB OV_DATA_IMAGES "${CMAKE_CURRENT_SOURCE_DIR}/doc/*.png")
 file(GLOB OV_RESOURCE_FILES
