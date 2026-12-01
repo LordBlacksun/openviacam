@@ -150,13 +150,32 @@ void WAbout::CreateControls()
 
 ////@end WAbout content construction
 
+	// OpenViacam (Q32): the box shows OpenViacam first, then the original
+	// program in its own section, "Based on Enable Viacam" (the layout of
+	// VeraCrypt, which is based on TrueCrypt). The original logo, copyright,
+	// donation and website links, thanks and licence do not change.
 	wxString page(_T("\
 		<body bgcolor='#F8F8F8'> \
 		<font face='Arial, Helvetica, sans-serif' size='+1'> \
-		<img src='#DATA_PATH#/eviacam_logo.png' width='303' height='100'/> \
-		<hr align='center' size='1'/> \
-		<strong>Enable Viacam &mdash; v#APPVERSION#</strong><br> \
+		<font size='+3'><strong>OpenViacam</strong></font><br> \
+		<strong>v#APPVERSION#</strong><br> \
 	"));
+	page.Append(_("A webcam based mouse emulator"));
+	page.Append(_T("<p>"));
+	page.Append(_("Released by the OpenViacam project. Report problems to OpenViacam:"));
+	page.Append(_T(" <a href='openviacam'>"));
+	page.Append(_("OpenViacam on GitHub"));
+	page.Append(_T("</a><br>"));
+	page.Append(wxString("\xC2\xA9 2026 ", wxConvUTF8));
+	page.Append(_("the OpenViacam contributors"));
+	page.Append(_T("</p> \
+		<hr align='center' size='1'/> \
+		<strong> \
+	"));
+	page.Append(_("Based on Enable Viacam"));
+	page.Append(_T("</strong> \
+		<p><img src='#DATA_PATH#/eviacam_logo.png' width='303' height='100'/></p> \
+		<p>Enable Viacam &mdash; "));
 	page.Append(_("A webcam based mouse emulator"));
 	page.Append(_T("<p>"));
 	page.Append(wxString(COPYRIGHT, wxConvUTF8));
@@ -169,12 +188,6 @@ void WAbout::CreateControls()
 	"));
 	page.Append(_T("</p><p><a href='website'>"));
 	page.Append(_("Visit website"));
-	// OpenViacam: say that this is a continuation, and where to report problems.
-	// The original text and credits above and below do not change.
-	page.Append(_T("</a></p><p>"));
-	page.Append(_("This is OpenViacam, a continuation of Enable Viacam. The original authors do not make it. Report problems to OpenViacam:"));
-	page.Append(_T(" <a href='openviacam'>"));
-	page.Append(_("OpenViacam on GitHub"));
 	page.Append(_T("</a></p> \
 		<hr align='center' size='1'/> \
 		<strong> \
