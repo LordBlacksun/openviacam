@@ -69,12 +69,12 @@ Part A changes as little as possible. Each change goes into `CHANGES.md`.
 | Step | Work | Done when | Test | Status |
 |---|---|---|---|---|
 | A1 | CMake + vcpkg build on Windows x64, with current OpenCV and wxWidgets. | It builds, and it moves the pointer with a real webcam. | T3 | **Done** 2026-11-30 |
-| A2 | CI on GitHub Actions for the Windows build, with a vcpkg binary cache. The program is a download on each run. | The workflow is green on `develop`, and the download starts on a clean PC. | T1, T3 | CI green on `develop` (2026-11-30). Not yet: the download on a clean PC (T3). |
-| A3 | A secure update check (D10). The old plain-HTTP check is already off: only Autotools can turn it on, and its default is "off". Replace it with a check over HTTPS against GitHub Releases, which only shows a message. Off until the user says yes. Hide the settings box when the check is not in the build. | No plain-HTTP request in any build. With the check on, a newer test release shows the message; with a bad certificate, the check fails safely. | T1, T3 | Stage 1 built (2026-11-30). Not tested (T3). |
+| A2 | CI on GitHub Actions for the Windows build, with a vcpkg binary cache. The program is a download on each run. | The workflow is green on `develop`, and the download starts on a clean PC. | T1, T3 | CI green on `develop` (2026-11-30). T3 on 2026-12-01: the CI installer downloads, installs and runs on the maintainer's PC. Not yet: a PC with no build tools (T3 test 1.4). |
+| A3 | A secure update check (D10). The old plain-HTTP check is already off: only Autotools can turn it on, and its default is "off". Replace it with a check over HTTPS against GitHub Releases, which only shows a message. Off until the user says yes. Hide the settings box when the check is not in the build. | No plain-HTTP request in any build. With the check on, a newer test release shows the message; with a bad certificate, the check fails safely. | T1, T3 | **Tested 2026-12-01 (T3 section 8):** off by default; "No updates available" from the menu, after the fix Q31. Not tested: a newer test release, and a bad certificate. |
 | A4 | Compile the translations (`po/*.po` to `.mo`) in the CMake build and put them next to the program. | The program shows its menus in Spanish and in Italian when the system language is Spanish or Italian. | T3 | Built (2026-11-30): 18 catalogs, with CPython's `msgfmt.py`. Not tested: the program in another language (T3). Still open: the wxWidgets catalog for standard buttons (they stay in English). |
-| A5 | First run: explain the click. Change the text of the first-run wizard so that it says how the dwell click works (keep the pointer still), and where the click bar is. Text only. | A person who never used the program clicks a button in the first minute, with no help. | T3, then T4 | Built (2026-11-30). Not tested. |
+| A5 | First run: explain the click. Change the text of the first-run wizard so that it says how the dwell click works (keep the pointer still), and where the click bar is. Text only. | A person who never used the program clicks a button in the first minute, with no help. | T3, then T4 | **Tested 2026-12-01 (T3 section 2):** the text shows, and the maintainer clicked the test button with the head mouse. T4 (a new user) is still to do. |
 | A6 | Camera list: stable device IDs, and virtual cameras (for example OBS). | Two cameras are listed and opened correctly. The choice is the same after a restart. | T3 (the OBS virtual camera can be the second camera) | Built (2026-11-30). A test program with the camera library listed two cameras on the maintainer's PC, a webcam and the OBS virtual camera, each with a stable ID, and read a frame from each. Not tested in the program (T3): select the second camera, restart, and check that it is the same camera. |
-| A7 | Installer for Windows x64 (Inno Setup, see Q3), made by CI. Start menu entry, uninstall, optional start with Windows. | A person who does not build software installs it, uses it and removes it. | T3, then T4 | Built in CI (2026-11-30): a 10.2 MB setup file, not signed yet. Not tested (T3). |
+| A7 | Installer for Windows x64 (Inno Setup, see Q3), made by CI. Start menu entry, uninstall, optional start with Windows. | A person who does not build software installs it, uses it and removes it. | T3, then T4 | Built in CI (2026-11-30): a 10.8 MB setup file, not signed yet. **T3 on 2026-12-01:** install, Start menu entry, start at sign-in (the setting) and the program pass (sections 1 to 3). Uninstall (section 9) is still to do. |
 | A8 | Linux: the original Autotools build in CI on the current Ubuntu. Fix only what stops the build. | CI is green for Linux. | T1 | Built (2026-11-30): the full build passes in an Ubuntu 26.10 container on the maintainer's PC (the program and 18 translation files; no tracked file changes). CI on GitHub green on `develop` (2026-11-30). |
 
 ### Gate P: going public
@@ -96,12 +96,16 @@ runs often (see Q2).
 
 After A2, A3, A5 and A7, and Gate P:
 
+The steps and the text of the release page are in [RELEASE-R1.md](RELEASE-R1.md).
+
 1. A preview release on GitHub Releases: the installer and a zip file. The page
    says that it is a preview, which tests it passed, and that it is not signed yet.
    The page also gives the SHA-256 of each file, says that GitHub is the only
    download place, and tells how to check the build attestation (Q56).
    It is a normal release (not marked "pre-release"), with a tag of digits and
-   dots only, so that the update check can find it (D16).
+   dots only, so that the update check can find it (D16). The version of the
+   program must go up to the version of the tag first; if not, the update check
+   of R1 shows R1 itself as a newer version.
 2. Apply to SignPath Foundation for free code signing. Their conditions include
    a public repository, an open-source licence, an automatic build, and an earlier
    release. R1 gives the earlier release.

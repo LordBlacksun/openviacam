@@ -16,24 +16,30 @@ official eViacam release.
 
 ## Status
 
-> **Preview. Not released. Not tested by users yet.**
+> **Preview. Not released yet. Not tested by users of a head mouse yet.**
 > If you need a head mouse today, use the last original release, eViacam 2.1.4,
 > from <https://github.com/cmauri/eviacam>.
 
-What works now:
+What works now (the maintainer tested it with a webcam on Windows 11 on
+2026-12-01, with the checklist [TEST-T3.md](../docs/fork/TEST-T3.md)):
 
-- The original program builds again on 64-bit Windows, with current libraries.
-  The maintainer moved the pointer with a webcam on 2026-11-30.
-- Each change is built by GitHub Actions: the program, an installer, and the new
-  Rust code with its tests.
-- New in the program: a secure, opt-in update check over HTTPS; compiled
-  translations (18 languages); a clearer first-run page about the dwell click; a
-  per-user Windows installer; two fixes to "wrap pointer".
+- The installer: it installs for your user only, with no administrator rights,
+  and it can start OpenViacam when you sign in.
+- The first-run wizard, with a clear page about the dwell click.
+- The pointer and the dwell click with a webcam, the assisted calibration, and
+  saved settings.
+- The update check: off until you turn it on, over HTTPS, and it downloads
+  nothing.
+- The About box: it shows OpenViacam first, and the original Enable Viacam with
+  all its credit below.
 
 What is not done yet:
 
-- No release. The new parts are built, but a person has not tested them yet.
-- The installer is not signed, so Windows shows a warning.
+- The first release (R1). It waits for one last test: uninstall.
+- The installer is not signed, so Windows shows a warning. Code signing is
+  planned for the release after R1.
+- Some parts are built but not tested yet: two cameras, other languages,
+  display scaling above 100%, and the hot keys.
 - On Linux, CI builds the original program (Autotools, current Ubuntu), but
   nobody has tested it on a Linux desktop. The update check is not in the
   Linux build.
@@ -50,7 +56,9 @@ Only if you want to help test. This build is not for daily use.
 2. Under **Artifacts**, download `openviacam-windows-x64-setup` (the installer)
    or `openviacam-windows-x64` (the program in a folder). You must sign in to
    GitHub to download. GitHub keeps each build for 14 days.
-3. Tell us what happened. See [CONTRIBUTING.md](CONTRIBUTING.md).
+3. Optional: check that GitHub Actions built the file from this repository:
+   `gh attestation verify <file> -R LordBlacksun/openviacam`.
+4. Tell us what happened. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Why this project exists
 

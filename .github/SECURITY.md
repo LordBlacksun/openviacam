@@ -23,5 +23,13 @@ original eViacam 2.1.4 gets no fixes from this project.
 - The Windows installer is not signed yet. Windows shows a warning when you start
   it. Code signing is planned for release R2 (see
   [docs/fork/PLAN.md](../docs/fork/PLAN.md)).
+- Until then, you can check a download in two ways. Each release page gives the
+  SHA-256 of each file. And each Windows build has a GitHub build attestation,
+  which proves that GitHub Actions built the file from this repository:
+  `gh attestation verify <file> -R LordBlacksun/openviacam`.
+- Download OpenViacam only from this repository. Other sites can give a changed
+  copy.
+- An original error message told users to turn off User Account Control (UAC).
+  OpenViacam removed that advice. Do not turn off UAC for OpenViacam.
 - OpenViacam processes the camera image on the computer only. It does not send images
   anywhere. A change that sends camera data off the computer will not be accepted.

@@ -21,7 +21,7 @@ Do all tests with one installer. Write its version and the commit of its CI run.
 | No. | Do this | You must see |
 |---|---|---|
 | 1.1 | Run the setup file. Choose "Install for me only". | No administrator prompt. |
-| 1.2 | On the tasks page, select "Start OpenViacam when a user signs in to Windows". Finish the install. | The program starts at the end of the install. |
+| 1.2 | On the tasks page, select "Start OpenViacam when a user signs in to Windows". This box is off by default, so you must click it. Finish the install. | The program starts at the end of the install. |
 | 1.3 | Open the Start menu, click **All**, and go to the letter O. (The Start search can need some time to find a new program.) | An entry "OpenViacam". |
 | 1.4 | If you have a PC with no build tools on it, do 1.1 to 1.3 there too. If not, write "not done". | The program starts there. No error about a missing DLL. |
 
@@ -29,7 +29,7 @@ Do all tests with one installer. Write its version and the commit of its CI run.
 
 | No. | Do this | You must see |
 |---|---|---|
-| 2.1 | Let the first-run wizard start (**Configuration > Wizard...** if it does not). Go to the page about the click mode. | Below the original text: "How to click: move the pointer onto the target, then keep your head still...". |
+| 2.1 | Let the first-run wizard start. If it does not start (for example because the PC has settings from an earlier run), open **Configuration > Wizard...**. Go to the page about the click mode. It comes after the two calibration pages. | Below the original text: "How to click: move the pointer onto the target, then keep your head still...". |
 | 2.2 | Do what the text says, on the button "Click here to test". | The click occurs. The pointer follows your head. |
 | 2.3 | On the last page, look at the box "Check for new versions at startup...". | The box is off. |
 | 2.4 | On the last page, select "Enable eViacam at startup". Click **Finish**. | The wizard closes. |
@@ -82,7 +82,7 @@ Do all tests with one installer. Write its version and the commit of its CI run.
 |---|---|---|
 | 8.1 | **General options**: look at "Automatically check for updates at startup". | The box is off. |
 | 8.2 | **Help > Check for updates**. | "No updates available". (There is no release yet.) |
-| 8.3 | **Help > About...**. Look at the last line of the thanks. | "... and many other! Thanks all!" (Q14). |
+| 8.3 | **Help > About...**. Scroll to the end. | At the top: OpenViacam, its version and a link to GitHub. Below: "Based on Enable Viacam". No error about `THANKS`. The last line of the thanks: "... and many other! Thanks all!" (Q14, Q29, Q32). |
 
 ## 9. Uninstall (A7)
 
@@ -94,19 +94,19 @@ Do all tests with one installer. Write its version and the commit of its CI run.
 
 ## Results
 
-Installer version: ______  CI commit: ______  Date: ______  Windows version: ______
+Installer version: 2.1.4  CI commit: `99c4479`  Date: 2026-12-01  Windows version: Windows 11 Home
 
 | Section | Pass / Fail / Not done | Notes |
 |---|---|---|
-| 1. Install | | |
-| 2. First run and the click | | |
-| 3. Daily use and saved settings | | |
-| 4. Calibration and Esc | | |
-| 5. Hotkeys and exit | | |
-| 6. Two cameras | | |
-| 7. Language | | |
-| 8. Update check and About box | | |
-| 9. Uninstall | | |
+| 1. Install | Pass | 1.4 not done (no second PC). |
+| 2. First run and the click | Pass | |
+| 3. Daily use and saved settings | Pass | Once the Options window opened at start: a dwell click before the user was ready (Q33). |
+| 4. Calibration and Esc | Not done | 4.3 (full calibration) passed. 4.1 and 4.2 not done. |
+| 5. Hotkeys and exit | Not done | 5.1 passed. |
+| 6. Two cameras | Not done | |
+| 7. Language | Not done | |
+| 8. Update check and About box | Pass | After the fixes Q29 (THANKS), Q31 (update check) and Q32 (About box). |
+| 9. Uninstall | Not done | Waits for the next restart of the PC. |
 
 R1 needs sections 1, 2, 3, 8 and 9 to pass (steps A2, A3, A5, A7). A failure
 in any section goes to `PLAN.md` before R1.
