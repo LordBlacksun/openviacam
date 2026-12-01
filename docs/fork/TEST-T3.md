@@ -22,7 +22,7 @@ Do all tests with one installer. Write its version and the commit of its CI run.
 |---|---|---|
 | 1.1 | Run the setup file. Choose "Install for me only". | No administrator prompt. |
 | 1.2 | On the tasks page, select "Start OpenViacam when a user signs in to Windows". Finish the install. | The program starts at the end of the install. |
-| 1.3 | Open the Start menu. | An entry "OpenViacam". |
+| 1.3 | Open the Start menu, click **All**, and go to the letter O. (The Start search can need some time to find a new program.) | An entry "OpenViacam". |
 | 1.4 | If you have a PC with no build tools on it, do 1.1 to 1.3 there too. If not, write "not done". | The program starts there. No error about a missing DLL. |
 
 ## 2. First run and the click (A5, Q8, Q13)

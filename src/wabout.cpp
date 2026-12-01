@@ -36,6 +36,7 @@
 
 #include <wx/stdpaths.h>
 #include <wx/textfile.h>
+#include <wx/utils.h>	// OpenViacam: wxLaunchDefaultBrowser
 #include "wabout.h"
 #include "eviacamapp.h"
 #include "viacamcontroller.h"
@@ -168,6 +169,12 @@ void WAbout::CreateControls()
 	"));
 	page.Append(_T("</p><p><a href='website'>"));
 	page.Append(_("Visit website"));
+	// OpenViacam: say that this is a continuation, and where to report problems.
+	// The original text and credits above and below do not change.
+	page.Append(_T("</a></p><p>"));
+	page.Append(_("This is OpenViacam, a continuation of Enable Viacam. The original authors do not make it. Report problems to OpenViacam:"));
+	page.Append(_T(" <a href='openviacam'>"));
+	page.Append(_("OpenViacam on GitHub"));
 	page.Append(_T("</a></p> \
 		<hr align='center' size='1'/> \
 		<strong> \
@@ -275,6 +282,8 @@ void WAbout::OnHtmlwindowLinkClicked( wxHtmlLinkEvent& event )
 {
 	if (!event.GetLinkInfo().GetHref().CmpNoCase(_T("donation")))
 		eviacam::OpenDonationsEViacamWebsiteOnBrowser();
+	else if (!event.GetLinkInfo().GetHref().CmpNoCase(_T("openviacam")))
+		wxLaunchDefaultBrowser(_T("https://github.com/LordBlacksun/openviacam"));
 	else
 		eviacam::OpenEViacamWebsiteOnBrowser();
 

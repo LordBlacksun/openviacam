@@ -138,18 +138,22 @@ int check_updates(std::string* new_version)
 	request.SetTimeouts(10000, 10000); // 10 seconds
 
 	const wxWebRequestBase::Result result = request.Execute();
-	if (result.state == wxWebRequestBase::State_Failed) return -3;
-	if (result.state != wxWebRequestBase::State_Completed) return -5;
 
+	// wxWidgets also sets State_Failed when the server answers with a status of
+	// 400 or more (GetResultFromHTTPStatus in its webrequest.cpp). So look at
+	// the answer first: when the server answered, its status decides. Only no
+	// answer at all is a connection failure.
 	const wxWebResponse response = request.GetResponse();
-	if (!response.IsOk()) return -5;
+	const int status = response.IsOk() ? response.GetStatus() : 0;
 
 	// 404: the repository has no release yet. This is not an error.
-	if (response.GetStatus() == 404) {
+	if (status == 404) {
 		if (new_version) (*new_version) = VERSION;
 		return 0;
 	}
-	if (response.GetStatus() != 200) return -5;
+	if (result.state == wxWebRequestBase::State_Failed && status == 0) return -3;
+	if (result.state != wxWebRequestBase::State_Completed) return -5;
+	if (status != 200) return -5;
 
 	// A release answer is a few kilobytes. Refuse a very large answer.
 	if (response.GetContentLength() > 1024 * 1024) return -5;

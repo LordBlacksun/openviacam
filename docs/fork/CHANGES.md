@@ -85,3 +85,6 @@ this repository.
 | 2026-12-01 | The session log entry for this session. No original file changed. | `SESSION_LOG.md` |
 | 2026-12-01 | The session log entry shows the state after the close: the merged work branches and their worktrees are removed. No original file changed. | `SESSION_LOG.md` |
 | 2026-12-01 | The Windows build copies `THANKS` next to the program, and the CI installer and the program upload include it, so the About box can show the thanks (Q29). Before, only the Linux build installed it. No original file changed. | `CMakeLists.txt`, `.github/workflows/build-windows.yml`, `docs/fork/PLAN.md` |
+| 2026-12-01 | The update check reads the answer of GitHub before it looks at the request state, because wxWidgets 3.3 sets the state "failed" also for a status of 400 or more. Now 404 (no release yet) gives "No updates available", and only no answer at all gives "Connection failed" (Q31). | `src/checkupdates.cpp` |
+| 2026-12-01 | The About box has a paragraph that says that this is OpenViacam, a continuation of Enable Viacam, with a link to the repository on GitHub (Q32). The original text and credits do not change. | `src/wabout.cpp` |
+| 2026-12-01 | Questions Q31 to Q34 from the T3 test, and a hint for test 1.3. No original file changed. | `docs/fork/PLAN.md`, `docs/fork/TEST-T3.md` |
