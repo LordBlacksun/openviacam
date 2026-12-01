@@ -99,3 +99,4 @@ this repository.
 | 2026-12-02 | The session log entry for this session. No original file changed. | `SESSION_LOG.md` |
 | 2026-12-02 | The version is 2.2.0, the version of release R1 (D19). Before, it was 2.1.4, the version of the last original release. | `configure.ac`, `vcpkg.json`, `CMakeLists.txt`, `docs/fork/DECISIONS.md`, `docs/fork/RELEASE-R1.md`, `docs/fork/PLAN.md` |
 | 2026-12-02 | A project page for GitHub Pages (new files): what the program does, a download link to the latest release, why the project exists, how to help, and the credit to the original author. The page has no scripts and loads no outside files. A workflow publishes it from `main`. No original file changed. | `site/index.html` (new), `site/style.css` (new), `.github/workflows/pages.yml` (new) |
+| 2026-12-02 | The session log entry for the version 2.2.0 and the project page. No original file changed. | `SESSION_LOG.md` |

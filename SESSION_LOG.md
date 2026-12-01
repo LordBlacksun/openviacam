@@ -4,6 +4,86 @@
 Do not change or delete old entries: a correction is a new entry. If this log and the
 project board do not agree, the board is correct.*
 
+## 2026-12-02T00:39:49+01:00 — the version 2.2.0, the project page, and the plan for T3 section 9
+
+**Context.** The maintainer asked for the uninstall test, a release checklist, a
+GitHub Pages site and the first release. He also asked two questions: does a
+Pages site need rate limiting, and is a security review with another model
+necessary before R1.
+
+**Done.**
+- Answers given. Pages: no rate limiting is necessary or possible. Pages sends
+  only static files from GitHub's network; the page has no scripts, no forms
+  and no outside files. A security review: not necessary for R1, because a
+  review ran in the session before and R1 downloads nothing. Recommended
+  before R2, which adds an installer download (D10, stage 2).
+- `8d6b9a0`: the version is 2.2.0 in `vcpkg.json`, `CMakeLists.txt` and
+  `configure.ac`, at the maintainer's word (D19). `RELEASE-R1.md` steps 2 and
+  3 are done.
+- `05d5bbb`: a project page for GitHub Pages (`site/index.html`,
+  `site/style.css`) and its workflow (`.github/workflows/pages.yml`,
+  `upload-pages-artifact` v5.0.0 and `deploy-pages` v5.0.1, looked up from
+  their releases, pinned to commit hashes). The page has the maintainer's own
+  text "Why this project exists", in simple English, with the credit to César
+  Mauri Loba. Large text and a large download button for users of a head mouse.
+  A Content-Security-Policy permits only the page's own stylesheet.
+- Both commits went into `develop` by fast-forward, at the maintainer's word
+  (the page commit was rebased onto the version commit; the one conflict in
+  `CHANGES.md` kept both lines).
+- Before the uninstall test, a record of what the installer put on the PC: the
+  start entry (`HKCU\...\Run\OpenViacam`, switched on), the uninstall entry
+  (per user, 2.1.4), the Start menu shortcut, the program folder under the
+  user's local programs folder, and the settings key `HKCU\Software\eviacam`.
+  After the uninstall, all must be gone except the settings key.
+
+**Verified.**
+- The three version numbers agree: the CI check, run locally, gave one value,
+  2.2.0.
+- CI on `05d5bbb`: Rust, Build (Linux) and Build (Windows x64) green.
+- The page renders in Edge (headless screenshot, dark mode). Every repository
+  file that it links to exists.
+
+**Not tested.** The Pages workflow has not run: it runs only on `main`. The 2.2.0
+build ran in front of no person.
+
+### State
+
+`develop` = the commit of this entry, on top of `05d5bbb`, committed and pushed
+at close. The version is 2.2.0 (D19). T3: sections 1, 2, 3 and 8 pass;
+section 9 waits for the maintainer's next normal start of the PC: OpenViacam
+must start at sign-in (9.1); then he uninstalls it (9.2), and a registry check
+against the record in this entry replaces the second sign-out (9.3). Then R1
+follows `docs/fork/RELEASE-R1.md` steps 4 to 9. The project page is in
+`site/`; it goes live after R1, when `main` is the default branch and Pages
+uses "GitHub Actions" as its source. Ten merged work branches and their
+worktrees remain (the eight of the session before, plus
+`claude/version-2.2.0` and `claude/site`), all unlocked; removing them needs
+the maintainer's word.
+
+### Brief
+
+The version is now 2.2.0, and a project page for GitHub Pages is ready, with
+the maintainer's own words and the credit to the original author. CI is green
+on both commits. Only T3 section 9 is left before R1: at the next start of the
+PC, OpenViacam must start by itself; then the maintainer uninstalls it, and a
+registry check confirms the result. Next: R1 steps 4 to 9, then the default
+branch and the Pages setting.
+
+### Next (open ends)
+
+- T3 section 9 at the next start of the PC; then "check" against the record
+  above.
+- R1: `develop` into `main`, the installer, `gh attestation verify`, the
+  SHA-256 values, the release `v2.2.0`, the update check in the program.
+- After R1: `main` as the default branch, Pages source "GitHub Actions", the
+  page address in the repository's About box.
+- SignPath Foundation, the Weblate project, the Italian review.
+- Removing the ten merged work branches and worktrees, at the maintainer's word.
+
+slug: viacam
+hash: 05d5bbb
+signed: Claude Opus 5.5 (closer, all of the session)
+
 ## 2026-12-02T00:11:07+01:00 — the T3 test round, 14 fixes, the build attestation, the R1 page and the translations
 
 **Context.** The maintainer ran the T3 checklist (`docs/fork/TEST-T3.md`) with a
