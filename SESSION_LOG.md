@@ -52,12 +52,14 @@ here).
 
 ### State
 
-`develop` = `7bed360` plus this entry, committed and pushed at close. CI on
-`7bed360`: Rust, Build (Linux) and Build (Windows x64) green. Every question
-from the reviews has a ruling (D14, D16, D17, D18). The merged work branches
-`claude/a6-cameras`, `claude/a8-linux` and `claude/review-fixes` and their
-worktrees still exist; removing them needs the maintainer's word. The main
-folder has `claude/a6-cameras` checked out, which is behind `develop`.
+`develop` = `4092542` (this entry) plus a last commit that makes this State
+true, committed and pushed at close. CI on `7bed360`: Rust, Build (Linux) and
+Build (Windows x64) green; the commits after it change documents only. Every
+question from the reviews has a ruling (D14, D16, D17, D18). At the
+maintainer's word, the merged work branches `claude/a6-cameras`,
+`claude/a8-linux` and `claude/review-fixes` and their worktrees are removed.
+Only `develop`, `main` and `master` are left as branches, and the main folder
+has `develop` checked out.
 
 ### Brief
 
@@ -73,11 +75,9 @@ with a webcam; if sections 1, 2, 3, 8 and 9 pass, tag and publish R1.
 - The maintainer's T3 test round with `docs/fork/TEST-T3.md`.
 - Then R1: choose the version number, set it in the three files, tag, publish.
 - Q21: ask a user of a head mouse during T4.
-- The removal of the three merged branches and their worktrees, at the
-  maintainer's word.
 
 slug: viacam
-hash: 7bed360 (this entry is on top of it)
+hash: 4092542 (the closing correction of State is on top of it)
 signed: Claude Opus 5.5 (closer; the session before the power cut was also Claude Opus 5.5)
 
 ## 2026-11-30T17:43:42+01:00 — the rulings on Q8 to Q22, and the clean-up

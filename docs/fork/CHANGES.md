@@ -83,3 +83,4 @@ this repository.
 | 2026-12-01 | Decisions D16 (how R1 is published) and D17 (Q21 and Q28: no change), and the T3 checklist for R1. No original file changed. | `docs/fork/DECISIONS.md`, `docs/fork/PLAN.md`, `docs/fork/TEST-T3.md` (new) |
 | 2026-12-01 | Decision D18 (Q24 to Q27: no change). No original file changed. | `docs/fork/DECISIONS.md`, `docs/fork/PLAN.md` |
 | 2026-12-01 | The session log entry for this session. No original file changed. | `SESSION_LOG.md` |
+| 2026-12-01 | The session log entry shows the state after the close: the merged work branches and their worktrees are removed. No original file changed. | `SESSION_LOG.md` |
