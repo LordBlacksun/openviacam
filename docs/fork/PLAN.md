@@ -139,7 +139,7 @@ with the code of OpenViacam on that day. Version 2.2.2 holds the fixes for #10,
 | #48 | Virtual cameras (OBS) are not in the list | **Fixed on Windows** (A6). Not tested in the program. Linux not checked. | Linux test |
 | #42 | The wrong camera opens when there are several cameras | **Fixed on Windows** (A6, stable IDs). The report is from Linux, which A6 does not change. | Linux test |
 | #12 | "Camera not detected" on a tablet | **Partly:** since 2.2.1, a camera that does not open is tried again. Tablet cameras are not tested. | - |
-| #31 | Move the click bar | **Already possible:** Options > Profile options > Click > Location: Floating (Q34). | Answer on the issue |
+| #31 | Move the click bar | **Linux: already possible:** Options > Profile options > Click > Location (floating, or docked at the top, bottom, left or right). **Windows: not in the options window.** The choices "Location" and "Auto-hide" are only in the Linux build (`#if defined(__WXGTK__)`, `src/wconfiguration.cpp`). The Windows program reads a saved location and applies it, but no person can choose it, and it is not tested on Windows (Q66). (Corrected on 2026-12-02: the first triage said "already possible" for all systems.) | Q66, then answer on the issue |
 | #43 | Hold a mouse button while the pointer moves | **Already possible:** the drag action of the click bar. | Answer on the issue |
 | #10 | The camera settings do not open | **Fixed in 2.2.2 on Windows:** the camera driver's own settings window. It also failed on Windows before (the OpenCV camera had no settings). Built, not tested. | Test of 2.2.2 |
 | #16 | The picture is flipped two times with a camera that mirrors by itself, so the pointer moves the wrong way | **Fixed in 2.2.2:** the option "Mirror the camera image" (default on). Built, not tested. | Test of 2.2.2 |
@@ -204,12 +204,66 @@ The steps, in this order:
 
    Before the work starts, check from their sources: which versions of GNOME,
    KDE and the portal support libei, and what each small compositor supports.
+   **Done 2026-12-02:** see "Check of the sources" below. It proposes changes
+   to this table (Q63 to Q65).
 3. **Packages, after step 2:** the source tarball on the release page, and an
    AUR PKGBUILD for Arch. For Debian and Ubuntu, contact the Debian maintainer
    of the `eviacam` package (issue #33 shows `2.1.4-2` from the Ubuntu archive),
    and do not host our own repository. Flatpak (Flathub) after the portal
    backend, because the Flatpak sandbox can use the portal. Snap last, because
    it blocks input to the desktop without special permission from Canonical.
+
+#### Check of the sources (2026-12-02)
+
+Each fact below comes from the source code, the release tags or the release
+notes of the project, read on 2026-12-02. No fact is tested on a Linux PC yet.
+Current stable versions on that day: Mutter 51.2, KWin and the KDE portal
+6.8.4, libei 1.6.0, xdg-desktop-portal 1.22.1, libportal 0.11.0, sway 1.12,
+labwc 0.20.3, Hyprland 0.57.2, niri 26.04, COSMIC portal `epoch-1.12.0`.
+
+The portal: `ConnectToEIS` (libei) and the session persistence
+(`persist_mode`, `restore_token`) are both in version 2 of the RemoteDesktop
+interface (`data/org.freedesktop.portal.RemoteDesktop.xml` in
+xdg-desktop-portal).
+
+| Desktop | How a program sends input | First version | Permission kept after a restart | Source |
+|---|---|---|---|---|
+| GNOME | Portal, `ConnectToEIS` (libei) | GNOME 45: the EIS client of Mutter and the EIS socket of the GNOME portal are both first in 45 | Yes, since GNOME 45 | Mutter `src/backends/meta-eis-client.c` (commit `a20aa28a`); GNOME portal commits `47cad43c` and `01113c69` |
+| KDE Plasma | Portal, `ConnectToEIS` (libei) | Plasma 6.1: the libeis plugin of KWin and `ConnectToEIS` of the KDE portal are both first in 6.1 | **Only since Plasma 6.8.0.** Two fixes ("Fix not persisting sessions", and a fix of the restore) are first in 6.8.0. On 6.1 to 6.7, the user probably must give the permission again after each restart (not tested). | KWin commit `499d006e`; KDE portal commits `6db5e848`, `cdb8e76a`, `9025472b` |
+| COSMIC | Portal, `ConnectToEIS` (libei) | `epoch-1.7.0` | The portal has the persist modes (not tested) | COSMIC portal `src/remote_desktop.rs` (commit `e22d877`) |
+| sway, labwc | Wayland protocols `wlr-virtual-pointer-unstable-v1` and `virtual-keyboard-unstable-v1`. No portal and no permission dialog. | In the current source (first version not checked) | No dialog | sway `sway/input/input-manager.c`; labwc `src/seat.c` |
+| Hyprland | The same two protocols | In the current source (first version not checked) | No dialog | Hyprland `src/protocols/VirtualPointer.cpp`, `VirtualKeyboard.cpp` |
+| niri | The same two protocols. The virtual pointer is first in v25.02. Limit: the compositor's own key binds do not work through the virtual keyboard. | v25.02 | No dialog | niri v25.02 release notes; `src/niri.rs` |
+
+The portals of the small compositors have no RemoteDesktop: `wlr.portal`
+(xdg-desktop-portal-wlr, used by sway, Wayfire, river and others) and
+`hyprland.portal` list only screenshots, screen cast and other interfaces.
+Thus the portal backend cannot work there.
+
+What this changes:
+
+1. **The absolute position works on all paths.** Mutter gives an absolute
+   pointer device with one region for each monitor when the session has no
+   screen cast (`meta-remote-desktop-session.c`, `initialize_viewports`). Thus
+   on GNOME the user gives only the remote-control permission, not screen
+   sharing. KWin and COSMIC also give an absolute device. The wlr protocol has
+   `motion_absolute`.
+2. **On Wayland, the program cannot read the position of the pointer.** The
+   program reads the real position at each frame (`GetPointerLocation` in
+   `wxutil/mousecontrol.cpp`, called from `src/pointeraction.cpp` and
+   `wxutil/wxappbar.cpp`). It uses it for the working area, "wrap pointer",
+   absolute mode and the click bar. `XQueryPointer` gives a correct value only
+   when the pointer is over an X window. Thus each Wayland backend must keep
+   its own copy of the position and send only absolute moves (Q64).
+3. **The small compositors do not need `uinput`.** sway, labwc, Hyprland and
+   niri accept the wlr virtual pointer from a normal program, with no root, no
+   udev rule and no dialog (Q63).
+4. **COSMIC is a fourth desktop for the portal backend** (Q65).
+5. **KDE before 6.8 asks again after a restart.** The guide must say this,
+   because each dialog comes before the head mouse works.
+
+Still to check in step 1 (the real Linux test): the text of the dialog on
+each desktop, and if a person can answer it with the keyboard only.
 
 ## Part B: new software (Rust)
 
@@ -355,7 +409,7 @@ of the original program, so the maintainer decides.
 | Q31 | Found in T3 (test 8.2): **Help > Check for updates** shows "Conection failed: api.github.com", but GitHub answers (status 404: no release yet). wxWidgets 3.3 sets the state "failed" also for an HTTP status of 400 or more (`GetResultFromHTTPStatus` in its `webrequest.cpp`), so the code stopped before its own 404 test (`src/checkupdates.cpp`). | **Decided 2026-12-01: fixed.** The code reads the answer first: 404 means "no release yet", another status gives the general message (as Q24 expected), and only no answer at all is a connection failure. Built, not tested by a person: do test 8.2 again with the new installer. |
 | Q32 | Found in T3: the About box and the help describe only the original Enable Viacam. A user cannot see that this is OpenViacam, or where to report a problem. | **Decided 2026-12-01: the About box shows OpenViacam first, for R1.** The maintainer chose the layout of VeraCrypt (based on TrueCrypt): the name OpenViacam and its version at the top, who releases it, a link to the repository on GitHub, and a copyright line for the OpenViacam contributors. Below, a section "Based on Enable Viacam" has the original logo, copyright line, donation and website links; the thanks and the licence follow, all unchanged. The window title is "About OpenViacam". The new texts are in English only until translators add them. The rest of the program (main window, wizard) and the help still say Enable Viacam or eViacam: a decision for after R1. Built, not tested by a person. **2026-12-02, for 2.2.2:** at the maintainer's word, the title of the main window, the text of the tray icon and the titles of the message boxes say OpenViacam (18 places). The translated texts that say eViacam or Enable Viacam (the wizard, some messages, the help) do not change yet, because each change needs new translations. Built, not tested. |
 | Q33 | Found in T3: with "Enable eViacam at startup" on, pointer control is on from the first second. If the head is still while the pointer is on a button (for example Options in the toolbar), a dwell click occurs before the user is ready. In T3 the Options window opened at start once; at the next start, with the head moving, it did not. This is the original behaviour. | Not for R1. For Part B: a short pause before the first dwell click after start. |
-| Q34 | Found in T3: the click window is "Top docked" by default (original), and it covers the title bars of other windows. "Auto-hide" and "Floating" are already in **Options > Profile options > Click**. | Not for R1 (Part A keeps the original defaults). For Part B: a docked window that other windows do not cover. |
+| Q34 | Found in T3: the click window is "Top docked" by default (original), and it covers the title bars of other windows. "Auto-hide" and "Floating" are already in **Options > Profile options > Click**. (Corrected on 2026-12-02: only in the Linux build. On Windows the options window does not show them. See Q66.) | Not for R1 (Part A keeps the original defaults). For Part B: a docked window that other windows do not cover. |
 | Q35 | Found in a code review: the hot key handler searched the hot key by its key (`src/hotkeymanager.cpp`, `HotkeyEventHandler`). When two hot keys have the same key (one of them could not register), the search found the one that is off, and the other one never ran, also after a restart. | **Decided 2026-12-01: fixed.** The handler uses the id that Windows sends, which is the position of the hot key in the list. Built, not tested by a person. |
 | Q36 | Found in a code review: when a new hot key is already in use, the hot key stayed off with the new key, but the options window showed it as on with the old key (`src/hotkeymanager.cpp`, `SetHotKeyKeyboardCode`; `src/wconfiguration.cpp`). | **Decided 2026-12-01: fixed.** The hot key goes back to its old key, and the check box shows the real state. Built, not tested by a person. |
 | Q37 | Found in a code review: the "Show click window" check box changed the old value instead of using its own value (`src/wconfiguration.cpp`). The Click Window button in the main window changes the same value, so the box and the real state could be different. | **Decided 2026-12-01: fixed.** The check box sets its own value. Built, not tested by a person. |
@@ -373,6 +427,11 @@ of the original program, so the maintainer decides.
 | Q60 | Found in the bug pass before R1 (2026-12-02), on the release side: (1) `gh attestation verify` without `--source-ref` also accepts a build of `develop` or of a `claude/` branch; (2) the zip has no attestation of its own; (3) eViacam 2.1.4 has no `AppId`, so the OpenViacam installer does not replace it, and both stay installed; (4) when a second install clears the box "Start OpenViacam when a user signs in", the `Run` value of the first install stays (Inno Setup does not remove the entries of a task that is not selected); (5) nothing checks that the tag is the same as the program version; (6) the example in the installer comment said 2.1.4. Also: the maintainer's PC uses a display scale of 150%, so T3 ran at 150%. A test on that PC (2026-12-02) showed that `GetCursorInfo` and `GetSystemMetrics` give the same scaled unit in a program that is not DPI aware, so the premise of Q45 is correct. | **Decided 2026-12-02: fixed in the text.** `RELEASE-R1.md` and the release page: `--source-ref refs/heads/main` (tested: a build of `develop` is refused), a note for the zip, "uninstall Enable Viacam 2.1.4 first", a known limit for the start at sign-in, a version check before the tag, and a true statement about display scaling. The installer comment says `x.y.z`. A fix of (4) in the installer code can follow after R1. |
 | Q61 | From the feature list (F1, 2026-12-02): in 2.2.0, when the tracker stops after an error, or the camera stops giving pictures, the pointer does not move and the message asks the user to restart the program. A user who has only a head mouse cannot do that alone. Should Part A try again by itself (start the tracker again, open the camera again), as a fix in a 2.2.1? | **Decided 2026-12-02: yes, in 2.2.1. Fixed:** two AI agents made the two halves (camera: Claude Opus 5.5; tracker: Claude Sonnet 5.5), and the lead checked and joined them. (1) The camera: when no frame comes for 2 s (5 s after an open), the capture thread closes the camera and opens it again, then tries every 2 s until frames come back. When the camera does not open at start, the program does not end; it tries again in the same way. (2) The tracker: after an error, it resets and tries again after 0.5 s. It stops, with the old message once, only when errors continue for 30 s with no quiet time of 10 s. A new frame size after an open is not an error. No new texts, and no message box while the program recovers, because a user with only a head mouse cannot click it. Built on Windows and Linux, not tested by a person. Limits: see Q62. |
 | Q62 | Limits of the F1 fix (2026-12-02): (1) when Windows lists no camera at the start of the program (for example a USB camera that is not ready at sign-in), the program still shows "Not detected any camera. Aborting" and ends; (2) if a camera driver call stops and does not return (possibly after sleep), nothing can recover it, and the exit of the program can wait for it (this was so in 2.2.0 too); on Linux, one camera read can wait about 10 s, so recovery and exit can be slow there; (3) the program opens the camera again by its number in the list of the start, so with two or more cameras, a change of the list can make the open fail, or open another camera. (4) Since 2.2.2 (upstream #10), the camera settings open the property page of the driver, in a thread of OpenCV. If the camera is lost while this page is open, the recovery closes the camera, and the thread of the page can use the closed device and stop the program (OpenCV 4.14.0, `cap_dshow.cpp`, lines 1695 to 1736: the close does not wait for open pages). This needs two rare events at the same time. | Not decided. (1) needs a program that starts with no camera and waits for one: a larger change, better in Part B (B3). (3) needs a new camera list and a match by the stable ID (A6) at each open. Test (2) in T3, then decide. (4) needs a change in OpenCV, or no recovery while the page is open (worse for a user who is alone); keep it as a known limit. |
+| Q63 | From the check of the sources for the Linux path (2026-12-02): sway, labwc, Hyprland and niri accept the Wayland protocols `wlr-virtual-pointer-unstable-v1` and `virtual-keyboard-unstable-v1` from a normal program, with no root, no udev rule and no dialog. The plan selects `uinput` for these compositors, which needs a udev rule and gives the program input to the whole system. Use the wlr protocols in place of `uinput`? | Recommendation: yes. The third backend becomes the wlr protocols. On these compositors every normal program can already use them, so OpenViacam adds no new right. `uinput` stays only as an opt-in for a compositor that has neither the portal nor the wlr protocols. Not decided. |
+| Q64 | From the same check: on Wayland, the program cannot read the position of the pointer, but it reads it at each frame (working area, "wrap pointer", absolute mode, click bar). Each Wayland backend must keep its own copy of the position and send only absolute moves. When a second person moves a real mouse, the copy is wrong, and the next head movement moves the pointer back to the old place. | Recommendation: accept this as a known limit of 2.3.0, and write it in the guide. At start, the backend puts the pointer at the centre of the screen, so the copy is correct. Not decided. |
+| Q65 | From the same check: the COSMIC desktop has `ConnectToEIS` in its portal since `epoch-1.7.0`. The plan lists only GNOME and KDE for the portal backend. Add COSMIC? | Recommendation: yes. It is the same code as GNOME and KDE. Test it in step 1 if a COSMIC live image is available. Not decided. |
+| Q66 | Found while drafting the answer to upstream #31 (2026-12-02): on Windows a person cannot move the click bar or turn on "Auto-hide". The options window shows these two choices only in the Linux build (`#if defined(__WXGTK__)`, `src/wconfiguration.cpp`, about line 571). The Windows program still reads the saved value `location` (0 floating horizontal, 1 floating vertical, 2 top, 3 bottom, 4 left, 5 right) and `autohide` from `HKCU\Software\eviacam\settings\default\pointerAction\dwellclick\clickWindow`, and the Windows bar code has docking (`SHAppBarMessage`, `wxutil/wxappbar.cpp`). The original author probably hid the choices on Windows for a reason that is not written. A user who cannot reach the top of the screen (#31) needs this. Show the two choices on Windows? | Recommendation: test first. The maintainer closes the program, sets `location` to 3 (bottom), starts the program, and then tries 0 and 5. If the bar works in each place, show the two choices on Windows in a 2.2.x (a small change to the `#if defined(__WXGTK__)` blocks of `src/wconfiguration.cpp`; built, then tested). If it fails, keep them hidden and write the reason here. Not decided. |
+| Q67 | Found while drafting the SignPath application (2026-12-02), for R2: (1) SignPath Foundation requires the product name and the version in every signed file, but `eviacam.exe` has no `VERSIONINFO` (`src/gui.rc`); its product name and version are empty. (2) `uiAccess` (F2) works only for a signed program in a protected folder, such as Program Files. The installer installs for one user by default (`PrivilegesRequired=lowest`, in `%LOCALAPPDATA%\Programs`), which is not protected. | Recommendation: (1) add a `VERSIONINFO` with the name OpenViacam and the version from CMake, before the application. (2) Check at R2 what Windows does with a `uiAccess` program in an unprotected folder. It probably refuses to start it ("A referral was returned from the server"; not tested). If so, one program with `uiAccess` breaks every per-user install, and the installer needs a second program, or the all-users install only. Decide at R2. Not decided. |
 
 Reviewed with no change: translations are found also when the program starts at
 sign-in with another working folder (wxWidgets also searches the folder of the
