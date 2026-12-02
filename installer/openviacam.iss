@@ -8,7 +8,7 @@
 ; (at your option) any later version.
 ;
 ; Build it with:
-;   ISCC.exe /DAppVersion=2.1.4 /DSourceDir=<folder with eviacam.exe> installer\openviacam.iss
+;   ISCC.exe /DAppVersion=x.y.z /DSourceDir=<folder with eviacam.exe> installer\openviacam.iss
 ;
 ; SourceDir must hold eviacam.exe, its data files, the folders "help" and
 ; "resources", and COPYING.txt (the CI build makes this folder).

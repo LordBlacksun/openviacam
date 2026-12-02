@@ -31,13 +31,17 @@ Do them in this order.
    (the program in a folder). Make a zip file of the program folder, named
    `OpenViacam-<version>-windows-x64.zip`.
 6. **Check the installer:**
-   `gh attestation verify <installer> -R LordBlacksun/openviacam` must accept it.
+   `gh attestation verify <installer> -R LordBlacksun/openviacam --source-ref refs/heads/main`
+   must accept it. Without `--source-ref`, the command also accepts a build of
+   another branch (Q60).
 7. **Get the SHA-256** of the two files, for example in PowerShell:
    `Get-FileHash <file> -Algorithm SHA256`. Put the two values in the release
    page.
 8. **Make the release** on GitHub: tag `v<version>` on the commit of `main` that
    CI built, title "OpenViacam <version> (preview)", the release page below, and
-   the two files. Not "pre-release". Not "draft" when it is ready.
+   the two files. Not "pre-release". Not "draft" when it is ready. Before you
+   make the tag, make sure that `<version>` is the same as `version-string` in
+   `vcpkg.json` of that commit. No CI check does this (Q60).
 9. **Check the update check:** in the installed program, **Help > Check for
    updates** must say "No updates available".
 10. **Apply to SignPath Foundation** for free code signing (`PLAN.md`, release
@@ -85,12 +89,15 @@ The full list of changes is in
 
 ## Install on Windows
 
-1. Download `OpenViacam-2.2.0-windows-x64-setup.exe` below.
-2. Open it. Windows can show "Windows protected your PC", because the installer
+1. If Enable Viacam 2.1.4 or older is on the computer, uninstall it first:
+   **Settings > Apps > Installed apps > Enable Viacam > Uninstall**. The
+   OpenViacam installer does not replace it. Your settings stay on the computer.
+2. Download `OpenViacam-2.2.0-windows-x64-setup.exe` below.
+3. Open it. Windows can show "Windows protected your PC", because the installer
    is not signed yet. Click **More info**, then **Run anyway**.
-3. If you want OpenViacam to start when you sign in, select **"Start OpenViacam
+4. If you want OpenViacam to start when you sign in, select **"Start OpenViacam
    when a user signs in to Windows"**. This box is off by default.
-4. At the end, OpenViacam starts. If the first-run wizard does not open, open
+5. At the end, OpenViacam starts. If the first-run wizard does not open, open
    **Configuration > Wizard...**.
 
 To remove OpenViacam: **Settings > Apps > Installed apps > OpenViacam >
@@ -119,8 +126,15 @@ public source code of this repository. With the GitHub command-line program
 (`gh`):
 
 ```
-gh attestation verify OpenViacam-2.2.0-windows-x64-setup.exe -R LordBlacksun/openviacam
+gh attestation verify OpenViacam-2.2.0-windows-x64-setup.exe -R LordBlacksun/openviacam --source-ref refs/heads/main
 ```
+
+The part `--source-ref refs/heads/main` makes sure that the build came from the
+release branch, and not from a test branch.
+
+The zip file has no attestation of its own. Check it with its SHA-256 above. You
+can also check the `eviacam.exe` in the zip with the same command, because CI
+makes an attestation for it too.
 
 ## Known limits
 
@@ -139,9 +153,15 @@ gh attestation verify OpenViacam-2.2.0-windows-x64-setup.exe -R LordBlacksun/ope
 - **The click window at the top of the screen can cover the title bars** of
   other windows. To change this, open **Configuration > Options... > Profile
   options > Click** and select **Auto-hide**, or another **Location**.
+- **To stop the start at sign-in, do not install again with the box cleared.**
+  The installer does not remove the start that an earlier install added. Use
+  **Settings > Apps > Startup** and turn OpenViacam off, or uninstall OpenViacam.
 - **Only the main monitor is used.**
-- **Not tested yet:** display scaling above 100%, a second camera, and the
-  program on Linux. (CI builds the Linux program, but this release has no Linux
+- **Display scaling:** the maintainer used OpenViacam with a display scale of
+  150%. At a scale above 100%, these settings are not tested yet: "wrap
+  pointer", the restricted working area, and the return of the pointer after a
+  gesture click.
+- **Not tested yet:** a second camera, and the program on Linux. (CI builds the Linux program, but this release has no Linux
   download.)
 
 ## Report a problem
