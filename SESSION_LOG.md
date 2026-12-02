@@ -4,6 +4,72 @@
 Do not change or delete old entries: a correction is a new entry. If this log and the
 project board do not agree, the board is correct.*
 
+## 2026-12-02T18:54:49+01:00 — the Linux input check (Q63 to Q67), the first test of 2.2.2, and the 2.2.3 name fix
+
+**Context.** While the maintainer was away, an approved plan of unattended
+work: the Linux input research, and drafts outside the repository. When he
+came back, he installed 2.2.2 for the webcam test. A message box said
+"eViacam warning", and he chose a fix as version 2.2.3.
+
+**Done.**
+- `6c3ca10`: the check of the sources for the Linux path (GNOME 45, KDE Plasma
+  6.1, COSMIC epoch-1.7.0, sway, labwc, Hyprland, niri), questions Q63 to Q67,
+  and corrections to the #31 triage and Q34 (the click bar choices exist only
+  in the Linux build, Q66).
+- Drafts outside the repository: answers to upstream #31 and #43, and the
+  SignPath Foundation application (the gaps are VERSIONINFO in `eviacam.exe`
+  and the "Code signing policy" text; Q67). Nothing posted or sent.
+- 2.2.2 installed on the maintainer's PC from the draft (attestation valid).
+- `9d4858c`: all the program texts that named eViacam or Enable Viacam say
+  OpenViacam (Q32): six message box titles and 14 texts. In the 18 languages
+  only the name changed, and the translations that read "Enable" as a verb
+  were written again (ar, el, fr, he, it, lt, pt_BR, ru). Version 2.2.3.
+- `develop` fast-forwarded to `6c3ca10`, then to `9d4858c`, and pushed, at the
+  maintainer's word.
+
+**Verified.** The Windows build of `9d4858c` (exit 0); the exe holds 2.2.3 and
+the new texts, and none of the replaced texts; `msgfmt --check` passes for
+all 18 `.po` files.
+
+**Not tested.** 2.2.3 with a webcam. The Linux build of `9d4858c` runs in the
+CI after the push; its result was not read before the close.
+
+### State
+
+`develop` = `9d4858c` before this entry; this entry is committed on `develop`
+and pushed at close. `main` = `7e00c00`. The latest published release is
+`v2.2.0`. The 2.2.2 draft (target `5091b67`) is not to be published: 2.2.3
+replaces it. The branches `claude/linux-research` and `claude/rename-2.2.3`
+and their worktrees remain until the maintainer's word.
+
+### Brief
+
+OpenViacam 2.2.3 is on `develop`, not yet released. It puts the OpenViacam
+name in every program text and keeps all 18 translations, after the
+maintainer's first test of 2.2.2 found a message box with the old name. It
+also holds the 2.2.2 work: recovery when the camera or tracker stops, camera
+settings on Windows, and the mirror and tracking-mark options. The plan now
+has a sourced Linux input path and questions Q63 to Q67. Next: the CI
+installer of 2.2.3, the maintainer's webcam test, then `develop` into `main`
+and the 2.2.3 release.
+
+### Next (open ends)
+
+- Read the CI result of `9d4858c` (Windows and Linux). Install the CI
+  installer, and the maintainer runs the eight test steps again.
+- Then `develop` into `main`, a 2.2.3 draft with a corrected release text (the
+  2.2.2 text claimed all message boxes said OpenViacam), and the decision on
+  the 2.2.2 draft.
+- The Q66 registry test of the click bar on Windows; rulings on Q63 to Q67.
+- The removal of the two merged branches and worktrees, at the maintainer's
+  word.
+- From the entry before: the notes to the original author and the APPC, the
+  Linux live-USB test, the domain verification email, SignPath, Weblate.
+
+slug: viacam
+hash: 9d4858c
+signed: Claude Opus 5.5 (closer, all of the session)
+
 ## 2026-12-02T13:33:59+01:00 — the 2.2.2 draft (F1, upstream #10, #16, #50), the domain openviacam.org, the issue triage, the Linux path, and the logo
 
 **Context.** After the R1 close, the maintainer asked for the feature list of
