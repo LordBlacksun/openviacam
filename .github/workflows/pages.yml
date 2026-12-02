@@ -1,5 +1,6 @@
 # Publish the folder site/ to GitHub Pages
-# (https://lordblacksun.github.io/openviacam/).
+# (https://openviacam.org; the old address lordblacksun.github.io/openviacam
+# redirects to it).
 #
 # The page is static: no build, no scripts, no outside files. It runs only
 # for main, because the github-pages environment accepts only the default

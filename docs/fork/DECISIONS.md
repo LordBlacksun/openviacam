@@ -275,3 +275,20 @@ features (the installer, the update check, the click help in the wizard), so the
 second number goes up. The first number stays, because R1 is the same program
 with the same settings. The version is in three files: `vcpkg.json`,
 `CMakeLists.txt` and `configure.ac`. CI checks that the three agree.
+
+## D20. No trackers on the website, and no "preview" label (2026-12-02)
+
+1. **No trackers.** The website (openviacam.org) has no cookies, no analytics
+   and no trackers, and it needs no cookie banner. The maintainer decided this.
+
+   Reasons: under EU law, analytics such as Google Analytics need the consent of
+   the visitor first, and thus a cookie banner. A cookie banner covers the page
+   and has small buttons, so it is an obstacle for a person who moves the
+   pointer with the head. The number that matters (the downloads) comes from
+   GitHub with no tracking. If statistics are ever necessary, use only a tool
+   with no cookies and no personal data, and decide again first.
+2. **No "preview" label.** The website, the README and new releases no longer
+   say "preview". The maintainer decided this. They still say, in calm words,
+   that a person who relies on a head mouse every day must try OpenViacam beside
+   the current solution first, because no daily user has tested it yet. Each
+   release still says which tests it passed (PLAN, "How we test").
