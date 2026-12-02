@@ -107,7 +107,8 @@ their carers and therapists. See [CONTRIBUTING.md](CONTRIBUTING.md).
   Catalunya and the Consorcio Fernando de los Ríos (Junta de Andalucía).
 - **OpenViacam** is maintained by [LordBlacksun](https://github.com/LordBlacksun).
   AI assistants write much of the new code under his direction. Each such commit
-  names the assistant in a `Co-Authored-By` line.
+  names the assistant in a `Co-Authored-By` line. How AI is used, and what it
+  does not do: [AI-TRANSPARENCY.md](AI-TRANSPARENCY.md).
 - OpenViacam uses OpenCV, wxWidgets and other free software. The full list, with
   licences, is in [docs/fork/CREDITS.md](../docs/fork/CREDITS.md).
 - The **Sponsor** button on this repository goes to the original author, not to

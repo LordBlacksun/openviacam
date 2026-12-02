@@ -172,6 +172,15 @@ what happened. You do not need technical words. A short video helps a lot.
 Do not report a security problem in a public issue. See
 [SECURITY.md](https://github.com/LordBlacksun/openviacam/blob/main/.github/SECURITY.md).
 
+## How this release was made
+
+AI assistants (Claude, by Anthropic) wrote the code and the documents of this
+release, under the direction of the maintainer. He made each decision, approved
+each commit, and tested the program with a webcam. Every commit names the AI
+model. There is no AI in the program, and the camera picture stays on your
+computer. The details are in
+[AI-TRANSPARENCY.md](https://github.com/LordBlacksun/openviacam/blob/main/.github/AI-TRANSPARENCY.md).
+
 ## Credit
 
 Enable Viacam is the work of César Mauri Loba (CREA Software Systems) and its
