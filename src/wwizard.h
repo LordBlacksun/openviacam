@@ -37,6 +37,9 @@
 #include "wx/tglbtn.h"
 ////@end includes
 #include <wx/timer.h>
+// OpenViacam (Q59): config.h before the class, so that the members in
+// "#if defined(ENABLE_UPDATES_CHECK)" are there in the Autotools build too.
+#include "config.h"
 
 /*!
  * Forward declarations
