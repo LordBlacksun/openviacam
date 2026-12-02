@@ -1373,3 +1373,13 @@ msgstr "以 Enable Viacam 為基礎"
 #~ msgstr ""
 #~ "此按鍵已使用於其他程式。\n"
 #~ "您是否要嘗試其他按鍵？"
+
+#: ../src/wconfiguration.cpp:763
+#, fuzzy
+msgid "Show the tracking marks"
+msgstr "顯示追蹤標記"
+
+#: ../src/wconfiguration.cpp:834
+#, fuzzy
+msgid "Mirror the camera image"
+msgstr "鏡像攝影機畫面"

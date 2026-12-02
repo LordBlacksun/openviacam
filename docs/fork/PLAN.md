@@ -124,6 +124,93 @@ again (D13 ended). Next: item 2 below (SignPath).
 5. A short note to the original author that the fork exists. Only with the
    maintainer's word.
 
+### Open issues of the original project (triage of 2026-12-02)
+
+On 2026-12-02, 26 issues were open on `cmauri/eviacam`. Each one was compared
+with the code of OpenViacam on that day. Version 2.2.2 holds the fixes for #10,
+#16 and #50, and the program name in the titles (Q32).
+
+| Issue | Problem | Status in OpenViacam | Next |
+|---|---|---|---|
+| #4 | Start with Windows does not work on Windows 10 64-bit | **Fixed** in 2.2.0 (A7). Tested by the maintainer (T3). | - |
+| #30 | The code does not build on Windows | **Fixed** (A1, A2): CMake build, and CI builds each commit. | - |
+| #45 | A user asks for a ready Windows build of the latest version, for a 1080p 60 fps camera | **Partly:** 2.2.x is that build. 1080p and 60 fps are not supported (see #18). | B3 |
+| #44 | The camera freezes, and the user must restart the program | **Fixed for 2.2.1** (F1, Q61). Built, not tested. | Test of 2.2.1 |
+| #48 | Virtual cameras (OBS) are not in the list | **Fixed on Windows** (A6). Not tested in the program. Linux not checked. | Linux test |
+| #42 | The wrong camera opens when there are several cameras | **Fixed on Windows** (A6, stable IDs). The report is from Linux, which A6 does not change. | Linux test |
+| #12 | "Camera not detected" on a tablet | **Partly:** since 2.2.1, a camera that does not open is tried again. Tablet cameras are not tested. | - |
+| #31 | Move the click bar | **Already possible:** Options > Profile options > Click > Location: Floating (Q34). | Answer on the issue |
+| #43 | Hold a mouse button while the pointer moves | **Already possible:** the drag action of the click bar. | Answer on the issue |
+| #10 | The camera settings do not open | **Fixed in 2.2.2 on Windows:** the camera driver's own settings window. It also failed on Windows before (the OpenCV camera had no settings). Built, not tested. | Test of 2.2.2 |
+| #16 | The picture is flipped two times with a camera that mirrors by itself, so the pointer moves the wrong way | **Fixed in 2.2.2:** the option "Mirror the camera image" (default on). Built, not tested. | Test of 2.2.2 |
+| #50 | Hide the green dots and the blue frame | **Fixed in 2.2.2:** the option "Show the tracking marks" (default on). Built, not tested. | Test of 2.2.2 |
+| #14, #29 | GTK 3, and a crash from a mix of GTK 2 and GTK 3 | **Fixed (A8):** pure GTK 3. On 2026-12-02 the program started in WSL on Ubuntu 26.04 with no GTK error. | - |
+| #22, #33 | "cvCreateCameraCapture doesn't support legacy API", and the program stops | **Fixed (A8):** the current OpenCV interface. On 2026-12-02 the program started in WSL and showed its window. | - |
+| #27 | A crash in GStreamer at start | **Not seen** on 2026-12-02 in WSL: GStreamer gave a warning only. | Linux test |
+| #35, #46 | Many `[libwebcam]` errors, and no window | **Fixed:** libwebcam is not used. On 2026-12-02 the window showed in WSL. | - |
+| #5, #19, #26 | An assert or a crash after the camera opens | **Not known:** the WSL test had no camera. | Linux test |
+| #6 | Linux: "Start at user logon" gives "No such file or directory" | **Not checked.** | Linux test |
+| #18 | 60 fps cameras | **Open.** | B3 (Media Foundation) |
+| #32 | Two screens | **Open.** | F7, B3 |
+| #47 | Dark mode | **Open.** The F list calls it appearance only, but for a user who is sensitive to light it is access. `egui` gives it with little work. | B3 |
+| #21 | macOS | **Open.** Not in the plan. | - |
+
+On 2026-12-02 the Linux build of 2.2.1 was installed in WSL (Ubuntu 26.04 LTS).
+With no camera, the program showed its message "Not detected any camera" and
+stopped (Q62 limit 1). The webcam of the maintainer did not work through
+`usbipd` in WSL (a USB 3 timeout), so a Linux test with a camera needs a real
+Linux PC.
+
+Later, and only with the maintainer's word: a short comment on the issues that
+OpenViacam fixes (#4, #30, #44, #45, #48), after the note to the original author
+(item 5 above).
+
+### Linux path (decided 2026-12-02)
+
+The Linux program moves the pointer, clicks and sends keys only with XTest, a
+part of X11 (`wxutil/mousecontrol.cpp`, `src/keyboardcode.cpp`). Most Linux
+desktops now use Wayland. On Wayland, a normal program cannot move the pointer
+of the desktop, and on many current desktops (for example GNOME) there is no
+X11 session. Thus the Linux program probably cannot move the pointer on most
+current desktops. X11 also has no isolation between programs (each program can
+read the keys and the screen of all other programs), and the maintainer wants
+Wayland as the target. systemd is not a factor: the program does not use it,
+and start at sign-in uses an XDG autostart file.
+
+The steps, in this order:
+
+1. **Test on a real Linux PC** (for example from a live USB stick) with a
+   webcam, in an X11 session (for example Xfce) and in a Wayland session (GNOME
+   or KDE). This shows if the camera and the tracker work on Linux, and which
+   old issues stay open.
+2. **Version 2.3.0: three input backends,** chosen at start. This is an
+   exception to rule 3 (new features go to Part B), by the maintainer's word on
+   2026-12-02, because Linux users need a program that works before Part B is
+   ready.
+
+   | Desktop | Backend |
+   |---|---|
+   | X11 (Xfce, LXDE, Openbox, i3, Cinnamon, MATE, LXQt on X11) | XTest, as now |
+   | GNOME and KDE Plasma on Wayland | The RemoteDesktop portal with libei. The desktop asks the user one time for permission, and a restore token keeps the permission. |
+   | Other Wayland compositors (sway, Hyprland, niri, labwc, LXQt on Wayland) | `uinput` (a virtual input device of the kernel). Only if the user sets it up with a udev rule, because it lets the program send input without the desktop's permission. Off by default, with clear instructions. |
+
+   On Wayland, a program cannot draw over other windows and cannot dock a bar
+   on GNOME. Thus on Wayland the click bar is "Floating", and the dwell
+   countdown shows in the click window, not at the pointer.
+
+   Accessibility risk: the first permission dialog of the portal comes before
+   the head mouse works. The user needs the keyboard, a helper or a voice tool
+   for this one step. The guide must say this.
+
+   Before the work starts, check from their sources: which versions of GNOME,
+   KDE and the portal support libei, and what each small compositor supports.
+3. **Packages, after step 2:** the source tarball on the release page, and an
+   AUR PKGBUILD for Arch. For Debian and Ubuntu, contact the Debian maintainer
+   of the `eviacam` package (issue #33 shows `2.1.4-2` from the Ubuntu archive),
+   and do not host our own repository. Flatpak (Flathub) after the portal
+   backend, because the Flatpak sandbox can use the portal. Snap last, because
+   it blocks input to the desktop without special permission from Canonical.
+
 ## Part B: new software (Rust)
 
 Part B is a new program. It takes the logic of the original (pointer feel, clicks,
@@ -140,7 +227,7 @@ on the T2 numbers and real users (T4) agree.
 | Face landmarks | MediaPipe face landmark model (Apache-2.0), as ONNX | 478 points, head pose. Licence and conversion to check in B2. |
 | User interface | `egui` 0.37 with AccessKit | AccessKit makes the interface readable by screen readers and other assistive tools. |
 | Windows camera | Media Foundation through `windows` (windows-rs) | Direct access, 60 fps, virtual cameras. |
-| Linux camera and pointer | V4L2, and `uinput` for the pointer | `uinput` works on X11 and on Wayland. |
+| Linux camera and pointer | V4L2. Pointer: XTest on X11, the portal with libei on GNOME and KDE, `uinput` as an opt-in for other compositors (Linux path, 2026-12-02) | The portal asks the user for permission. `uinput` works everywhere, but it needs a udev rule and skips the desktop's permission, so it is not the default. |
 | Settings | TOML files | Easy to read and to copy between computers. |
 | Install and update | Velopack 1.2.161 (D11) | One-click install, background updates with a signature check (D10 stage 2). Official Rust crate. |
 
@@ -155,8 +242,8 @@ on the T2 numbers and real users (T4) agree.
 | B4 | **Clicks.** Dwell click, the click bar (left, right, double, drag), gesture click. | Same behaviour as Part A on the T2 videos. A person can click every button of a test window. | T2, T3 |
 | B5 | **New features.** Absolute mode (a neutral head is the screen centre), re-centre, new click methods from landmarks (long blink, mouth open, eyebrow raise). | A user can click without dwell. | T2, T3, T4 |
 | B6 | **First-run wizard for a carer or a therapist.** Camera position check, one test for each click method, a speed test, and profiles. | A carer who never saw the program sets it up for a user in ten minutes. | T4 |
-| B7 | **Linux.** V4L2 and `uinput`. | The pointer moves on GNOME on Wayland and on KDE Plasma. | T3 on a Linux PC or a virtual machine with a webcam |
-| B8 | **Packaging (D11).** Velopack installer and signed updates; `winget`; a Microsoft Store test (can the packaged program use the pointer at a UAC prompt?); Linux packages (Flatpak is difficult for `uinput`; see then). | A person installs it with no help, and an update arrives and installs with no action from the user. | T3, T4 |
+| B7 | **Linux.** V4L2. Pointer: the three backends of the Linux path (Part A, 2.3.0): XTest on X11, the portal with libei on GNOME and KDE, `uinput` only when the user sets it up. | The pointer moves on GNOME on Wayland and on KDE Plasma. | T3 on a Linux PC or a virtual machine with a webcam |
+| B8 | **Packaging (D11).** Velopack installer and signed updates; `winget`; a Microsoft Store test (can the packaged program use the pointer at a UAC prompt?); Linux packages (the order of the Linux path: tarball and AUR, Debian through its maintainer, Flatpak with the portal, Snap last). | A person installs it with no help, and an update arrives and installs with no action from the user. | T3, T4 |
 | B9 | **Release 1.0 of Part B.** Only when T2 numbers are better than Part A and testers agree. Part A then gets fixes only. | Testers say that they prefer it. | T4 |
 
 ### Status of Part B
@@ -266,7 +353,7 @@ of the original program, so the maintainer decides.
 | Q29 | Found in T3 (test 8.3): the About box shows the error "can't open file ...\THANKS", and no thanks. The program reads `THANKS` next to `eviacam.exe` (`src/wabout.cpp`). The CMake build did not copy it there, and the CI installer step copies only named files and files with an extension. The Linux build installs it (`Makefile.am`). | **Decided 2026-12-01: fixed.** CMake copies `THANKS`, and the CI installer step and the program upload include it. Built, not tested by a person: do test 8.3 again with the new installer. |
 | Q30 | Found in T3: while a dialog is open (for example a message box), the camera picture in the main window updates very slowly. The status bar still shows the full frame rate. The capture thread tracks the face and moves the pointer; it only asks the main window to redraw (`wxcamwindow/camwindow.cpp`, `DrawCam`), and the main window does these requests late while a dialog is open. This is the original code. Not yet checked by a person: does the pointer still move smoothly while a dialog is open? | Not for R1. Check the pointer in T3; if it moves smoothly, only the picture is slow. |
 | Q31 | Found in T3 (test 8.2): **Help > Check for updates** shows "Conection failed: api.github.com", but GitHub answers (status 404: no release yet). wxWidgets 3.3 sets the state "failed" also for an HTTP status of 400 or more (`GetResultFromHTTPStatus` in its `webrequest.cpp`), so the code stopped before its own 404 test (`src/checkupdates.cpp`). | **Decided 2026-12-01: fixed.** The code reads the answer first: 404 means "no release yet", another status gives the general message (as Q24 expected), and only no answer at all is a connection failure. Built, not tested by a person: do test 8.2 again with the new installer. |
-| Q32 | Found in T3: the About box and the help describe only the original Enable Viacam. A user cannot see that this is OpenViacam, or where to report a problem. | **Decided 2026-12-01: the About box shows OpenViacam first, for R1.** The maintainer chose the layout of VeraCrypt (based on TrueCrypt): the name OpenViacam and its version at the top, who releases it, a link to the repository on GitHub, and a copyright line for the OpenViacam contributors. Below, a section "Based on Enable Viacam" has the original logo, copyright line, donation and website links; the thanks and the licence follow, all unchanged. The window title is "About OpenViacam". The new texts are in English only until translators add them. The rest of the program (main window, wizard) and the help still say Enable Viacam or eViacam: a decision for after R1. Built, not tested by a person. |
+| Q32 | Found in T3: the About box and the help describe only the original Enable Viacam. A user cannot see that this is OpenViacam, or where to report a problem. | **Decided 2026-12-01: the About box shows OpenViacam first, for R1.** The maintainer chose the layout of VeraCrypt (based on TrueCrypt): the name OpenViacam and its version at the top, who releases it, a link to the repository on GitHub, and a copyright line for the OpenViacam contributors. Below, a section "Based on Enable Viacam" has the original logo, copyright line, donation and website links; the thanks and the licence follow, all unchanged. The window title is "About OpenViacam". The new texts are in English only until translators add them. The rest of the program (main window, wizard) and the help still say Enable Viacam or eViacam: a decision for after R1. Built, not tested by a person. **2026-12-02, for 2.2.2:** at the maintainer's word, the title of the main window, the text of the tray icon and the titles of the message boxes say OpenViacam (18 places). The translated texts that say eViacam or Enable Viacam (the wizard, some messages, the help) do not change yet, because each change needs new translations. Built, not tested. |
 | Q33 | Found in T3: with "Enable eViacam at startup" on, pointer control is on from the first second. If the head is still while the pointer is on a button (for example Options in the toolbar), a dwell click occurs before the user is ready. In T3 the Options window opened at start once; at the next start, with the head moving, it did not. This is the original behaviour. | Not for R1. For Part B: a short pause before the first dwell click after start. |
 | Q34 | Found in T3: the click window is "Top docked" by default (original), and it covers the title bars of other windows. "Auto-hide" and "Floating" are already in **Options > Profile options > Click**. | Not for R1 (Part A keeps the original defaults). For Part B: a docked window that other windows do not cover. |
 | Q35 | Found in a code review: the hot key handler searched the hot key by its key (`src/hotkeymanager.cpp`, `HotkeyEventHandler`). When two hot keys have the same key (one of them could not register), the search found the one that is off, and the other one never ran, also after a restart. | **Decided 2026-12-01: fixed.** The handler uses the id that Windows sends, which is the position of the hot key in the list. Built, not tested by a person. |
@@ -285,7 +372,7 @@ of the original program, so the maintainer decides.
 | Q59 | Found in the bug pass before R1 (2026-12-02): the Linux Autotools build with `./configure --enable-updates-check` does not compile. `src/wwizard.cpp` and `src/wwizardmanager.cpp` include `wwizard.h` before `config.h`, so the members of `WizardPage4` in `#if defined(ENABLE_UPDATES_CHECK)` are not in the class, and the code that uses them fails. The CMake build gives the macro on the command line, so the Windows build and R1 are not affected. | **Decided 2026-12-02: fix after R1. Fixed 2026-12-02:** `wwizard.h` includes `config.h`. Tested in Ubuntu 26.10 with `./configure --enable-updates-check`: before the fix, `wwizard.cpp` failed with four errors; after it, `wwizard.cpp` and `wwizardmanager.cpp` compile. The full build still stops at the guard in `checkupdates.cpp`, because the update check needs wxWidgets 3.3 and Ubuntu 26.10 has 3.2. That guard is correct. |
 | Q60 | Found in the bug pass before R1 (2026-12-02), on the release side: (1) `gh attestation verify` without `--source-ref` also accepts a build of `develop` or of a `claude/` branch; (2) the zip has no attestation of its own; (3) eViacam 2.1.4 has no `AppId`, so the OpenViacam installer does not replace it, and both stay installed; (4) when a second install clears the box "Start OpenViacam when a user signs in", the `Run` value of the first install stays (Inno Setup does not remove the entries of a task that is not selected); (5) nothing checks that the tag is the same as the program version; (6) the example in the installer comment said 2.1.4. Also: the maintainer's PC uses a display scale of 150%, so T3 ran at 150%. A test on that PC (2026-12-02) showed that `GetCursorInfo` and `GetSystemMetrics` give the same scaled unit in a program that is not DPI aware, so the premise of Q45 is correct. | **Decided 2026-12-02: fixed in the text.** `RELEASE-R1.md` and the release page: `--source-ref refs/heads/main` (tested: a build of `develop` is refused), a note for the zip, "uninstall Enable Viacam 2.1.4 first", a known limit for the start at sign-in, a version check before the tag, and a true statement about display scaling. The installer comment says `x.y.z`. A fix of (4) in the installer code can follow after R1. |
 | Q61 | From the feature list (F1, 2026-12-02): in 2.2.0, when the tracker stops after an error, or the camera stops giving pictures, the pointer does not move and the message asks the user to restart the program. A user who has only a head mouse cannot do that alone. Should Part A try again by itself (start the tracker again, open the camera again), as a fix in a 2.2.1? | **Decided 2026-12-02: yes, in 2.2.1. Fixed:** two AI agents made the two halves (camera: Claude Opus 5.5; tracker: Claude Sonnet 5.5), and the lead checked and joined them. (1) The camera: when no frame comes for 2 s (5 s after an open), the capture thread closes the camera and opens it again, then tries every 2 s until frames come back. When the camera does not open at start, the program does not end; it tries again in the same way. (2) The tracker: after an error, it resets and tries again after 0.5 s. It stops, with the old message once, only when errors continue for 30 s with no quiet time of 10 s. A new frame size after an open is not an error. No new texts, and no message box while the program recovers, because a user with only a head mouse cannot click it. Built on Windows and Linux, not tested by a person. Limits: see Q62. |
-| Q62 | Limits of the F1 fix (2026-12-02): (1) when Windows lists no camera at the start of the program (for example a USB camera that is not ready at sign-in), the program still shows "Not detected any camera. Aborting" and ends; (2) if a camera driver call stops and does not return (possibly after sleep), nothing can recover it, and the exit of the program can wait for it (this was so in 2.2.0 too); on Linux, one camera read can wait about 10 s, so recovery and exit can be slow there; (3) the program opens the camera again by its number in the list of the start, so with two or more cameras, a change of the list can make the open fail, or open another camera. The camera settings are not a risk today: the camera class that the program uses (OpenCV) has no settings window and no controls. | Not decided. (1) needs a program that starts with no camera and waits for one: a larger change, better in Part B (B3). (3) needs a new camera list and a match by the stable ID (A6) at each open. Test (2) in T3, then decide. |
+| Q62 | Limits of the F1 fix (2026-12-02): (1) when Windows lists no camera at the start of the program (for example a USB camera that is not ready at sign-in), the program still shows "Not detected any camera. Aborting" and ends; (2) if a camera driver call stops and does not return (possibly after sleep), nothing can recover it, and the exit of the program can wait for it (this was so in 2.2.0 too); on Linux, one camera read can wait about 10 s, so recovery and exit can be slow there; (3) the program opens the camera again by its number in the list of the start, so with two or more cameras, a change of the list can make the open fail, or open another camera. (4) Since 2.2.2 (upstream #10), the camera settings open the property page of the driver, in a thread of OpenCV. If the camera is lost while this page is open, the recovery closes the camera, and the thread of the page can use the closed device and stop the program (OpenCV 4.14.0, `cap_dshow.cpp`, lines 1695 to 1736: the close does not wait for open pages). This needs two rare events at the same time. | Not decided. (1) needs a program that starts with no camera and waits for one: a larger change, better in Part B (B3). (3) needs a new camera list and a match by the stable ID (A6) at each open. Test (2) in T3, then decide. (4) needs a change in OpenCV, or no recovery while the page is open (worse for a user who is alone); keep it as a known limit. |
 
 Reviewed with no change: translations are found also when the program starts at
 sign-in with another working folder (wxWidgets also searches the folder of the

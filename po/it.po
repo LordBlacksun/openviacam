@@ -1364,3 +1364,13 @@ msgstr "i collaboratori di OpenViacam"
 #, fuzzy
 msgid "Based on Enable Viacam"
 msgstr "Basato su Enable Viacam"
+
+#: ../src/wconfiguration.cpp:763
+#, fuzzy
+msgid "Show the tracking marks"
+msgstr "Mostra i segni di tracciamento"
+
+#: ../src/wconfiguration.cpp:834
+#, fuzzy
+msgid "Mirror the camera image"
+msgstr "Specchia l'immagine della telecamera"

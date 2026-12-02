@@ -1359,3 +1359,13 @@ msgstr "基于 Enable Viacam"
 #~ msgstr ""
 #~ "键被其他命令使用。\n"
 #~ "你想试试其他键吗？"
+
+#: ../src/wconfiguration.cpp:763
+#, fuzzy
+msgid "Show the tracking marks"
+msgstr "显示跟踪标记"
+
+#: ../src/wconfiguration.cpp:834
+#, fuzzy
+msgid "Mirror the camera image"
+msgstr "镜像摄像头画面"

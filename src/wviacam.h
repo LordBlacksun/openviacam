@@ -76,7 +76,9 @@ class wxHtmlHelpController;
 #define SYMBOL_WVIACAM_POSITION wxPoint(100, 200)
 ////@end control identifiers
 #undef SYMBOL_WVIACAM_TITLE
-#define SYMBOL_WVIACAM_TITLE _T("Enable Viacam")
+// OpenViacam (Q32): the program uses its own name in its title bar, tray tooltip
+// and message box titles. Translated texts that say eViacam do not change yet.
+#define SYMBOL_WVIACAM_TITLE _T("OpenViacam")
 
 /*!
  * WViacam class declaration

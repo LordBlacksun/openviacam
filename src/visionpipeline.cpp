@@ -104,7 +104,7 @@ CVisionPipeline::CVisionPipeline (wxThreadKind kind)
 	
 	if (!result) {
 		wxMessageDialog dlg (NULL, _("The face localization option is not enabled."),
-			_T("Enable Viacam"), wxICON_ERROR | wxOK );
+			_T("OpenViacam"), wxICON_ERROR | wxOK );
 		dlg.ShowModal();
 		return;
 	}
@@ -267,7 +267,8 @@ void CVisionPipeline::NewTracker(cv::Mat &image, float &xVel, float &yVel)
 		}
 	}
 
-	if (slog_get_priority() >= SLOG_PRIO_DEBUG) {
+	// OpenViacam (upstream #50): the debug dots follow the user option too
+	if (m_showTrackingMarks && slog_get_priority() >= SLOG_PRIO_DEBUG) {
 	    DrawCorners(image, m_corners, cv::Scalar(255, 0, 0));
     }
 
@@ -347,7 +348,9 @@ void CVisionPipeline::NewTracker(cv::Mat &image, float &xVel, float &yVel)
 	//
 	// Draw corners
 	//
-	DrawCorners(image, m_corners, cv::Scalar(0, 255, 0));
+	// OpenViacam (upstream #50): draw the dots only if the user wants them
+	if (m_showTrackingMarks)
+		DrawCorners(image, m_corners, cv::Scalar(0, 255, 0));
 }
 
 // OpenViacam (F1): times for the recovery of the tracker after an error.
@@ -454,7 +457,7 @@ bool CVisionPipeline::ProcessImage (cv::Mat& image, float& xVel, float& yVel)
 			if (wxTheApp) {
 				wxTheApp->CallAfter([] {
 					wxMessageBox(_("The motion tracker stopped because of an error. The pointer does not move now. Restart eViacam."),
-						_T("Enable Viacam"), wxICON_ERROR | wxOK);
+						_T("OpenViacam"), wxICON_ERROR | wxOK);
 				});
 			}
 		}
@@ -538,6 +541,7 @@ void CVisionPipeline::InitDefaults()
 {
 	m_trackFace= true;
 	m_enableWhenFaceDetected= false;
+	SetShowTrackingMarks(true);	// OpenViacam (upstream #50)
 	m_waitTime.SetWaitTimeMs(DEFAULT_FACE_DETECTION_TIMEOUT);
 	SetThreadPeriod(CPU_NORMAL);
 	m_trackArea.SetSize (DEFAULT_TRACK_AREA_WIDTH_PERCENT, DEFAULT_TRACK_AREA_HEIGHT_PERCENT);
@@ -555,6 +559,7 @@ void CVisionPipeline::WriteProfileData(wxConfigBase* pConfObj)
 	pConfObj->Write(_T("enableWhenFaceDetected"), m_enableWhenFaceDetected);
 	pConfObj->Write(_T("locateFaceTimeout"), (int) m_waitTime.GetWaitTimeMs());
 	pConfObj->Write(_T("threadPeriod"), (int) m_threadPeriod);
+	pConfObj->Write(_T("showTrackingMarks"), m_showTrackingMarks);	// OpenViacam (upstream #50)
 
 	m_trackArea.GetSize (width, height);
 	
@@ -580,6 +585,7 @@ void CVisionPipeline::ReadProfileData(wxConfigBase* pConfObj)
 				
 	int locateFaceTimeout = DEFAULT_FACE_DETECTION_TIMEOUT;
 	int threadPeriod = -1;
+	bool showTrackingMarks = true;	// OpenViacam (upstream #50)
 
 	pConfObj->SetPath (_T("motionTracker"));
 	pConfObj->Read(_T("trackFace"), &m_trackFace);
@@ -588,8 +594,10 @@ void CVisionPipeline::ReadProfileData(wxConfigBase* pConfObj)
 	pConfObj->Read (_T("trackAreaWidth"), &width);
 	pConfObj->Read (_T("trackAreaHeight"), &height);
 	pConfObj->Read (_T("threadPeriod"), &threadPeriod);
-	
+	pConfObj->Read (_T("showTrackingMarks"), &showTrackingMarks);	// OpenViacam (upstream #50)
+
 	SetThreadPeriod(threadPeriod);
+	SetShowTrackingMarks(showTrackingMarks);
 
 	// OpenViacam (Q17): a negative value became a very long wait. Use the
 	// default value.

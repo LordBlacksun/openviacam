@@ -1239,3 +1239,11 @@ msgstr ""
 #: ../src/wabout.cpp:175
 msgid "Based on Enable Viacam"
 msgstr ""
+
+#: ../src/wconfiguration.cpp:763
+msgid "Show the tracking marks"
+msgstr ""
+
+#: ../src/wconfiguration.cpp:834
+msgid "Mirror the camera image"
+msgstr ""

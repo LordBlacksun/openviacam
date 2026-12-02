@@ -1458,3 +1458,13 @@ msgstr "Βασισμένο στο Enable Viacam"
 
 #~ msgid "Enable Viacam"
 #~ msgstr "Ενεργοποίηση του eViacam "
+
+#: ../src/wconfiguration.cpp:763
+#, fuzzy
+msgid "Show the tracking marks"
+msgstr "Εμφάνιση των σημαδιών παρακολούθησης"
+
+#: ../src/wconfiguration.cpp:834
+#, fuzzy
+msgid "Mirror the camera image"
+msgstr "Κατοπτρισμός της εικόνας της κάμερας"

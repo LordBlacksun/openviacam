@@ -24,6 +24,7 @@ CVisibleNormROI::CVisibleNormROI(void) : CNormROI()
 	m_cursorOver= OVER_NONE;
 	m_showOrientation= false;
 	m_degradation= 0;
+	m_visible= true;	// OpenViacam (upstream #50)
 }
 
 CVisibleNormROI::CVisibleNormROI(float width, float height, float x, float y) : 
@@ -32,6 +33,7 @@ CVisibleNormROI::CVisibleNormROI(float width, float height, float x, float y) :
 	m_cursorOver= OVER_NONE;
 	m_showOrientation= false;
 	m_degradation= 0;
+	m_visible= true;	// OpenViacam (upstream #50)
 }
 
 CVisibleNormROI::~CVisibleNormROI(void)
@@ -285,6 +287,12 @@ int CVisibleNormROI::OnMouseMovedNoClickRec (const cv::Size& winSize, const cv::
 
 int CVisibleNormROI::OnMouseMovedNoClick0 (const cv::Size& winSize, const cv::Point& cursor)
 {
+	// OpenViacam (upstream #50): a frame that is not drawn cannot be grabbed.
+	if (!m_visible) {
+		m_cursorOver= OVER_NONE;
+		return m_cursorOver;
+	}
+
 	CvPoint p1, p2, or_p1, or_p2;
 	
 	GetDirectionSegment (winSize, or_p1, or_p2);
@@ -361,6 +369,9 @@ bool CVisibleNormROI::OnMouseMovedClickRec (const cv::Size& winSize, const cv::P
 bool CVisibleNormROI::OnMouseMovedClick0 (const cv::Size& winSize, const cv::Point& cursor, const cv::Point& prevCursor)
 {
 	CvPoint p1, p2, or_p1, or_p2;
+
+	// OpenViacam (upstream #50): a frame that is not drawn cannot be moved.
+	if (!m_visible) return false;
 	
 	GetDirectionSegment (winSize, or_p1, or_p2);
 	GetP1P2Integer (winSize, p1, p2);
@@ -425,6 +436,9 @@ void CVisibleNormROI::OnPaintRec (const cv::Size& winSize, cv::Mat& image)
 
 void CVisibleNormROI::OnPaint0 (const cv::Size& winSize, cv::Mat& image)
 {
+	// OpenViacam (upstream #50): draw nothing when the user hides the marks.
+	if (!m_visible) return;
+
 	int thickness;
 	
 	CvPoint p1, p2;

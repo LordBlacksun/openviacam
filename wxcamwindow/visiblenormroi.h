@@ -60,6 +60,11 @@ public:
 	
 	void SetDegradation (int value) { m_degradation= value; }
 
+	// OpenViacam (upstream #50): when not visible, the frame is not drawn and
+	// the mouse cannot grab it. Only the drawing changes, not the tracking.
+	bool GetVisible () const { return m_visible; }
+	void SetVisible (const bool value) { m_visible= value; }
+
 	bool GetShowOrientation () const { return m_showOrientation; }
 	void SetShowOrientation (const bool value) { m_showOrientation= value; }
 		
@@ -93,6 +98,9 @@ private:
 	int m_cursorOver;
 	bool m_showOrientation;
 	int m_degradation;
+	// OpenViacam (upstream #50): the GUI thread writes it, the paint code
+	// reads it. A plain bool is enough: a late value shows only one frame wrong.
+	volatile bool m_visible;
 };
 
 #endif

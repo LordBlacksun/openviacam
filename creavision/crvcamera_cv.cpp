@@ -133,6 +133,10 @@ CCameraCV::~CCameraCV(void)
 
 bool CCameraCV::DoOpen ()
 {
+#if defined(WIN32)
+	// OpenViacam (upstream #10): see m_captureMutex.
+	std::lock_guard<std::mutex> lock (m_captureMutex);
+#endif
 	if (m_pCvCapture->isOpened()) return true;	// Already opened
 #if defined(WIN32)
 	// OpenViacam (A6): open with DirectShow. The camera list (CCameraWDM)
@@ -160,8 +164,25 @@ bool CCameraCV::DoOpen ()
 
 void CCameraCV::DoClose ()
 {
+#if defined(WIN32)
+	// OpenViacam (upstream #10): see m_captureMutex.
+	std::lock_guard<std::mutex> lock (m_captureMutex);
+#endif
 	m_pCvCapture->release();
 }
+
+#if defined(WIN32)
+// OpenViacam (upstream #10): open the property page of the camera driver.
+// OpenCV (DirectShow) opens the page in its own thread and returns at once.
+// If the capture thread opens or closes the camera at this time, do nothing.
+void CCameraCV::ShowSettingsDialog ()
+{
+	std::unique_lock<std::mutex> lock (m_captureMutex, std::try_to_lock);
+	if (!lock.owns_lock()) return;
+	if (!m_pCvCapture->isOpened()) return;
+	m_pCvCapture->set(cv::CAP_PROP_SETTINGS, 1);
+}
+#endif
 
 bool CCameraCV::DoQueryFrame(cv::Mat& frame)
 {

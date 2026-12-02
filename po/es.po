@@ -1616,3 +1616,13 @@ msgstr "Basado en Enable Viacam"
 
 #~ msgid "Speed up"
 #~ msgstr "Augmenta velocitat"
+
+#: ../src/wconfiguration.cpp:763
+#, fuzzy
+msgid "Show the tracking marks"
+msgstr "Mostrar las marcas de seguimiento"
+
+#: ../src/wconfiguration.cpp:834
+#, fuzzy
+msgid "Mirror the camera image"
+msgstr "Reflejar la imagen de la cámara"

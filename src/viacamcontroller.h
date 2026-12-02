@@ -90,6 +90,11 @@ public:
 	const bool CameraHasSettingsDialog () const;
 	void ShowCameraSettingsDialog ();
 	void ChangeCamera ();
+
+	// OpenViacam (upstream #16): mirror the camera image (default: yes).
+	// Turn it off for a camera that already mirrors its own image.
+	bool GetMirrorCamera () const { return m_mirrorCamera; }
+	void SetMirrorCamera (bool value);
 	
 	void OpenConfiguration();
 	void OpenOnScreenKeyboard();
@@ -185,6 +190,8 @@ private:
 	wxString m_cameraName;
 	// OpenViacam (A6): stable ID of the selected camera (empty if none).
 	wxString m_cameraPath;
+	// OpenViacam (upstream #16): flip the camera image from left to right
+	bool m_mirrorCamera;
 	volatile bool m_enabled;
 	bool m_enabledAtStartup;
 	int m_languageId;

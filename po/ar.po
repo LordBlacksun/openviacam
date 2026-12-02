@@ -1407,3 +1407,13 @@ msgstr "مبني على Enable Viacam"
 
 #~ msgid "&Track face"
 #~ msgstr "&تتبع الوجه"
+
+#: ../src/wconfiguration.cpp:763
+#, fuzzy
+msgid "Show the tracking marks"
+msgstr "إظهار علامات التتبع"
+
+#: ../src/wconfiguration.cpp:834
+#, fuzzy
+msgid "Mirror the camera image"
+msgstr "عكس صورة الكاميرا"

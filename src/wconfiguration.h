@@ -114,6 +114,7 @@ class wxPanel;
 #define ID_CHECKBOX_AUTO_LOCATE_FACE 10038
 #define ID_CHOICE4 10109
 #define ID_CHECKBOX_ENABLE_WHEN_FACE_DETECTED 10039
+#define ID_CHECKBOX_SHOW_TRACKING_MARKS 10133
 #define ID_SPINCTRL2 10107
 #define ID_SPIN_SEND_ACTION_WAIT 10131
 #define ID_PANEL 10050
@@ -123,6 +124,7 @@ class wxPanel;
 #define ID_TEXTCTRL_SELECTED_CAMERA 10052
 #define ID_BUTTON_CAMERA_SETTINGS 10053
 #define ID_BUTTON_CHANGE_CAMERA 10054
+#define ID_CHECKBOX_MIRROR_CAMERA 10132
 #define ID_CHOICE_LANGUAGE 10012
 #define ID_CHECKBOX_CHECK_UPDATES 10010
 #define SYMBOL_WCONFIGURATION_STYLE wxCAPTION|wxSYSTEM_MENU|wxCLOSE_BOX|wxTAB_TRAVERSAL
@@ -311,6 +313,12 @@ private:
     /// wxEVT_COMMAND_BUTTON_CLICKED event handler for ID_BUTTON_CHANGE_CAMERA
     void OnButtonChangeCameraClick( wxCommandEvent& event );
 
+    /// wxEVT_COMMAND_CHECKBOX_CLICKED event handler for ID_CHECKBOX_MIRROR_CAMERA
+    void OnCheckboxMirrorCameraClick( wxCommandEvent& event );
+
+    /// wxEVT_COMMAND_CHECKBOX_CLICKED event handler for ID_CHECKBOX_SHOW_TRACKING_MARKS
+    void OnCheckboxShowTrackingMarksClick( wxCommandEvent& event );
+
     /// wxEVT_COMMAND_CHOICE_SELECTED event handler for ID_CHOICE_LANGUAGE
     void OnChoiceLanguageSelected( wxCommandEvent& event );
 
@@ -450,12 +458,14 @@ private:
     wxStaticText* m_staticLocateFaceTimeout2;
     wxSpinCtrl* m_spinLocateFaceTimeout;
     wxStaticText* m_staticLocateFaceTimeout;
+    wxCheckBox* m_chkShowTrackingMarks;
     wxSpinCtrl* m_spinSendActionWait;
     wxChoice* m_choProfile;
     wxButton* m_btnAddProfile;
     wxButton* m_btnDeleteProfile;
     wxTextCtrl* m_txtSelectedCamera;
     wxButton* m_btnCameraSettings;
+    wxCheckBox* m_chkMirrorCamera;
     wxChoice* m_choLanguage;
     wxCheckBox* m_chkCheckUpdatesAtStartup;
     wxButton* m_btnCancel;

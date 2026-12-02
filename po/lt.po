@@ -1390,3 +1390,13 @@ msgstr "Sukurta pagal Enable Viacam"
 #~ msgstr ""
 #~ "Šis raktas yra naudojamas kitos komandos. \n"
 #~ "Norite pabandyti kitą raktą ?"
+
+#: ../src/wconfiguration.cpp:763
+#, fuzzy
+msgid "Show the tracking marks"
+msgstr "Rodyti sekimo žymes"
+
+#: ../src/wconfiguration.cpp:834
+#, fuzzy
+msgid "Mirror the camera image"
+msgstr "Veidrodinis kameros vaizdas"

@@ -1371,3 +1371,13 @@ msgstr "התורמים של OpenViacam"
 #, fuzzy
 msgid "Based on Enable Viacam"
 msgstr "מבוסס על Enable Viacam"
+
+#: ../src/wconfiguration.cpp:763
+#, fuzzy
+msgid "Show the tracking marks"
+msgstr "הצגת סימני המעקב"
+
+#: ../src/wconfiguration.cpp:834
+#, fuzzy
+msgid "Mirror the camera image"
+msgstr "שיקוף תמונת המצלמה"

@@ -1467,3 +1467,13 @@ msgstr "Enable Viacam をベースにしています"
 
 #~ msgid "Enable Viacam"
 #~ msgstr "Enable Viacam"
+
+#: ../src/wconfiguration.cpp:763
+#, fuzzy
+msgid "Show the tracking marks"
+msgstr "トラッキングの目印を表示する"
+
+#: ../src/wconfiguration.cpp:834
+#, fuzzy
+msgid "Mirror the camera image"
+msgstr "カメラ画像を左右反転する"

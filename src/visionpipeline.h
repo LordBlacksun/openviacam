@@ -60,6 +60,14 @@ public:
 	
 	void SetDegradation (int value) { m_trackArea.SetDegradation(value); }
 
+	// OpenViacam (upstream #50): show or hide the tracking marks (the dots
+	// and the frame of the track area). It changes only what is drawn.
+	bool GetShowTrackingMarks () const { return m_showTrackingMarks; }
+	void SetShowTrackingMarks (bool state) {
+		m_showTrackingMarks= state;
+		m_trackArea.SetVisible (state);
+	}
+
 	int GetCpuUsage ();
 	void SetCpuUsage (int value);
 
@@ -77,6 +85,9 @@ private:
 
 	bool m_trackFace;
 	bool m_enableWhenFaceDetected;
+	// OpenViacam (upstream #50): the GUI thread writes it, the tracker thread
+	// reads it. A plain bool is enough: a late value shows only one frame wrong.
+	volatile bool m_showTrackingMarks;
 	bool m_isRunning;
 
 	CWaitTime m_waitTime;

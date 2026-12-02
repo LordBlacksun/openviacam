@@ -1400,3 +1400,13 @@ msgstr "На основе Enable Viacam"
 #~ msgstr ""
 #~ "Эта клавиша используется.\n"
 #~ "Хотите назначить другую?"
+
+#: ../src/wconfiguration.cpp:763
+#, fuzzy
+msgid "Show the tracking marks"
+msgstr "Показывать метки отслеживания"
+
+#: ../src/wconfiguration.cpp:834
+#, fuzzy
+msgid "Mirror the camera image"
+msgstr "Зеркально отражать изображение камеры"

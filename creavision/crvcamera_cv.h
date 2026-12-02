@@ -18,6 +18,9 @@
 #define CRVCAMERA_CV_H_
 
 #include "crvcamera.h"
+#if defined(WIN32)
+#include <mutex>	// OpenViacam (upstream #10)
+#endif
 
 namespace cv {
 	class VideoCapture;
@@ -38,6 +41,14 @@ protected:
 	virtual bool DoQueryFrame(cv::Mat& frame);
 
 public:
+#if defined(WIN32)
+	// OpenViacam (upstream #10): the driver settings dialogue of DirectShow.
+	// The class always offers it. ShowSettingsDialog does nothing when the
+	// camera is closed.
+	virtual bool HasSettingsDialog() { return true; }
+	virtual void ShowSettingsDialog ();
+#endif
+
 	static int GetNumDevices();
 	static char *GetDeviceName (unsigned int id);
 
@@ -46,6 +57,11 @@ private:
 	unsigned int m_Width, m_Height;
 	float m_FrameRate;
 	cv::VideoCapture* m_pCvCapture;
+#if defined(WIN32)
+	// OpenViacam (upstream #10): DoOpen and DoClose run in the capture thread.
+	// ShowSettingsDialog runs in the GUI thread. This mutex keeps them apart.
+	std::mutex m_captureMutex;
+#endif
 	static bool g_cvInitialized;
 	static int g_numDevices;
 	static char g_deviceNames[MAX_CV_DEVICES][50];

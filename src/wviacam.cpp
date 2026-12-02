@@ -240,7 +240,7 @@ void WViacam::CreateControls()
 ////@end WViacam content construction
 	// Create taskbar icon
 	m_taskBarIcon= new wxTaskBarIcon ();
-	m_taskBarIcon->SetIcon (GetIconResource (_T("resources/eviacam_mini.xpm")), _T("Enable Viacam"));
+	m_taskBarIcon->SetIcon (GetIconResource (_T("resources/eviacam_mini.xpm")), _T("OpenViacam"));
 	m_taskBarIcon->Connect 
 		(wxID_ANY, wxEVT_TASKBAR_LEFT_UP, wxTaskBarIconEventHandler(WViacam::OnTaskBarIconLeftUp), NULL, this);
 	m_pCamWindow = new CCamWindow ( itemFrame1, wxID_ANY, wxPoint(0,0), wxSize(160, 144));
@@ -381,7 +381,7 @@ void WViacam::OnCloseWindow( wxCloseEvent& event )
 {
 	event.Skip(false);
 	if (event.CanVeto()) {
-		wxMessageDialog dlg (NULL, _("This action will close the program.\nAre you sure?"), _T("Enable Viacam"), wxICON_EXCLAMATION | wxYES_NO );
+		wxMessageDialog dlg (NULL, _("This action will close the program.\nAre you sure?"), _T("OpenViacam"), wxICON_EXCLAMATION | wxYES_NO );
 		if (dlg.ShowModal()== wxID_NO) {
 			event.Veto();
 			return;

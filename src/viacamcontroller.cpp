@@ -63,6 +63,7 @@ CViacamController::CViacamController(void)
 , m_pCheckUpdateManager(NULL)
 , m_cameraName()
 , m_cameraPath()
+, m_mirrorCamera(true)	// OpenViacam (upstream #16)
 , m_enabled(false)
 , m_enabledAtStartup(false)
 , m_languageId(wxLANGUAGE_DEFAULT)
@@ -189,7 +190,7 @@ CCamera* CViacamController::SetUpCamera()
 			No cameras found, aborting.
 		*/
 		wxMessageDialog errorMsg (NULL, _("Not detected any camera. Aborting"), 
-			_T("Enable Viacam"), wxOK | wxICON_ERROR);
+			_T("OpenViacam"), wxOK | wxICON_ERROR);
 		errorMsg.ShowModal();
 		return NULL;
 	}
@@ -248,7 +249,7 @@ CCamera* CViacamController::SetUpCamera()
 			}
 
 			wxSingleChoiceDialog choiceDlg(
-				NULL, _("Choose the camera to use"), _T("Enable Viacam"), strArray, 
+				NULL, _("Choose the camera to use"), _T("OpenViacam"), strArray, 
 				(void**)NULL, wxDEFAULT_DIALOG_STYLE | wxOK | wxCANCEL | wxCENTRE);
 
 			if (choiceDlg.ShowModal ()!= wxID_OK) return NULL;
@@ -290,14 +291,16 @@ CCamera* CViacamController::SetUpCamera()
 
 			wxMessageDialog errorMsg(
 				NULL, _("Can not initialize the camera.\nPerhaps is being used by other application."),
-				_T("Enable Viacam"), wxOK | wxICON_ERROR);
+				_T("OpenViacam"), wxOK | wxICON_ERROR);
 			errorMsg.ShowModal();
 
 			ChangeCamera();
 		}
 	}
 	*/
-	if (cam) cam->SetHorizontalFlip(true);
+	// OpenViacam (upstream #16): the flip is now a user option. The value was
+	// read at the start of this function.
+	if (cam) cam->SetHorizontalFlip(m_mirrorCamera);
 	
 	WriteAppData(wxConfigBase::Get());
 	wxConfigBase::Get()->Flush();
@@ -437,6 +440,7 @@ void CViacamController::WriteAppData(wxConfigBase* pConfObj)
 	m_configManager->WriteLanguage (m_languageId);
 	pConfObj->Write(_T("cameraName"), m_cameraName);
 	pConfObj->Write(_T("cameraPath"), m_cameraPath);	// OpenViacam (A6)
+	pConfObj->Write(_T("mirrorCamera"), m_mirrorCamera);	// OpenViacam (upstream #16)
 	// OpenViacam (D10): a new key, so that the "yes" that old eViacam saved by
 	// default for its plain-HTTP check is not used for the new HTTPS check.
 	pConfObj->Write(_T("checkUpdatesHttpsAtStartup"), m_checkUpdatesAtStartup);
@@ -461,6 +465,10 @@ void CViacamController::ReadAppData(wxConfigBase* pConfObj)
 	SetLanguage (m_configManager->ReadLanguage());	// Only load, dont't apply
 	pConfObj->Read(_T("cameraName"), &m_cameraName);
 	pConfObj->Read(_T("cameraPath"), &m_cameraPath);	// OpenViacam (A6)
+	// OpenViacam (upstream #16): also apply it to the open camera (when the
+	// settings are read again, for example after Cancel in the Options dialog)
+	pConfObj->Read(_T("mirrorCamera"), &m_mirrorCamera);
+	if (m_pCamera) m_pCamera->SetHorizontalFlip(m_mirrorCamera);
 	pConfObj->Read(_T("checkUpdatesHttpsAtStartup"), &m_checkUpdatesAtStartup);
 }
 
@@ -589,6 +597,16 @@ const bool CViacamController::CameraHasSettingsDialog () const
 	return (m_pCamera->HasSettingsDialog() || m_pCamera->HasCameraControls());
 }
 
+// OpenViacam (upstream #16): the camera thread reads the flip flag in
+// CCamera::PostQueryFrame while the GUI thread writes it here. This is a data
+// race on one bool. It is acceptable: a frame that comes just before or after
+// the change is flipped the old or the new way, and nothing else depends on it.
+void CViacamController::SetMirrorCamera (bool value)
+{
+	m_mirrorCamera= value;
+	if (m_pCamera) m_pCamera->SetHorizontalFlip(value);
+}
+
 void CViacamController::ChangeCamera ()
 {
 	m_cameraName.Clear();
@@ -601,7 +619,7 @@ void CViacamController::ShowCameraSettingsDialog ()
 		wxMessageDialog dlg (
 			NULL, 
 			_("Note that adjusting the camera controls while eViacam\nis enabled may cause loss of pointer control.\nAre you sure you want to continue?"), 
-			_T("Enable Viacam"), 
+			_T("OpenViacam"), 
 			wxICON_EXCLAMATION | wxYES_NO );
 		if (dlg.ShowModal()== wxID_NO) return;
 	}

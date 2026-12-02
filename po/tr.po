@@ -1477,3 +1477,13 @@ msgstr "Enable Viacam tabanlı"
 #, fuzzy
 #~ msgid "Profiles allows storing several named sets of options."
 #~ msgstr "Profiller çeşitli isimlerde farklı ayarları kullanmanızı sağlar."
+
+#: ../src/wconfiguration.cpp:763
+#, fuzzy
+msgid "Show the tracking marks"
+msgstr "İzleme işaretlerini göster"
+
+#: ../src/wconfiguration.cpp:834
+#, fuzzy
+msgid "Mirror the camera image"
+msgstr "Kamera görüntüsünü aynala"

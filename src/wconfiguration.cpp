@@ -130,6 +130,7 @@ BEGIN_EVENT_TABLE( WConfiguration, wxDialog )
     EVT_CHECKBOX( ID_CHECKBOX_AUTO_LOCATE_FACE, WConfiguration::OnCheckboxAutoLocateFaceClick )
     EVT_CHOICE( ID_CHOICE4, WConfiguration::OnChoCpuUsageSelected )
     EVT_CHECKBOX( ID_CHECKBOX_ENABLE_WHEN_FACE_DETECTED, WConfiguration::OnCheckboxEnableWhenFaceDetectedClick )
+    EVT_CHECKBOX( ID_CHECKBOX_SHOW_TRACKING_MARKS, WConfiguration::OnCheckboxShowTrackingMarksClick )
     EVT_SPINCTRL( ID_SPINCTRL2, WConfiguration::OnSpinLocateFaceTimeoutUpdated )
     EVT_SPINCTRL( ID_SPIN_SEND_ACTION_WAIT, WConfiguration::OnSpinSendActionWaitUpdated )
     EVT_CHOICE( ID_CHOICE_PROFILE, WConfiguration::OnChoiceProfileSelected )
@@ -137,6 +138,7 @@ BEGIN_EVENT_TABLE( WConfiguration, wxDialog )
     EVT_BUTTON( ID_BUTTON_DEL_PROFILE, WConfiguration::OnButtonDelProfileClick )
     EVT_BUTTON( ID_BUTTON_CAMERA_SETTINGS, WConfiguration::OnButtonCameraSettingsClick )
     EVT_BUTTON( ID_BUTTON_CHANGE_CAMERA, WConfiguration::OnButtonChangeCameraClick )
+    EVT_CHECKBOX( ID_CHECKBOX_MIRROR_CAMERA, WConfiguration::OnCheckboxMirrorCameraClick )
     EVT_CHOICE( ID_CHOICE_LANGUAGE, WConfiguration::OnChoiceLanguageSelected )
     EVT_CHECKBOX( ID_CHECKBOX_CHECK_UPDATES, WConfiguration::OnCheckboxCheckUpdatesClick )
     EVT_BUTTON( wxID_OK, WConfiguration::OnOkClick )
@@ -295,12 +297,14 @@ void WConfiguration::Init()
     m_staticLocateFaceTimeout2 = NULL;
     m_spinLocateFaceTimeout = NULL;
     m_staticLocateFaceTimeout = NULL;
+    m_chkShowTrackingMarks = NULL;
     m_spinSendActionWait = NULL;
     m_choProfile = NULL;
     m_btnAddProfile = NULL;
     m_btnDeleteProfile = NULL;
     m_txtSelectedCamera = NULL;
     m_btnCameraSettings = NULL;
+    m_chkMirrorCamera = NULL;
     m_choLanguage = NULL;
     m_chkCheckUpdatesAtStartup = NULL;
     m_btnCancel = NULL;
@@ -755,6 +759,11 @@ void WConfiguration::CreateControls()
     m_staticLocateFaceTimeout = new wxStaticText( itemStaticBoxSizer94->GetStaticBox(), wxID_STATIC, _("seconds"), wxDefaultPosition, wxDefaultSize, 0 );
     itemBoxSizer101->Add(m_staticLocateFaceTimeout, 0, wxALIGN_CENTER_VERTICAL|wxALL, 5);
 
+    // OpenViacam (upstream #50): the option to hide the tracking marks
+    m_chkShowTrackingMarks = new wxCheckBox( itemStaticBoxSizer94->GetStaticBox(), ID_CHECKBOX_SHOW_TRACKING_MARKS, _("Show the tracking marks"), wxDefaultPosition, wxDefaultSize, 0 );
+    m_chkShowTrackingMarks->SetValue(true);
+    itemFlexGridSizer95->Add(m_chkShowTrackingMarks, 0, wxALIGN_LEFT|wxALIGN_CENTER_VERTICAL|wxALL, 5);
+
     itemFlexGridSizer95->AddGrowableRow(0);
     itemFlexGridSizer95->AddGrowableCol(0);
     itemFlexGridSizer95->AddGrowableCol(1);
@@ -820,6 +829,11 @@ void WConfiguration::CreateControls()
     itemFlexGridSizer118->Add(itemButton121, 0, wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL|wxALL, 5);
 
     itemFlexGridSizer118->AddGrowableCol(0);
+
+    // OpenViacam (upstream #16): the option to mirror the camera image
+    m_chkMirrorCamera = new wxCheckBox( itemStaticBoxSizer117->GetStaticBox(), ID_CHECKBOX_MIRROR_CAMERA, _("Mirror the camera image"), wxDefaultPosition, wxDefaultSize, 0 );
+    m_chkMirrorCamera->SetValue(true);
+    itemStaticBoxSizer117->Add(m_chkMirrorCamera, 0, wxALIGN_LEFT|wxALL, 5);
 
     wxStaticBox* itemStaticBoxSizer122Static = new wxStaticBox(itemPanel109, wxID_ANY, _("Language"));
     wxStaticBoxSizer* itemStaticBoxSizer122 = new wxStaticBoxSizer(itemStaticBoxSizer122Static, wxVERTICAL);
@@ -1043,6 +1057,9 @@ void WConfiguration::InitializeData ()
 	m_spinLocateFaceTimeout->Enable(m_chkAutoLocateFace->GetValue() && m_chkEnableWhenFaceDetected->GetValue());
 	m_choCpuUsage->Select(wxGetApp().GetController().GetVisionPipeline().GetCpuUsage());
 	m_choCpuUsage->Enable(m_chkAutoLocateFace->GetValue());
+	// OpenViacam (upstream #50): show the tracking marks
+	m_chkShowTrackingMarks->SetValue(
+		wxGetApp().GetController().GetVisionPipeline().GetShowTrackingMarks());
 	m_txtOnScreenKeyboardCommand->SetValue(
 		wxGetApp().GetController().GetOnScreenKeyboardCommand());
 	m_spinSendActionWait->SetValue(wxGetApp().GetController().GetPointerAction().GetSendActionWait());
@@ -1085,6 +1102,9 @@ void WConfiguration::InitializeData ()
 		m_btnCameraSettings->Enable (true);
 	else
 		m_btnCameraSettings->Enable (false);
+
+	// OpenViacam (upstream #16): mirror the camera image
+	m_chkMirrorCamera->SetValue(wxGetApp().GetController().GetMirrorCamera());
 
 	// Check updates at startup
 	// OpenViacam: the check box exists only when the program has the update check.
@@ -1465,7 +1485,7 @@ void WConfiguration::OnChoiceLanguageSelected( wxCommandEvent& event )
 	{
 		wxGetApp().GetController().SetLanguage (g_languages[index].lang);
 		wxMessageDialog dlg (NULL, _("You should restart the application to apply this change"), 
-			_T("Enable Viacam"), wxICON_INFORMATION );
+			_T("OpenViacam"), wxICON_INFORMATION );
 		dlg.ShowModal ();
 	}
 	event.Skip(false);
@@ -1485,14 +1505,14 @@ void WConfiguration::OnChoiceProfileSelected( wxCommandEvent& event )
 
 	if (m_dirty)
 	{
-		wxMessageDialog dlg (NULL, _("Current profile has unsaved changes.\nContinue anyway?"), _T("Enable Viacam"), wxICON_EXCLAMATION | wxYES_NO );
+		wxMessageDialog dlg (NULL, _("Current profile has unsaved changes.\nContinue anyway?"), _T("OpenViacam"), wxICON_EXCLAMATION | wxYES_NO );
 		if (dlg.ShowModal()== wxID_NO) fail= true;			
 	}
 
 	if (!fail)
 	{
 		msg.sprintf (_("This action will load %s profile settings.\nAre you sure you want to continue?"), event.GetString().c_str());
-		wxMessageDialog dlg (NULL, msg, _T("Enable Viacam"), wxICON_EXCLAMATION | wxYES_NO );
+		wxMessageDialog dlg (NULL, msg, _T("OpenViacam"), wxICON_EXCLAMATION | wxYES_NO );
 		if (dlg.ShowModal()== wxID_NO) fail= true;
 	}
 
@@ -1523,7 +1543,7 @@ void WConfiguration::OnButtonDelProfileClick( wxCommandEvent& event )
 	wxString msg;
 
 	msg.sprintf (_("This action will delete %s profile.\nAre you sure you want to continue?"), m_choProfile->GetStringSelection().c_str());
-	wxMessageDialog dlg (NULL, msg, _T("Enable Viacam"), wxICON_EXCLAMATION | wxYES_NO );
+	wxMessageDialog dlg (NULL, msg, _T("OpenViacam"), wxICON_EXCLAMATION | wxYES_NO );
 	if (dlg.ShowModal()== wxID_YES)
 	{
 		wxGetApp().GetController().GetConfigManager().DeleteCurrentProfile();
@@ -1551,13 +1571,13 @@ void WConfiguration::OnButtonAddProfileClick( wxCommandEvent& event )
 			break;
 		case 1:
 			{
-				wxMessageDialog errDlg (NULL, _("Profile already exists."), _T("Enable Viacam"), wxICON_ERROR );
+				wxMessageDialog errDlg (NULL, _("Profile already exists."), _T("OpenViacam"), wxICON_ERROR );
 				errDlg.ShowModal ();
 			}
 			break;
 		case 2:
 			{
-				wxMessageDialog errDlg (NULL, _("Invalid profile name."), _T("Enable Viacam"), wxICON_ERROR );
+				wxMessageDialog errDlg (NULL, _("Invalid profile name."), _T("OpenViacam"), wxICON_ERROR );
 				errDlg.ShowModal ();
 			}
 			break;
@@ -1652,7 +1672,7 @@ void WConfiguration::OnButtonChangeCameraClick( wxCommandEvent& event )
 {
     wxGetApp().GetController().ChangeCamera ();
 	wxMessageDialog dlg (NULL, _("You should restart the application to apply this change"), 
-		_T("Enable Viacam"), wxICON_INFORMATION );
+		_T("OpenViacam"), wxICON_INFORMATION );
 	dlg.ShowModal ();
 
 	event.Skip(false);
@@ -2056,6 +2076,30 @@ void WConfiguration::OnSpinSendActionWaitUpdated( wxSpinEvent& event )
 	wxGetApp().GetController().GetPointerAction().SetSendActionWait(event.GetInt());
 	Changed();
     event.Skip(false);
+}
+
+/*!
+ * wxEVT_COMMAND_CHECKBOX_CLICKED event handler for ID_CHECKBOX_MIRROR_CAMERA
+ */
+
+// OpenViacam (upstream #16)
+void WConfiguration::OnCheckboxMirrorCameraClick(wxCommandEvent& event)
+{
+	wxGetApp().GetController().SetMirrorCamera(m_chkMirrorCamera->GetValue());
+	event.Skip(false);
+	Changed();
+}
+
+/*!
+ * wxEVT_COMMAND_CHECKBOX_CLICKED event handler for ID_CHECKBOX_SHOW_TRACKING_MARKS
+ */
+
+// OpenViacam (upstream #50)
+void WConfiguration::OnCheckboxShowTrackingMarksClick(wxCommandEvent& event)
+{
+	wxGetApp().GetController().GetVisionPipeline().SetShowTrackingMarks(m_chkShowTrackingMarks->GetValue());
+	event.Skip(false);
+	Changed();
 }
 
 /*!
