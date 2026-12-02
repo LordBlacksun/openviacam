@@ -117,3 +117,4 @@ this repository.
 | 2026-12-02 | The two new texts are in the translation template and in each language, with a machine draft marked "fuzzy" (as Q58). | `po/eviacam.pot`, `po/*.po` |
 | 2026-12-02 | The plan holds the triage of the 26 open issues of the original project, and the Linux path (a test on a real Linux PC, then Wayland input for 2.3.0, then packages). B7, B8 and Q32 are updated. No original file changed. | `docs/fork/PLAN.md` |
 | 2026-12-02 | Version 2.2.2 (the fixes for upstream #10, #16 and #50, and Q32). | `CMakeLists.txt`, `configure.ac`, `vcpkg.json` |
+| 2026-12-02 | The Linux build no longer rewrites the `.po` files: `PO_DEPENDS_ON_POT = no`. Before, when the template was newer than a `.po` file after a checkout, `msgmerge` changed the file, and the CI check "no tracked file changes" failed. Translators update the files with `make update-po`. | `po/Makevars` |

@@ -39,3 +39,8 @@ MSGID_BUGS_ADDRESS = cesar@crea-si.com
 # This is the list of locale categories, beyond LC_MESSAGES, for which the
 # message catalogs shall be used.  It is usually empty.
 EXTRA_LOCALE_CATEGORIES =
+
+# OpenViacam: a normal build must not change the .po files in Git. They change
+# only when a person runs "make update-po". Without this line, a .pot that is
+# newer than a .po file (for example after a checkout) makes msgmerge rewrite it.
+PO_DEPENDS_ON_POT = no
