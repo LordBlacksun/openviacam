@@ -32,8 +32,8 @@ Do all tests with one installer. Write its version and the commit of its CI run.
 | 2.1 | Let the first-run wizard start. If it does not start (for example because the PC has settings from an earlier run), open **Configuration > Wizard...**. Go to the page about the click mode. It comes after the two calibration pages. | Below the original text: "How to click: move the pointer onto the target, then keep your head still...". |
 | 2.2 | Do what the text says, on the button "Click here to test". | The click occurs. The pointer follows your head. |
 | 2.3 | On the last page, look at the box "Check for new versions at startup...". | The box is off. |
-| 2.4 | On the last page, select "Enable eViacam at startup". Click **Finish**. | The wizard closes. |
-| 2.5 | Open **Configuration > Wizard...** again. Go to the last page. | "Enable eViacam at startup" is on (Q8). Before the fix, it always showed "off". |
+| 2.4 | On the last page, select "Enable OpenViacam at startup". Click **Finish**. | The wizard closes. |
+| 2.5 | Open **Configuration > Wizard...** again. Go to the last page. | "Enable OpenViacam at startup" is on (Q8). Before the fix, it always showed "off". |
 | 2.6 | Click **Cancel**. Then open the wizard one more time and click **Cancel**. | The wizard closes each time. The program continues to work (Q13). |
 
 ## 3. Daily use and saved settings (A1, A7)
@@ -55,7 +55,7 @@ Do all tests with one installer. Write its version and the commit of its CI run.
 
 | No. | Do this | You must see |
 |---|---|---|
-| 5.1 | **Configuration > Options... > Profile options > Hotkeys**. Turn on "Enable eViacam" (F11). Close the window. | |
+| 5.1 | **Configuration > Options... > Profile options > Hotkeys**. Turn on "Enable OpenViacam" (F11). Close the window. | |
 | 5.2 | Press **F11** two times. | The pointer control goes off, then on again. |
 | 5.3 | **File > Exit**. | The program closes with no error. |
 

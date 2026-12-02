@@ -690,12 +690,12 @@ void WConfiguration::CreateControls()
     wxStaticBoxSizer* itemStaticBoxSizer87 = new wxStaticBoxSizer(itemStaticBoxSizer87Static, wxVERTICAL);
     itemBoxSizer86->Add(itemStaticBoxSizer87, 0, wxGROW|wxALL, 5);
 #if defined(__WXGTK__)
-    m_chkStartup = new wxCheckBox( itemStaticBoxSizer87->GetStaticBox(), ID_CHECKBOX_STARTUP, _("Start eViacam at user logon"), wxDefaultPosition, wxDefaultSize, 0 );
+    m_chkStartup = new wxCheckBox( itemStaticBoxSizer87->GetStaticBox(), ID_CHECKBOX_STARTUP, _("Start OpenViacam at user logon"), wxDefaultPosition, wxDefaultSize, 0 );
     m_chkStartup->SetValue(false);
     itemStaticBoxSizer87->Add(m_chkStartup, 0, wxALIGN_LEFT|wxALL, 5);
 #endif
 
-    m_chkEnabledAtStartup = new wxCheckBox( itemStaticBoxSizer87->GetStaticBox(), ID_CHECKBOX_ENABLE_AT_STARTUP, _("Enable eViacam at startup"), wxDefaultPosition, wxDefaultSize, 0 );
+    m_chkEnabledAtStartup = new wxCheckBox( itemStaticBoxSizer87->GetStaticBox(), ID_CHECKBOX_ENABLE_AT_STARTUP, _("Enable OpenViacam at startup"), wxDefaultPosition, wxDefaultSize, 0 );
     m_chkEnabledAtStartup->SetValue(false);
     if (WConfiguration::ShowToolTips())
         m_chkEnabledAtStartup->SetToolTip(_("If checked the program automatically \nenables cursor control at startup."));
@@ -744,7 +744,7 @@ void WConfiguration::CreateControls()
     m_chkEnableWhenFaceDetected = new wxCheckBox( itemStaticBoxSizer94->GetStaticBox(), ID_CHECKBOX_ENABLE_WHEN_FACE_DETECTED, _("Stop pointer when face not detected"), wxDefaultPosition, wxDefaultSize, 0 );
     m_chkEnableWhenFaceDetected->SetValue(false);
     if (WConfiguration::ShowToolTips())
-        m_chkEnableWhenFaceDetected->SetToolTip(_("eViacam is only enabled when face is detected."));
+        m_chkEnableWhenFaceDetected->SetToolTip(_("OpenViacam is only enabled when face is detected."));
     m_chkEnableWhenFaceDetected->Enable(false);
     itemFlexGridSizer95->Add(m_chkEnableWhenFaceDetected, 0, wxALIGN_LEFT|wxALIGN_CENTER_VERTICAL|wxALL, 5);
 
@@ -1739,7 +1739,7 @@ void WConfiguration::OnCheckboxWorkspaceLimitClick( wxCommandEvent& event )
 {
     if(m_chkEnabledWorkspace->GetValue()) {
         m_chkEnabledWorkspace->SetValue(false);
-        wxMessageDialog dlg (NULL, _("This action could make you lose the control of the computer.\nDo you want to continue?"), _("eViacam warning"), wxICON_EXCLAMATION | wxYES_NO );
+        wxMessageDialog dlg (NULL, _("This action could make you lose the control of the computer.\nDo you want to continue?"), _T("OpenViacam"), wxICON_EXCLAMATION | wxYES_NO );
         if (dlg.ShowModal()== wxID_YES)
         {
             m_chkEnabledWorkspace->SetValue(true);
@@ -1874,7 +1874,7 @@ void WConfiguration::OnCancelClick( wxCommandEvent& event )
 	bool shouldClose= true;
 
 	if (m_dirty) {
-		wxMessageDialog dlg (NULL, _("Discard changes?"), _("eViacam warning"), wxICON_EXCLAMATION | wxYES_NO );
+		wxMessageDialog dlg (NULL, _("Discard changes?"), _T("OpenViacam"), wxICON_EXCLAMATION | wxYES_NO );
 		if (dlg.ShowModal()!= wxID_YES) shouldClose= false;
 		else 
 			// Discard changes

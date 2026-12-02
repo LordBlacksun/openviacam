@@ -489,7 +489,7 @@ void CViacamController::SetEnabled (bool value, bool silent, wxWindow* parent)
 {
 	if (value!= m_enabled) {
 		if (value== false && !silent) {
-			wxMessageDialog dlg (parent, _("This action will disable eViacam.\nAre you sure?"), _("eViacam warning"), wxICON_EXCLAMATION | wxYES_NO );
+			wxMessageDialog dlg (parent, _("This action will disable OpenViacam.\nAre you sure?"), _T("OpenViacam"), wxICON_EXCLAMATION | wxYES_NO );
 			if (dlg.ShowModal()== wxID_NO) return;
 		}
 		if (value) {
@@ -518,7 +518,7 @@ void CViacamController::OpenOnScreenKeyboard()
 {
 	if (m_onScreenKeyboardCommand.IsEmpty())
 	{
-		wxMessageDialog dlg (NULL, _("On-screen keyboard command not set.\nPlease, configure it through options dialog."), _("eViacam error"), wxOK | wxICON_ERROR);
+		wxMessageDialog dlg (NULL, _("On-screen keyboard command not set.\nPlease, configure it through options dialog."), _T("OpenViacam"), wxOK | wxICON_ERROR);
 		dlg.ShowModal();
 	}
 	else
@@ -535,7 +535,7 @@ void CViacamController::OpenOnScreenKeyboard()
 			// safe part: try another on-screen keyboard.
 			errMsg.Append (_("\n\nIf the Windows on-screen keyboard does not start,\ntry another on-screen keyboard program."));
 #endif
-			wxMessageDialog dlg (NULL, errMsg, _("eViacam error"), wxOK | wxICON_ERROR);
+			wxMessageDialog dlg (NULL, errMsg, _T("OpenViacam"), wxOK | wxICON_ERROR);
 			dlg.ShowModal();
 		}
 	}
@@ -618,7 +618,7 @@ void CViacamController::ShowCameraSettingsDialog ()
 	if (m_enabled && (!m_pCameraDialog || !m_pCameraDialog->IsShown())) {
 		wxMessageDialog dlg (
 			NULL, 
-			_("Note that adjusting the camera controls while eViacam\nis enabled may cause loss of pointer control.\nAre you sure you want to continue?"), 
+			_("Note that adjusting the camera controls while OpenViacam\nis enabled may cause loss of pointer control.\nAre you sure you want to continue?"), 
 			_T("OpenViacam"), 
 			wxICON_EXCLAMATION | wxYES_NO );
 		if (dlg.ShowModal()== wxID_NO) return;

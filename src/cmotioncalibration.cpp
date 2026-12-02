@@ -210,7 +210,7 @@ bool CMotionCalibration::InitMotionCalibration()
 			m_pDialog= NULL;			
 		} else if (m_state == ABORTING) {
 			wxMessageDialog dlg (NULL, _("No movement was detected.\nDo you want to repeat the calibration?"),
-								_("eViacam warning"), wxICON_EXCLAMATION | wxYES_NO );
+								_T("OpenViacam"), wxICON_EXCLAMATION | wxYES_NO );
 			if (dlg.ShowModal() == wxID_YES)
 				m_state = BEFORE_WAITING_X;
 			else

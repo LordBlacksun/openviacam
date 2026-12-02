@@ -36,7 +36,7 @@ namespace eviacam {
 class HotKeyCommandEnable : public HotKey {
 public:
 	HotKeyCommandEnable(int id)
-	: HotKey(id, _T("hotKeyEnable"), _("Enable eViacam"), KeyboardCode::FromWXK(WXK_F11)) {}
+	: HotKey(id, _T("hotKeyEnable"), _("Enable OpenViacam"), KeyboardCode::FromWXK(WXK_F11)) {}
 
 	void Command() override {
 		wxGetApp().GetController().SetEnabled(!wxGetApp().GetController().GetEnabled(), true);

@@ -369,12 +369,12 @@ msgid "Startup"
 msgstr "啟動"
 
 #: src/wconfiguration.cpp:691 src/wwizard.cpp:1244
-msgid "Start eViacam at user logon"
-msgstr "於系統登入時開啟 eViacam"
+msgid "Start OpenViacam at user logon"
+msgstr "於系統登入時開啟 OpenViacam"
 
 #: src/wconfiguration.cpp:696 src/wwizard.cpp:1250
-msgid "Enable eViacam at startup"
-msgstr "啟用 eViacam 於系統啟動時開啟 "
+msgid "Enable OpenViacam at startup"
+msgstr "啟用 OpenViacam 於系統啟動時開啟 "
 
 #: src/wconfiguration.cpp:699 src/wwizard.cpp:1253
 msgid ""
@@ -451,8 +451,8 @@ msgid "Stop pointer when face not detected"
 msgstr "當未偵測到臉部時停止指標"
 
 #: src/wconfiguration.cpp:753
-msgid "eViacam is only enabled when face is detected."
-msgstr "eViacam 只能啟用於當臉部被偵測時。"
+msgid "OpenViacam is only enabled when face is detected."
+msgstr "OpenViacam 只能啟用於當臉部被偵測時。"
 
 #: src/wconfiguration.cpp:759
 msgid "After"
@@ -652,10 +652,10 @@ msgstr ""
 
 #: src/viacamcontroller.cpp:436
 msgid ""
-"This action will disable eViacam.\n"
+"This action will disable OpenViacam.\n"
 "Are you sure?"
 msgstr ""
-"此操作將停用 eViacam。\n"
+"此操作將停用 OpenViacam。\n"
 "您確定嗎？"
 
 #: src/viacamcontroller.cpp:465
@@ -702,12 +702,12 @@ msgstr ""
 
 #: src/viacamcontroller.cpp:551
 msgid ""
-"Note that adjusting the camera controls while eViacam\n"
+"Note that adjusting the camera controls while OpenViacam\n"
 "is enabled may cause loss of pointer control.\n"
 "Are you sure you want to continue?"
 msgstr ""
 "需要注意的是您在調整攝影裝置控制時\n"
-"啟用 eViacam將會導致指標失去控制。\n"
+"啟用 OpenViacam將會導致指標失去控制。\n"
 "您是否要繼續嗎？"
 
 #: src/wabout.cpp:147 src/wcameradialog.cpp:164
@@ -844,10 +844,10 @@ msgstr "系統預設值"
 
 #: src/pointeraction.cpp:271
 msgid ""
-"This action will disable eViacam click generation.\n"
+"This action will disable OpenViacam click generation.\n"
 "Are you sure?"
 msgstr ""
-"此操作將停用 eViacam 產生點擊。\n"
+"此操作將停用 OpenViacam 產生點擊。\n"
 "您確定嗎？"
 
 #: src/pointeraction.cpp:275
@@ -883,8 +883,8 @@ msgstr ""
 "您是否要重新校準？"
 
 #: src/wwizard.cpp:104
-msgid "Enable Viacam configuration wizard"
-msgstr "Enable Viacam 組態設定精靈"
+msgid "OpenViacam configuration wizard"
+msgstr "OpenViacam 組態設定精靈"
 
 #: src/wwizard.cpp:262
 msgid "Disable pointer control"
@@ -895,8 +895,8 @@ msgid "Enable pointer control"
 msgstr "啟用指標控制"
 
 #: src/wwizard.cpp:375
-msgid "Welcome to the eViacam configuration wizard"
-msgstr "歡迎來到eViacam 組態設定精靈"
+msgid "Welcome to the OpenViacam configuration wizard"
+msgstr "歡迎來到OpenViacam 組態設定精靈"
 
 #: src/wwizard.cpp:388
 msgid "Click Next to continue."
@@ -1021,11 +1021,11 @@ msgstr "幀率"
 #: src/wwizard.cpp:1455
 msgid ""
 "For best performance possible, the frame rate should be equal to or greater "
-"than 25 fps. eViacam tries to automatically configure your camera, but If "
+"than 25 fps. OpenViacam tries to automatically configure your camera, but If "
 "this value is below this threshold you may need to manually adjust the "
 "camera settings."
 msgstr ""
-"為了保持最佳性能，幀速率應當等於或大於每秒25 fps。eViacam 正嘗試自動調整您的"
+"為了保持最佳性能，幀速率應當等於或大於每秒25 fps。OpenViacam 正嘗試自動調整您的"
 "攝影裝置值，但若此值還是低於這個門檻，您可能需要手動調整攝影裝置。"
 
 #: src/wwizard.cpp:1461
@@ -1048,11 +1048,11 @@ msgstr "臉部偵測設定"
 
 #: src/wwizard.cpp:1911
 msgid ""
-"eViacam will try to detect your face automatically. But, if necessary, you "
+"OpenViacam will try to detect your face automatically. But, if necessary, you "
 "can disable this feature and manually adjust the tracking area (blue "
 "rectangle) around your face.\n"
 msgstr ""
-"eViacam 將會嘗試自動偵測您的臉部。但是如果需要的話，您可以停用此功能並在手動"
+"OpenViacam 將會嘗試自動偵測您的臉部。但是如果需要的話，您可以停用此功能並在手動"
 "調整追蹤區域(藍色矩形)追蹤於您的臉部。\n"
 
 #: src/wwizard.cpp:1917
@@ -1060,8 +1060,8 @@ msgid "Locate face automatically (recommended)"
 msgstr "自動臉部定位 (推薦)"
 
 #: src/wwizard.cpp:1923
-msgid "Disable eViacam if no face is found"
-msgstr "若臉部無法被偵測時停用 eViacam"
+msgid "Disable OpenViacam if no face is found"
+msgstr "若臉部無法被偵測時停用 OpenViacam"
 
 #: src/wconfirmcalibration.cpp:154
 msgid "Move your head to see how it works"
@@ -1119,8 +1119,8 @@ msgid "Camera settings"
 msgstr "攝影裝置設定"
 
 #: src/hotkeymanager.cpp:39
-msgid "Enable eViacam"
-msgstr "啟用 eViacam"
+msgid "Enable OpenViacam"
+msgstr "啟用 OpenViacam"
 
 #: src/hotkeymanager.cpp:49
 msgid "Center the pointer"
@@ -1167,8 +1167,8 @@ msgid "Checking for updates. Please wait."
 msgstr "檢查更新中。請耐心等候。"
 
 #: src/checkupdates_ui.cpp:161
-msgid "Visit Enable Viacam website"
-msgstr "瀏覽 Enable Viacam 官網"
+msgid "Visit OpenViacam website"
+msgstr "瀏覽 OpenViacam 官網"
 
 #: src/checkupdates_ui.cpp:168
 msgid "&Close"
@@ -1326,8 +1326,8 @@ msgstr "啟動時檢查新版本（程式透過安全連線查詢 GitHub）"
 #, fuzzy
 msgid ""
 "The motion tracker stopped because of an error. The pointer does not move "
-"now. Restart eViacam."
-msgstr "動作追蹤因錯誤而停止。指標現在不會移動。請重新啟動 eViacam。"
+"now. Restart OpenViacam."
+msgstr "動作追蹤因錯誤而停止。指標現在不會移動。請重新啟動 OpenViacam。"
 
 #: ../src/viacamcontroller.cpp:528
 #, fuzzy

@@ -368,12 +368,12 @@ msgid "Startup"
 msgstr "Paleidimas"
 
 #: src/wconfiguration.cpp:691 src/wwizard.cpp:1244
-msgid "Start eViacam at user logon"
-msgstr "Paleisti eViacam vartotojui prisijungus"
+msgid "Start OpenViacam at user logon"
+msgstr "Paleisti OpenViacam vartotojui prisijungus"
 
 #: src/wconfiguration.cpp:696 src/wwizard.cpp:1250
-msgid "Enable eViacam at startup"
-msgstr "Įgalinti eViacam paleisties metu"
+msgid "Enable OpenViacam at startup"
+msgstr "Įgalinti OpenViacam paleisties metu"
 
 #: src/wconfiguration.cpp:699 src/wwizard.cpp:1253
 msgid ""
@@ -449,8 +449,8 @@ msgid "Stop pointer when face not detected"
 msgstr "Sustabdyti žymeklį, kai neaptiktas veidas"
 
 #: src/wconfiguration.cpp:753
-msgid "eViacam is only enabled when face is detected."
-msgstr "eViacam aktyvuojamas, kai aptinkamas veidas."
+msgid "OpenViacam is only enabled when face is detected."
+msgstr "OpenViacam aktyvuojamas, kai aptinkamas veidas."
 
 #: src/wconfiguration.cpp:759
 msgid "After"
@@ -650,10 +650,10 @@ msgstr ""
 
 #: src/viacamcontroller.cpp:436
 msgid ""
-"This action will disable eViacam.\n"
+"This action will disable OpenViacam.\n"
 "Are you sure?"
 msgstr ""
-"Šis veiksmas išjungs eViacam.\n"
+"Šis veiksmas išjungs OpenViacam.\n"
 "Ar tikrai?"
 
 #: src/viacamcontroller.cpp:465
@@ -700,11 +700,11 @@ msgstr ""
 
 #: src/viacamcontroller.cpp:551
 msgid ""
-"Note that adjusting the camera controls while eViacam\n"
+"Note that adjusting the camera controls while OpenViacam\n"
 "is enabled may cause loss of pointer control.\n"
 "Are you sure you want to continue?"
 msgstr ""
-"Atkreipkite dėmesį, kad reguliuojant cameros kol eViacam\n"
+"Atkreipkite dėmesį, kad reguliuojant cameros kol OpenViacam\n"
 "yra įjungtas gali prarasti žymeklio kontrolę.\n"
 "Norite tęsti?"
 
@@ -844,10 +844,10 @@ msgstr "Sistema pagal nutylėjimą"
 
 #: src/pointeraction.cpp:271
 msgid ""
-"This action will disable eViacam click generation.\n"
+"This action will disable OpenViacam click generation.\n"
 "Are you sure?"
 msgstr ""
-"Šis veiksmas išjungs eViacam paspaudimo generavimą.\n"
+"Šis veiksmas išjungs OpenViacam paspaudimo generavimą.\n"
 "Ar tikrai?"
 
 #: src/pointeraction.cpp:275
@@ -883,8 +883,8 @@ msgstr ""
 "Ar norite pakartoti kalibravimą ?"
 
 #: src/wwizard.cpp:104
-msgid "Enable Viacam configuration wizard"
-msgstr "Įjungti Viacam konfigūracijos vedlys"
+msgid "OpenViacam configuration wizard"
+msgstr "OpenViacam konfigūracijos vedlys"
 
 #: src/wwizard.cpp:262
 msgid "Disable pointer control"
@@ -895,8 +895,8 @@ msgid "Enable pointer control"
 msgstr "Įjungti žymeklio valdymą"
 
 #: src/wwizard.cpp:375
-msgid "Welcome to the eViacam configuration wizard"
-msgstr "Sveiki atvykę į eViacam konfigūracijos vedlį"
+msgid "Welcome to the OpenViacam configuration wizard"
+msgstr "Sveiki atvykę į OpenViacam konfigūracijos vedlį"
 
 #: src/wwizard.cpp:388
 msgid "Click Next to continue."
@@ -1025,12 +1025,12 @@ msgstr "kadrų dažnis"
 #: src/wwizard.cpp:1455
 msgid ""
 "For best performance possible, the frame rate should be equal to or greater "
-"than 25 fps. eViacam tries to automatically configure your camera, but If "
+"than 25 fps. OpenViacam tries to automatically configure your camera, but If "
 "this value is below this threshold you may need to manually adjust the "
 "camera settings."
 msgstr ""
 "Geresniam rezultatui kadrų dažnis didesnis arba lygus 25 kadrai per sekundę. "
-"eViacam mėgins automatiškai sukonfiguruoti kamerą, bet jei reikšmė bus "
+"OpenViacam mėgins automatiškai sukonfiguruoti kamerą, bet jei reikšmė bus "
 "mažesnė už ribą, jums reikės rankiniu būdu koreguoti kameros nustatymus."
 
 #: src/wwizard.cpp:1461
@@ -1055,11 +1055,11 @@ msgstr "Veido detektavimo nustatymai."
 
 #: src/wwizard.cpp:1911
 msgid ""
-"eViacam will try to detect your face automatically. But, if necessary, you "
+"OpenViacam will try to detect your face automatically. But, if necessary, you "
 "can disable this feature and manually adjust the tracking area (blue "
 "rectangle) around your face.\n"
 msgstr ""
-"eViacam bandys nustatyti veidą automatiškai. Bet jei reikia, galite atjungti "
+"OpenViacam bandys nustatyti veidą automatiškai. Bet jei reikia, galite atjungti "
 "šią funkciją ir rankiniu būdu nustatyti tikrinamą plotą (mėlynas kvadratas) "
 "aplink jūsų veidą.\n"
 
@@ -1068,8 +1068,8 @@ msgid "Locate face automatically (recommended)"
 msgstr "Rasti veidą automatiškai (rekomenduojama)"
 
 #: src/wwizard.cpp:1923
-msgid "Disable eViacam if no face is found"
-msgstr "Išjungti eViacam jei veidas neaptiktas"
+msgid "Disable OpenViacam if no face is found"
+msgstr "Išjungti OpenViacam jei veidas neaptiktas"
 
 #: src/wconfirmcalibration.cpp:154
 msgid "Move your head to see how it works"
@@ -1127,8 +1127,8 @@ msgid "Camera settings"
 msgstr "Kameros nustatymai"
 
 #: src/hotkeymanager.cpp:39
-msgid "Enable eViacam"
-msgstr "Įjungti eViacam"
+msgid "Enable OpenViacam"
+msgstr "Įjungti OpenViacam"
 
 #: src/hotkeymanager.cpp:49
 msgid "Center the pointer"
@@ -1175,8 +1175,8 @@ msgid "Checking for updates. Please wait."
 msgstr "Ieškoma atnaujinimų . Prašome palaukti ."
 
 #: src/checkupdates_ui.cpp:161
-msgid "Visit Enable Viacam website"
-msgstr "Aplankykite eViacam svetainę"
+msgid "Visit OpenViacam website"
+msgstr "Aplankykite OpenViacam svetainę"
 
 #: src/checkupdates_ui.cpp:168
 msgid "&Close"
@@ -1341,10 +1341,10 @@ msgstr ""
 #, fuzzy
 msgid ""
 "The motion tracker stopped because of an error. The pointer does not move "
-"now. Restart eViacam."
+"now. Restart OpenViacam."
 msgstr ""
 "Judesio sekimas sustojo dėl klaidos. Žymeklis dabar nejuda. Paleiskite "
-"eViacam iš naujo."
+"OpenViacam iš naujo."
 
 #: ../src/viacamcontroller.cpp:528
 #, fuzzy

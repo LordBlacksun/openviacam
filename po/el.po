@@ -354,12 +354,12 @@ msgid "Startup"
 msgstr "Εκκίνηση "
 
 #: src/wconfiguration.cpp:691 src/wwizard.cpp:1244
-msgid "Start eViacam at user logon"
-msgstr "Εναρξη του eViacam κατά την εκκίνηση "
+msgid "Start OpenViacam at user logon"
+msgstr "Εναρξη του OpenViacam κατά την εκκίνηση "
 
 #: src/wconfiguration.cpp:696 src/wwizard.cpp:1250
-msgid "Enable eViacam at startup"
-msgstr "Ενεργοποίηση του eViacam κατά την εκκίνηση "
+msgid "Enable OpenViacam at startup"
+msgstr "Ενεργοποίηση του OpenViacam κατά την εκκίνηση "
 
 #: src/wconfiguration.cpp:699 src/wwizard.cpp:1253
 msgid ""
@@ -435,8 +435,8 @@ msgid "Stop pointer when face not detected"
 msgstr "Σταματήσμος του δείκτη όταν δεν ανιχνευτεί πρόσωπο"
 
 #: src/wconfiguration.cpp:753
-msgid "eViacam is only enabled when face is detected."
-msgstr "Το eViacam ενεργοποιείται μόνο όταν εντοπιστεί πρόσωπο. "
+msgid "OpenViacam is only enabled when face is detected."
+msgstr "Το OpenViacam ενεργοποιείται μόνο όταν εντοπιστεί πρόσωπο. "
 
 #: src/wconfiguration.cpp:759
 msgid "After"
@@ -637,9 +637,9 @@ msgstr ""
 
 #: src/viacamcontroller.cpp:436
 msgid ""
-"This action will disable eViacam.\n"
+"This action will disable OpenViacam.\n"
 "Are you sure?"
-msgstr "Αυτή η ενέργεια θα απενεργοποιήσει το eViacam. ⏎ Είσαι σίγουρος; "
+msgstr "Αυτή η ενέργεια θα απενεργοποιήσει το OpenViacam. ⏎ Είσαι σίγουρος; "
 
 #: src/viacamcontroller.cpp:465
 msgid ""
@@ -684,11 +684,11 @@ msgstr ""
 
 #: src/viacamcontroller.cpp:551
 msgid ""
-"Note that adjusting the camera controls while eViacam\n"
+"Note that adjusting the camera controls while OpenViacam\n"
 "is enabled may cause loss of pointer control.\n"
 "Are you sure you want to continue?"
 msgstr ""
-"Σημειώστε ότι η προσαρμογή της κάμερας ελέγχει, ενώ το eViacam ⏎ είναι "
+"Σημειώστε ότι η προσαρμογή της κάμερας ελέγχει, ενώ το OpenViacam ⏎ είναι "
 "ενεργοποιημένο μπορεί να προκαλέσει απώλεια ελέγχου του δείκτη. ⏎ Είστε "
 "βέβαιοι ότι θέλετε να συνεχίσετε; "
 
@@ -826,10 +826,10 @@ msgstr "Προεπιλεγμένο σύστημα"
 
 #: src/pointeraction.cpp:271
 msgid ""
-"This action will disable eViacam click generation.\n"
+"This action will disable OpenViacam click generation.\n"
 "Are you sure?"
 msgstr ""
-"Αυτή η ενέργεια θα απενεργοποιήσει την eViacam δημιουργια κλικ. ⏎ Είσαι "
+"Αυτή η ενέργεια θα απενεργοποιήσει την OpenViacam δημιουργια κλικ. ⏎ Είσαι "
 "σίγουρος; "
 
 #: src/pointeraction.cpp:275
@@ -866,8 +866,8 @@ msgstr ""
 "Καμμια κινηση δεν εχει αναγνωρισθει.⏎ Θέλετε να επαναλάβετε τη βαθμονόμηση; "
 
 #: src/wwizard.cpp:104
-msgid "Enable Viacam configuration wizard"
-msgstr "Ενεργοποίηση του Viacam οδηγου διαμόρφωσης ρυθμισεων"
+msgid "OpenViacam configuration wizard"
+msgstr "Οδηγός διαμόρφωσης του OpenViacam"
 
 #: src/wwizard.cpp:262
 #, fuzzy
@@ -879,8 +879,8 @@ msgid "Enable pointer control"
 msgstr ""
 
 #: src/wwizard.cpp:375
-msgid "Welcome to the eViacam configuration wizard"
-msgstr "Καλως ηρθατε στον eViacam οδηγο ρυθμισεων"
+msgid "Welcome to the OpenViacam configuration wizard"
+msgstr "Καλως ηρθατε στον OpenViacam οδηγο ρυθμισεων"
 
 #: src/wwizard.cpp:388
 msgid "Click Next to continue."
@@ -1015,12 +1015,12 @@ msgstr "Ρυθμός καρέ "
 #: src/wwizard.cpp:1455
 msgid ""
 "For best performance possible, the frame rate should be equal to or greater "
-"than 25 fps. eViacam tries to automatically configure your camera, but If "
+"than 25 fps. OpenViacam tries to automatically configure your camera, but If "
 "this value is below this threshold you may need to manually adjust the "
 "camera settings."
 msgstr ""
 "Για την καλύτερη δυνατή απόδοση, ο ρυθμός πλαισίων θα πρέπει να είναι ίσος ή "
-"μεγαλύτερος από 25 fps. Το eViacam προσπαθεί να ρυθμίσει αυτόματα την καμερα "
+"μεγαλύτερος από 25 fps. Το OpenViacam προσπαθεί να ρυθμίσει αυτόματα την καμερα "
 "σας, αλλά αν η τιμή αυτή είναι κάτω από το όριο αυτό μπορεί να χρειαστεί να "
 "ρυθμίσετε χειροκίνητα τις ρυθμίσεις της κάμερας."
 
@@ -1045,7 +1045,7 @@ msgstr ""
 #: src/wwizard.cpp:1911
 #, fuzzy
 msgid ""
-"eViacam will try to detect your face automatically. But, if necessary, you "
+"OpenViacam will try to detect your face automatically. But, if necessary, you "
 "can disable this feature and manually adjust the tracking area (blue "
 "rectangle) around your face.\n"
 msgstr ""
@@ -1061,8 +1061,8 @@ msgid "Locate face automatically (recommended)"
 msgstr "Αυτοματος εντοπισμος προσωπου (συνισταται)"
 
 #: src/wwizard.cpp:1923
-msgid "Disable eViacam if no face is found"
-msgstr "Απενεργοποιήση του eViacam, άν το πρόσωπο δεν εντοπιζεται"
+msgid "Disable OpenViacam if no face is found"
+msgstr "Απενεργοποιήση του OpenViacam, άν το πρόσωπο δεν εντοπιζεται"
 
 #: src/wconfirmcalibration.cpp:154
 msgid "Move your head to see how it works"
@@ -1119,8 +1119,8 @@ msgid "Camera settings"
 msgstr "Ρυθμισεις καμερας"
 
 #: src/hotkeymanager.cpp:39
-msgid "Enable eViacam"
-msgstr "Ενεργοποίηση του eViacam "
+msgid "Enable OpenViacam"
+msgstr "Ενεργοποίηση του OpenViacam "
 
 #: src/hotkeymanager.cpp:49
 msgid "Center the pointer"
@@ -1168,8 +1168,8 @@ msgid "Checking for updates. Please wait."
 msgstr "Ελεγχος για νεες εκδοσεις. Παρακαλω περιμενετε."
 
 #: src/checkupdates_ui.cpp:161
-msgid "Visit Enable Viacam website"
-msgstr "Επισκεφθειτε την ιστοσελιδα του Enable Viacam "
+msgid "Visit OpenViacam website"
+msgstr "Επισκεφθειτε την ιστοσελιδα του OpenViacam "
 
 #: src/checkupdates_ui.cpp:168
 msgid "&Close"
@@ -1330,10 +1330,10 @@ msgstr ""
 #, fuzzy
 msgid ""
 "The motion tracker stopped because of an error. The pointer does not move "
-"now. Restart eViacam."
+"now. Restart OpenViacam."
 msgstr ""
 "Η παρακολούθηση της κίνησης σταμάτησε λόγω σφάλματος. Ο δείκτης δεν κινείται "
-"τώρα. Επανεκκινήστε το eViacam."
+"τώρα. Επανεκκινήστε το OpenViacam."
 
 #: ../src/viacamcontroller.cpp:528
 #, fuzzy

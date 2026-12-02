@@ -456,7 +456,7 @@ bool CVisionPipeline::ProcessImage (cv::Mat& image, float& xVel, float& yVel)
 			m_trackerFailed = true;
 			if (wxTheApp) {
 				wxTheApp->CallAfter([] {
-					wxMessageBox(_("The motion tracker stopped because of an error. The pointer does not move now. Restart eViacam."),
+					wxMessageBox(_("The motion tracker stopped because of an error. The pointer does not move now. Restart OpenViacam."),
 						_T("OpenViacam"), wxICON_ERROR | wxOK);
 				});
 			}

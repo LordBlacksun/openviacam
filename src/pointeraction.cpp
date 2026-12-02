@@ -269,7 +269,7 @@ bool CPointerAction::SetClickMode(CPointerAction::EClickMode mode, bool silent, 
 	if (mode!= m_clickMode)	{
 		if (!silent) {
 			if (mode== CPointerAction::NONE) {
-				wxMessageDialog dlg (parent, _("This action will disable eViacam click generation.\nAre you sure?"), _T("OpenViacam"), wxICON_EXCLAMATION | wxYES_NO );
+				wxMessageDialog dlg (parent, _("This action will disable OpenViacam click generation.\nAre you sure?"), _T("OpenViacam"), wxICON_EXCLAMATION | wxYES_NO );
 				if (dlg.ShowModal()!= wxID_YES) return false;
 			}
 			else {
