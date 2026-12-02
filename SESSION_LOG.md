@@ -4,11 +4,17 @@
 Do not change or delete old entries: a correction is a new entry. If this log and the
 project board do not agree, the board is correct.*
 
-## 2026-12-02T10:06:20+01:00 — release 2.2.0 (R1), a fix for the Linux CI, a bug pass, and an AI transparency page
+## 2026-12-02T10:31:32+01:00 — release 2.2.0 (R1), a fix for the Linux CI, a bug pass, an AI transparency page, and Q59
+
+*This entry was first written at 10:06:20 and committed in `f494ef9`. It was
+corrected before the close of the same session, to add the work after it and
+the `slug:` and `hash:` lines.*
 
 **Context.** OpenViacam started by itself at the PC's start (T3 9.1). The
 maintainer asked to uninstall it, then to do the release, with a short bug pass
-by one Sonnet and one Opus agent before it, and an AI transparency page.
+by one Sonnet and one Opus agent before it, and an AI transparency page. After
+the release: a check for personal data, the cleanup of old branches, the About
+box, Q59, and a choice of domain name.
 
 **Done.**
 - T3 section 9 (`fe00470`): the uninstaller (the command that Settings runs)
@@ -39,8 +45,22 @@ by one Sonnet and one Opus agent before it, and an AI transparency page.
   `0e6f428`; the release `v2.2.0` on `d220268`, made as a draft, checked by the
   maintainer, then published. GitHub Pages switched on (source: GitHub
   Actions); the `github-pages` environment now accepts only `main`. The default
-  branch is `main` (D13 ended). This commit makes the README, CONTRIBUTING,
+  branch is `main` (D13 ended). `f494ef9` made the README, CONTRIBUTING,
   CLAUDE.md, DECISIONS.md and PLAN.md current.
+- A check for personal data after the release: none of the maintainer's in the
+  files, the history, the release page or the release files. Commit metadata
+  uses only the handle and GitHub noreply addresses. Seven commits of
+  2026-11-30 carry `Claude-Session` links to private sessions; they stay,
+  because their removal would rewrite the commit of the release tag.
+- At the maintainer's word: the 15 merged `claude/` branches and their
+  worktrees removed, then `claude/q59` too. The repository has only `develop`,
+  `main` and `master`.
+- The repository's About box: the website is the Pages address, 8 topics added
+  (18 now), and the description says "Preview release 2.2.0 for Windows."
+- `d5f7dea`: Q59 fixed. `wwizard.h` includes `config.h`.
+- The maintainer chose the domain `openviacam.org` for the project page (not
+  `.io`: about 11 against 50 US dollars a year). On 2026-12-02 both names were
+  free (registry lookups). Not bought yet.
 
 **Verified.**
 - CI on `main` (`d220268`): Windows, Linux and Rust green.
@@ -52,38 +72,48 @@ by one Sonnet and one Opus agent before it, and an AI transparency page.
 - By the maintainer: in the installed 2.2.0, **Check for updates** says "No
   updates available" (step 9).
 - The project page answers HTTP 200; the links on the release page work.
+- Q59 in Ubuntu 26.10 with `./configure --enable-updates-check`: before the
+  fix, four errors in `wwizard.cpp`; after it, `wwizard.cpp` and
+  `wwizardmanager.cpp` compile (`make -k`). The full build stops at the
+  intended guard in `checkupdates.cpp` (wxWidgets 3.3 needed, Ubuntu has 3.2).
+  CI on `d5f7dea`: Windows, Linux and Rust green.
 
 **Not tested.** The Q45 cases (wrap, working area, gesture-click return) at
-150%. The program on Linux. Q59 is not fixed.
+150%. The program on a Linux desktop.
 
 ### State
 
 R1 is out: OpenViacam 2.2.0, tag `v2.2.0` on `d220268`, the latest release.
-`main` and `develop` = the commit of this entry. Pages is live at
-<https://lordblacksun.github.io/openviacam/>. Fifteen merged work branches and
-their worktrees remain, all unlocked; removing them needs the maintainer's word.
+`main` = `f494ef9`; `develop` = the commit of this entry, on top of `d5f7dea`
+(Q59), committed and pushed at close. Pages is live at
+<https://lordblacksun.github.io/openviacam/>; the `github-pages` environment
+accepts only `main`. The default branch is `main`. Only the branches `develop`,
+`main` and `master` remain, with no extra worktrees. The domain
+`openviacam.org` is chosen and not bought.
 
 ### Brief
 
-OpenViacam 2.2.0, the first release, is out. T3 is complete, the uninstall is
-clean, and the installed program finds no newer version. Before the release, a
-bug pass by two agents found no fault in the program; it gave clearer release
-text, and an AI transparency page now tells users how AI made the fork. A
-random Linux CI failure is fixed. Next: SignPath, the Italian review, Q59, and
-the cleanup of old branches.
+OpenViacam 2.2.0, the first release, is out: T3 is complete, the downloads pass
+the attestation and SHA-256 checks, and the installed program finds no newer
+version. A bug pass by two agents found no fault in the program, an AI
+transparency page and the project page are live, and no personal data is
+public. Q59 is fixed on `develop`. Next: the maintainer buys `openviacam.org`,
+then DNS and Pages, then SignPath and the Italian review.
 
 ### Next (open ends)
 
+- The maintainer buys `openviacam.org` (Cloudflare Registrar recommended,
+  Porkbun second; owner privacy on). Then: the TXT record that verifies the
+  domain in GitHub, the A, AAAA and `www` records from GitHub's documentation of
+  that day, the custom domain and HTTPS in Pages, and the links in the README,
+  the release page and the project page.
 - Apply to SignPath Foundation (`RELEASE-R1.md` step 10, `PLAN.md` R1 item 2).
-- Q59: `#include "config.h"` in `src/wwizard.h`, and a Linux build with
-  `--enable-updates-check`.
-- The page address in the repository's About box.
 - The Weblate project, and the Italian review of the drafts.
 - An installer fix for Q60 (4), if wanted: remove the `Run` value when the
   start box is cleared.
-- Removing the fifteen merged work branches and worktrees, at the maintainer's
-  word.
 
+slug: viacam
+hash: d5f7dea
 signed: Claude Opus 5.5 (closer, all of the session); Claude Opus 5.5 and Claude Sonnet 5.5 (two read-only review agents), each finding checked by the closer
 
 ## 2026-12-02T00:39:49+01:00 — the version 2.2.0, the project page, and the plan for T3 section 9
