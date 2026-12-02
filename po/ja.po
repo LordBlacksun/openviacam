@@ -721,8 +721,8 @@ msgstr "ウェブカムを使用したマウスエミュレーター"
 #: src/wabout.cpp:165
 msgid ""
 "If you find this software useful then please consider \t\t<a "
-"href='donation'>making a small donation</a> to show your appreciation \t"
-"\tand help support the continued development. Thanks!\t"
+"href='donation'>making a small donation</a> to show your appreciation "
+"\t\tand help support the continued development. Thanks!\t"
 msgstr ""
 "このソフトウェアが有用であれば、感謝の表明や、継続的な開発を支援するために、"
 "<a href='donation'>ちょっとした寄付</a>をご検討ください。"
@@ -1316,6 +1316,78 @@ msgstr "#ドラッグ#"
 msgid "#Double Click#"
 msgstr "#ダブルクリック#"
 
+#: ../src/wwizard.cpp:900
+#, fuzzy
+msgid ""
+"How to click: move the pointer onto the target, then keep your head still. "
+"After a short time (1 second at first), the click occurs. Try it on the "
+"button \"Click here to test\" above. The click window at the top of the "
+"screen sets the type of the next click, for example a double click or a "
+"right click."
+msgstr ""
+"クリックの方法: ポインターを目標の上に移動し、頭を動かさずに保ちます。少し時"
+"間が経つと (最初は 1 秒)、クリックが行われます。上の「動作を確認する」ボタン"
+"で試してください。画面上部のクリックウィンドウで、次のクリックの種類 (たとえ"
+"ばダブルクリックや右クリック) を設定します。"
+
+#: ../src/wwizard.cpp:1271
+#, fuzzy
+msgid ""
+"Check for new versions at startup (the program asks GitHub over a secure "
+"connection)"
+msgstr ""
+"起動時に新しいバージョンを確認する (プログラムは安全な接続で GitHub に問い合"
+"わせます)"
+
+#: ../src/visionpipeline.cpp:390
+#, fuzzy
+msgid ""
+"The motion tracker stopped because of an error. The pointer does not move "
+"now. Restart eViacam."
+msgstr ""
+"エラーのため動作の追跡が停止しました。現在ポインターは動きません。eViacam を"
+"再起動してください。"
+
+#: ../src/viacamcontroller.cpp:528
+#, fuzzy
+msgid ""
+"\n"
+"\n"
+"If the Windows on-screen keyboard does not start,\n"
+"try another on-screen keyboard program."
+msgstr ""
+"\n"
+"\n"
+"Windows のスクリーン キーボードが起動しない場合は、\n"
+"別のスクリーン キーボード プログラムを試してください。"
+
+#: ../src/wabout.h:51
+#, fuzzy
+msgid "About OpenViacam"
+msgstr "OpenViacam について"
+
+#: ../src/wabout.cpp:165
+#, fuzzy
+msgid "Released by the OpenViacam project. Report problems to OpenViacam:"
+msgstr ""
+"OpenViacam プロジェクトによるリリースです。問題は OpenViacam に報告してくださ"
+"い:"
+
+#: ../src/wabout.cpp:167
+#, fuzzy
+msgid "OpenViacam on GitHub"
+msgstr "GitHub の OpenViacam"
+
+#: ../src/wabout.cpp:170
+#, fuzzy
+msgid "the OpenViacam contributors"
+msgstr "OpenViacam の貢献者"
+
+#: ../src/wabout.cpp:175
+#, fuzzy
+msgid "Based on Enable Viacam"
+msgstr "Enable Viacam をベースにしています"
+
 #~ msgid ""
 #~ "This key is used by another command.\n"
 #~ "Do you want to try another key?"
@@ -1395,48 +1467,3 @@ msgstr "#ダブルクリック#"
 
 #~ msgid "Enable Viacam"
 #~ msgstr "Enable Viacam"
-
-#: ../src/wwizard.cpp:900
-#, fuzzy
-msgid "How to click: move the pointer onto the target, then keep your head still. After a short time (1 second at first), the click occurs. Try it on the button \"Click here to test\" above. The click window at the top of the screen sets the type of the next click, for example a double click or a right click."
-msgstr "クリックの方法: ポインターを目標の上に移動し、頭を動かさずに保ちます。少し時間が経つと (最初は 1 秒)、クリックが行われます。上の「動作を確認する」ボタンで試してください。画面上部のクリックウィンドウで、次のクリックの種類 (たとえばダブルクリックや右クリック) を設定します。"
-
-#: ../src/wwizard.cpp:1271
-#, fuzzy
-msgid "Check for new versions at startup (the program asks GitHub over a secure connection)"
-msgstr "起動時に新しいバージョンを確認する (プログラムは安全な接続で GitHub に問い合わせます)"
-
-#: ../src/visionpipeline.cpp:390
-#, fuzzy
-msgid "The motion tracker stopped because of an error. The pointer does not move now. Restart eViacam."
-msgstr "エラーのため動作の追跡が停止しました。現在ポインターは動きません。eViacam を再起動してください。"
-
-#: ../src/viacamcontroller.cpp:528
-#, fuzzy
-msgid "\n\nIf the Windows on-screen keyboard does not start,\ntry another on-screen keyboard program."
-msgstr "\n\nWindows のスクリーン キーボードが起動しない場合は、\n別のスクリーン キーボード プログラムを試してください。"
-
-#: ../src/wabout.h:51
-#, fuzzy
-msgid "About OpenViacam"
-msgstr "OpenViacam について"
-
-#: ../src/wabout.cpp:165
-#, fuzzy
-msgid "Released by the OpenViacam project. Report problems to OpenViacam:"
-msgstr "OpenViacam プロジェクトによるリリースです。問題は OpenViacam に報告してください:"
-
-#: ../src/wabout.cpp:167
-#, fuzzy
-msgid "OpenViacam on GitHub"
-msgstr "GitHub の OpenViacam"
-
-#: ../src/wabout.cpp:170
-#, fuzzy
-msgid "the OpenViacam contributors"
-msgstr "OpenViacam の貢献者"
-
-#: ../src/wabout.cpp:175
-#, fuzzy
-msgid "Based on Enable Viacam"
-msgstr "Enable Viacam をベースにしています"

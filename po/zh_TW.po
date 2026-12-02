@@ -721,8 +721,8 @@ msgstr "基於網路攝影機的滑鼠模擬器"
 #: src/wabout.cpp:165
 msgid ""
 "If you find this software useful then please consider \t\t<a "
-"href='donation'>making a small donation</a> to show your appreciation \t"
-"\tand help support the continued development. Thanks!\t"
+"href='donation'>making a small donation</a> to show your appreciation "
+"\t\tand help support the continued development. Thanks!\t"
 msgstr ""
 "如果您覺得此軟體相當好用，那麼您可以考慮 \t\t<a href='donation'>小額捐款</a>"
 "以表達您的謝意 \t\t和幫助支援此軟體繼續開發，十分感謝您！\t"
@@ -1302,32 +1302,45 @@ msgstr "#拖曳#"
 msgid "#Double Click#"
 msgstr "#點兩下#"
 
-#~ msgid ""
-#~ "This key is used by another command.\n"
-#~ "Do you want to try another key?"
-#~ msgstr ""
-#~ "此按鍵已使用於其他程式。\n"
-#~ "您是否要嘗試其他按鍵？"
-
 #: ../src/wwizard.cpp:900
 #, fuzzy
-msgid "How to click: move the pointer onto the target, then keep your head still. After a short time (1 second at first), the click occurs. Try it on the button \"Click here to test\" above. The click window at the top of the screen sets the type of the next click, for example a double click or a right click."
-msgstr "如何點按：將指標移到目標上，然後保持頭部不動。片刻之後（一開始為 1 秒），就會點按。請在上方的「按一下這裡以測試」按鈕上試試看。螢幕頂端的點按視窗用來設定下一次點按的類型，例如按兩下或按右鍵。"
+msgid ""
+"How to click: move the pointer onto the target, then keep your head still. "
+"After a short time (1 second at first), the click occurs. Try it on the "
+"button \"Click here to test\" above. The click window at the top of the "
+"screen sets the type of the next click, for example a double click or a "
+"right click."
+msgstr ""
+"如何點按：將指標移到目標上，然後保持頭部不動。片刻之後（一開始為 1 秒），就會"
+"點按。請在上方的「按一下這裡以測試」按鈕上試試看。螢幕頂端的點按視窗用來設定"
+"下一次點按的類型，例如按兩下或按右鍵。"
 
 #: ../src/wwizard.cpp:1271
 #, fuzzy
-msgid "Check for new versions at startup (the program asks GitHub over a secure connection)"
+msgid ""
+"Check for new versions at startup (the program asks GitHub over a secure "
+"connection)"
 msgstr "啟動時檢查新版本（程式透過安全連線查詢 GitHub）"
 
 #: ../src/visionpipeline.cpp:390
 #, fuzzy
-msgid "The motion tracker stopped because of an error. The pointer does not move now. Restart eViacam."
+msgid ""
+"The motion tracker stopped because of an error. The pointer does not move "
+"now. Restart eViacam."
 msgstr "動作追蹤因錯誤而停止。指標現在不會移動。請重新啟動 eViacam。"
 
 #: ../src/viacamcontroller.cpp:528
 #, fuzzy
-msgid "\n\nIf the Windows on-screen keyboard does not start,\ntry another on-screen keyboard program."
-msgstr "\n\n如果 Windows 螢幕小鍵盤無法啟動，\n請試試其他螢幕小鍵盤程式。"
+msgid ""
+"\n"
+"\n"
+"If the Windows on-screen keyboard does not start,\n"
+"try another on-screen keyboard program."
+msgstr ""
+"\n"
+"\n"
+"如果 Windows 螢幕小鍵盤無法啟動，\n"
+"請試試其他螢幕小鍵盤程式。"
 
 #: ../src/wabout.h:51
 #, fuzzy
@@ -1353,3 +1366,10 @@ msgstr "OpenViacam 貢獻者"
 #, fuzzy
 msgid "Based on Enable Viacam"
 msgstr "以 Enable Viacam 為基礎"
+
+#~ msgid ""
+#~ "This key is used by another command.\n"
+#~ "Do you want to try another key?"
+#~ msgstr ""
+#~ "此按鍵已使用於其他程式。\n"
+#~ "您是否要嘗試其他按鍵？"

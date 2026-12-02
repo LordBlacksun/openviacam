@@ -727,12 +727,12 @@ msgstr "Emulador de ratolí a través de càmera web"
 #: src/wabout.cpp:165
 msgid ""
 "If you find this software useful then please consider \t\t<a "
-"href='donation'>making a small donation</a> to show your appreciation \t"
-"\tand help support the continued development. Thanks!\t"
+"href='donation'>making a small donation</a> to show your appreciation "
+"\t\tand help support the continued development. Thanks!\t"
 msgstr ""
 "Si aquest programari li resulta útil valori la possibilitat de \t\t<a "
-"href='donation'>fer una petita donació</a> per mostrar el seu agraïment \t"
-"\ti contribuir al desenvolupament continuat. Gràcies!\t"
+"href='donation'>fer una petita donació</a> per mostrar el seu agraïment "
+"\t\ti contribuir al desenvolupament continuat. Gràcies!\t"
 
 #: src/wabout.cpp:170
 msgid "Visit website"
@@ -1322,6 +1322,78 @@ msgstr "#Arrossegar#"
 msgid "#Double Click#"
 msgstr "#Doble clic#"
 
+#: ../src/wwizard.cpp:900
+#, fuzzy
+msgid ""
+"How to click: move the pointer onto the target, then keep your head still. "
+"After a short time (1 second at first), the click occurs. Try it on the "
+"button \"Click here to test\" above. The click window at the top of the "
+"screen sets the type of the next click, for example a double click or a "
+"right click."
+msgstr ""
+"Com fer clic: moveu el punter fins a l'objectiu i mantingueu el cap quiet. "
+"Al cap d'un moment (1 segon al principi), es fa el clic. Proveu-ho al botó "
+"\"Faci clic aquí per provar\" de dalt. La finestra de clic de la part "
+"superior de la pantalla defineix el tipus del clic següent, per exemple un "
+"doble clic o un clic dret."
+
+#: ../src/wwizard.cpp:1271
+#, fuzzy
+msgid ""
+"Check for new versions at startup (the program asks GitHub over a secure "
+"connection)"
+msgstr ""
+"Cerca versions noves en iniciar (el programa consulta GitHub amb una "
+"connexió segura)"
+
+#: ../src/visionpipeline.cpp:390
+#, fuzzy
+msgid ""
+"The motion tracker stopped because of an error. The pointer does not move "
+"now. Restart eViacam."
+msgstr ""
+"El seguiment del moviment s'ha aturat per un error. Ara el punter no es mou. "
+"Reinicieu eViacam."
+
+#: ../src/viacamcontroller.cpp:528
+#, fuzzy
+msgid ""
+"\n"
+"\n"
+"If the Windows on-screen keyboard does not start,\n"
+"try another on-screen keyboard program."
+msgstr ""
+"\n"
+"\n"
+"Si el teclat en pantalla de Windows no s'inicia,\n"
+"proveu un altre programa de teclat en pantalla."
+
+#: ../src/wabout.h:51
+#, fuzzy
+msgid "About OpenViacam"
+msgstr "Quant a OpenViacam"
+
+#: ../src/wabout.cpp:165
+#, fuzzy
+msgid "Released by the OpenViacam project. Report problems to OpenViacam:"
+msgstr ""
+"Publicat pel projecte OpenViacam. Informeu dels problemes a OpenViacam:"
+
+#: ../src/wabout.cpp:167
+#, fuzzy
+msgid "OpenViacam on GitHub"
+msgstr "OpenViacam a GitHub"
+
+#: ../src/wabout.cpp:170
+#, fuzzy
+msgid "the OpenViacam contributors"
+msgstr "els col·laboradors d'OpenViacam"
+
+#: ../src/wabout.cpp:175
+#, fuzzy
+msgid "Based on Enable Viacam"
+msgstr "Basat en Enable Viacam"
+
 #~ msgid ""
 #~ "This key is used by another command.\n"
 #~ "Do you want to try another key?"
@@ -1487,8 +1559,8 @@ msgstr "#Doble clic#"
 
 #~ msgid ""
 #~ "<font face=\"Arial, Helvetica, sans-serif\">\n"
-#~ "<h1><img src=\"#IMAGE_PATH#/viacam_cam4_html.png\" width=\"120\" height="
-#~ "\"96\">Enable Viacam</h1>\n"
+#~ "<h1><img src=\"#IMAGE_PATH#/viacam_cam4_html.png\" width=\"120\" "
+#~ "height=\"96\">Enable Viacam</h1>\n"
 #~ "<p>A cross platform webcam based mouse emulator</p>\n"
 #~ "<p>v#APPVERSION#</p>\n"
 #~ "<p>(c) 2008-09 C&eacute;sar Mauri Loba - CREA Software Systems<br>\n"
@@ -1503,8 +1575,8 @@ msgstr "#Doble clic#"
 #~ "</font>"
 #~ msgstr ""
 #~ "<font face=\"Arial, Helvetica, sans-serif\">\n"
-#~ "<h1><img src=\"#IMAGE_PATH#/viacam_cam4_html.png\" width=\"120\" height="
-#~ "\"96\">Enable Viacam</h1>\n"
+#~ "<h1><img src=\"#IMAGE_PATH#/viacam_cam4_html.png\" width=\"120\" "
+#~ "height=\"96\">Enable Viacam</h1>\n"
 #~ "<p>Emulador de ratolí a través de càmera web</p>\n"
 #~ "<p>v#APPVERSION#</p>\n"
 #~ "<p>(c) 2008-09 C&eacute;sar Mauri Loba - CREA Software Systems<br>\n"
@@ -1538,48 +1610,3 @@ msgstr "#Doble clic#"
 
 #~ msgid "Speed up"
 #~ msgstr "Augmenta velocitat"
-
-#: ../src/wwizard.cpp:900
-#, fuzzy
-msgid "How to click: move the pointer onto the target, then keep your head still. After a short time (1 second at first), the click occurs. Try it on the button \"Click here to test\" above. The click window at the top of the screen sets the type of the next click, for example a double click or a right click."
-msgstr "Com fer clic: moveu el punter fins a l'objectiu i mantingueu el cap quiet. Al cap d'un moment (1 segon al principi), es fa el clic. Proveu-ho al botó \"Faci clic aquí per provar\" de dalt. La finestra de clic de la part superior de la pantalla defineix el tipus del clic següent, per exemple un doble clic o un clic dret."
-
-#: ../src/wwizard.cpp:1271
-#, fuzzy
-msgid "Check for new versions at startup (the program asks GitHub over a secure connection)"
-msgstr "Cerca versions noves en iniciar (el programa consulta GitHub amb una connexió segura)"
-
-#: ../src/visionpipeline.cpp:390
-#, fuzzy
-msgid "The motion tracker stopped because of an error. The pointer does not move now. Restart eViacam."
-msgstr "El seguiment del moviment s'ha aturat per un error. Ara el punter no es mou. Reinicieu eViacam."
-
-#: ../src/viacamcontroller.cpp:528
-#, fuzzy
-msgid "\n\nIf the Windows on-screen keyboard does not start,\ntry another on-screen keyboard program."
-msgstr "\n\nSi el teclat en pantalla de Windows no s'inicia,\nproveu un altre programa de teclat en pantalla."
-
-#: ../src/wabout.h:51
-#, fuzzy
-msgid "About OpenViacam"
-msgstr "Quant a OpenViacam"
-
-#: ../src/wabout.cpp:165
-#, fuzzy
-msgid "Released by the OpenViacam project. Report problems to OpenViacam:"
-msgstr "Publicat pel projecte OpenViacam. Informeu dels problemes a OpenViacam:"
-
-#: ../src/wabout.cpp:167
-#, fuzzy
-msgid "OpenViacam on GitHub"
-msgstr "OpenViacam a GitHub"
-
-#: ../src/wabout.cpp:170
-#, fuzzy
-msgid "the OpenViacam contributors"
-msgstr "els col·laboradors d'OpenViacam"
-
-#: ../src/wabout.cpp:175
-#, fuzzy
-msgid "Based on Enable Viacam"
-msgstr "Basat en Enable Viacam"

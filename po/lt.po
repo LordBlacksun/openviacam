@@ -17,8 +17,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && (n"
-"%100<10 || n%100>=20) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"(n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 #: src/wconfiguration.h:130
 msgid "Configuration"
@@ -719,8 +719,8 @@ msgstr "Kamera pagrįstas pelės emuliatorius"
 #: src/wabout.cpp:165
 msgid ""
 "If you find this software useful then please consider \t\t<a "
-"href='donation'>making a small donation</a> to show your appreciation \t"
-"\tand help support the continued development. Thanks!\t"
+"href='donation'>making a small donation</a> to show your appreciation "
+"\t\tand help support the continued development. Thanks!\t"
 msgstr ""
 "Jei ši programa buvo naudinga, atkreipkite dėmesį ⇥⇥<a "
 "href='donation'>paaukodami nedidelę sumą</a> parodykit savo dėkingumą⇥⇥ir "
@@ -1313,32 +1313,51 @@ msgstr "#Vilkti#"
 msgid "#Double Click#"
 msgstr "#Dvigubas paspaudimas#"
 
-#~ msgid ""
-#~ "This key is used by another command.\n"
-#~ "Do you want to try another key?"
-#~ msgstr ""
-#~ "Šis raktas yra naudojamas kitos komandos. \n"
-#~ "Norite pabandyti kitą raktą ?"
-
 #: ../src/wwizard.cpp:900
 #, fuzzy
-msgid "How to click: move the pointer onto the target, then keep your head still. After a short time (1 second at first), the click occurs. Try it on the button \"Click here to test\" above. The click window at the top of the screen sets the type of the next click, for example a double click or a right click."
-msgstr "Kaip spustelėti: nuveskite žymeklį ant tikslo, tada laikykite galvą nejudančią. Po trumpo laiko (iš pradžių 1 sekundės) įvyksta spustelėjimas. Išbandykite tai su mygtuku „Spauskite čia norėdami išbandyti“ viršuje. Spustelėjimų langas ekrano viršuje nustato kito spustelėjimo tipą, pavyzdžiui, dvigubą arba dešinįjį spustelėjimą."
+msgid ""
+"How to click: move the pointer onto the target, then keep your head still. "
+"After a short time (1 second at first), the click occurs. Try it on the "
+"button \"Click here to test\" above. The click window at the top of the "
+"screen sets the type of the next click, for example a double click or a "
+"right click."
+msgstr ""
+"Kaip spustelėti: nuveskite žymeklį ant tikslo, tada laikykite galvą "
+"nejudančią. Po trumpo laiko (iš pradžių 1 sekundės) įvyksta spustelėjimas. "
+"Išbandykite tai su mygtuku „Spauskite čia norėdami išbandyti“ viršuje. "
+"Spustelėjimų langas ekrano viršuje nustato kito spustelėjimo tipą, "
+"pavyzdžiui, dvigubą arba dešinįjį spustelėjimą."
 
 #: ../src/wwizard.cpp:1271
 #, fuzzy
-msgid "Check for new versions at startup (the program asks GitHub over a secure connection)"
-msgstr "Paleidžiant tikrinti, ar yra naujų versijų (programa saugiu ryšiu kreipiasi į GitHub)"
+msgid ""
+"Check for new versions at startup (the program asks GitHub over a secure "
+"connection)"
+msgstr ""
+"Paleidžiant tikrinti, ar yra naujų versijų (programa saugiu ryšiu kreipiasi "
+"į GitHub)"
 
 #: ../src/visionpipeline.cpp:390
 #, fuzzy
-msgid "The motion tracker stopped because of an error. The pointer does not move now. Restart eViacam."
-msgstr "Judesio sekimas sustojo dėl klaidos. Žymeklis dabar nejuda. Paleiskite eViacam iš naujo."
+msgid ""
+"The motion tracker stopped because of an error. The pointer does not move "
+"now. Restart eViacam."
+msgstr ""
+"Judesio sekimas sustojo dėl klaidos. Žymeklis dabar nejuda. Paleiskite "
+"eViacam iš naujo."
 
 #: ../src/viacamcontroller.cpp:528
 #, fuzzy
-msgid "\n\nIf the Windows on-screen keyboard does not start,\ntry another on-screen keyboard program."
-msgstr "\n\nJei Windows ekrano klaviatūra nepasileidžia,\nišbandykite kitą ekrano klaviatūros programą."
+msgid ""
+"\n"
+"\n"
+"If the Windows on-screen keyboard does not start,\n"
+"try another on-screen keyboard program."
+msgstr ""
+"\n"
+"\n"
+"Jei Windows ekrano klaviatūra nepasileidžia,\n"
+"išbandykite kitą ekrano klaviatūros programą."
 
 #: ../src/wabout.h:51
 #, fuzzy
@@ -1364,3 +1383,10 @@ msgstr "OpenViacam bendraautoriai"
 #, fuzzy
 msgid "Based on Enable Viacam"
 msgstr "Sukurta pagal Enable Viacam"
+
+#~ msgid ""
+#~ "This key is used by another command.\n"
+#~ "Do you want to try another key?"
+#~ msgstr ""
+#~ "Šis raktas yra naudojamas kitos komandos. \n"
+#~ "Norite pabandyti kitą raktą ?"

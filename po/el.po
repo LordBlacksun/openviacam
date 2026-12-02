@@ -591,8 +591,8 @@ msgid ""
 "This action could make you lose the control of the computer.\n"
 "Do you want to continue?"
 msgstr ""
-"Αυτή η ενέργεια θα μπορούσε να σας κάνει να χάσετε τον έλεγχο του υπολογιστη."
-"⏎ Θέλετε να συνεχίσετε;"
+"Αυτή η ενέργεια θα μπορούσε να σας κάνει να χάσετε τον έλεγχο του "
+"υπολογιστη.⏎ Θέλετε να συνεχίσετε;"
 
 #: src/wconfiguration.cpp:1725 src/wconfiguration.cpp:1860
 #: src/viacamcontroller.cpp:436 src/cmotioncalibration.cpp:186
@@ -703,12 +703,12 @@ msgstr "Ενας εξομοιωτής ποντικιού βασιζομενος 
 #: src/wabout.cpp:165
 msgid ""
 "If you find this software useful then please consider \t\t<a "
-"href='donation'>making a small donation</a> to show your appreciation \t"
-"\tand help support the continued development. Thanks!\t"
+"href='donation'>making a small donation</a> to show your appreciation "
+"\t\tand help support the continued development. Thanks!\t"
 msgstr ""
 "Αν βρίσκετε αυτό το λογισμικό χρήσιμο, τότε παρακαλούμε »»<a "
-"href='donation'>κάντε μια μικρή δωρεά</a> για να δείξετε την εκτίμησή σας "
-"»»και να βοηθήσει στη συνέχιση της ανάπτυξης. Ευχαριστουμε!» "
+"href='donation'>κάντε μια μικρή δωρεά</a> για να δείξετε την εκτίμησή "
+"σας »»και να βοηθήσει στη συνέχιση της ανάπτυξης. Ευχαριστουμε!» "
 
 #: src/wabout.cpp:170
 msgid "Visit website"
@@ -1302,6 +1302,78 @@ msgstr "#Τραβηγμενο#"
 msgid "#Double Click#"
 msgstr "#Διπλο κλικ#"
 
+#: ../src/wwizard.cpp:900
+#, fuzzy
+msgid ""
+"How to click: move the pointer onto the target, then keep your head still. "
+"After a short time (1 second at first), the click occurs. Try it on the "
+"button \"Click here to test\" above. The click window at the top of the "
+"screen sets the type of the next click, for example a double click or a "
+"right click."
+msgstr ""
+"Πώς να κάνετε κλικ: μετακινήστε τον δείκτη στον στόχο και κρατήστε το κεφάλι "
+"σας ακίνητο. Μετά από λίγο (στην αρχή 1 δευτερόλεπτο), γίνεται το κλικ. "
+"Δοκιμάστε το στο κουμπί «Πατηστε εδω για δοκιμη» παραπάνω. Το παράθυρο κλικ "
+"στο πάνω μέρος της οθόνης ορίζει τον τύπο του επόμενου κλικ, για παράδειγμα "
+"διπλό κλικ ή δεξί κλικ."
+
+#: ../src/wwizard.cpp:1271
+#, fuzzy
+msgid ""
+"Check for new versions at startup (the program asks GitHub over a secure "
+"connection)"
+msgstr ""
+"Έλεγχος για νέες εκδόσεις κατά την εκκίνηση (το πρόγραμμα ρωτά το GitHub "
+"μέσω ασφαλούς σύνδεσης)"
+
+#: ../src/visionpipeline.cpp:390
+#, fuzzy
+msgid ""
+"The motion tracker stopped because of an error. The pointer does not move "
+"now. Restart eViacam."
+msgstr ""
+"Η παρακολούθηση της κίνησης σταμάτησε λόγω σφάλματος. Ο δείκτης δεν κινείται "
+"τώρα. Επανεκκινήστε το eViacam."
+
+#: ../src/viacamcontroller.cpp:528
+#, fuzzy
+msgid ""
+"\n"
+"\n"
+"If the Windows on-screen keyboard does not start,\n"
+"try another on-screen keyboard program."
+msgstr ""
+"\n"
+"\n"
+"Αν το πληκτρολόγιο οθόνης των Windows δεν ξεκινά,\n"
+"δοκιμάστε άλλο πρόγραμμα πληκτρολογίου οθόνης."
+
+#: ../src/wabout.h:51
+#, fuzzy
+msgid "About OpenViacam"
+msgstr "Σχετικά με το OpenViacam"
+
+#: ../src/wabout.cpp:165
+#, fuzzy
+msgid "Released by the OpenViacam project. Report problems to OpenViacam:"
+msgstr ""
+"Κυκλοφορεί από το έργο OpenViacam. Αναφέρετε προβλήματα στο OpenViacam:"
+
+#: ../src/wabout.cpp:167
+#, fuzzy
+msgid "OpenViacam on GitHub"
+msgstr "Το OpenViacam στο GitHub"
+
+#: ../src/wabout.cpp:170
+#, fuzzy
+msgid "the OpenViacam contributors"
+msgstr "οι συνεισφέροντες του OpenViacam"
+
+#: ../src/wabout.cpp:175
+#, fuzzy
+msgid "Based on Enable Viacam"
+msgstr "Βασισμένο στο Enable Viacam"
+
 #~ msgid ""
 #~ "This key is used by another command.\n"
 #~ "Do you want to try another key?"
@@ -1386,48 +1458,3 @@ msgstr "#Διπλο κλικ#"
 
 #~ msgid "Enable Viacam"
 #~ msgstr "Ενεργοποίηση του eViacam "
-
-#: ../src/wwizard.cpp:900
-#, fuzzy
-msgid "How to click: move the pointer onto the target, then keep your head still. After a short time (1 second at first), the click occurs. Try it on the button \"Click here to test\" above. The click window at the top of the screen sets the type of the next click, for example a double click or a right click."
-msgstr "Πώς να κάνετε κλικ: μετακινήστε τον δείκτη στον στόχο και κρατήστε το κεφάλι σας ακίνητο. Μετά από λίγο (στην αρχή 1 δευτερόλεπτο), γίνεται το κλικ. Δοκιμάστε το στο κουμπί «Πατηστε εδω για δοκιμη» παραπάνω. Το παράθυρο κλικ στο πάνω μέρος της οθόνης ορίζει τον τύπο του επόμενου κλικ, για παράδειγμα διπλό κλικ ή δεξί κλικ."
-
-#: ../src/wwizard.cpp:1271
-#, fuzzy
-msgid "Check for new versions at startup (the program asks GitHub over a secure connection)"
-msgstr "Έλεγχος για νέες εκδόσεις κατά την εκκίνηση (το πρόγραμμα ρωτά το GitHub μέσω ασφαλούς σύνδεσης)"
-
-#: ../src/visionpipeline.cpp:390
-#, fuzzy
-msgid "The motion tracker stopped because of an error. The pointer does not move now. Restart eViacam."
-msgstr "Η παρακολούθηση της κίνησης σταμάτησε λόγω σφάλματος. Ο δείκτης δεν κινείται τώρα. Επανεκκινήστε το eViacam."
-
-#: ../src/viacamcontroller.cpp:528
-#, fuzzy
-msgid "\n\nIf the Windows on-screen keyboard does not start,\ntry another on-screen keyboard program."
-msgstr "\n\nΑν το πληκτρολόγιο οθόνης των Windows δεν ξεκινά,\nδοκιμάστε άλλο πρόγραμμα πληκτρολογίου οθόνης."
-
-#: ../src/wabout.h:51
-#, fuzzy
-msgid "About OpenViacam"
-msgstr "Σχετικά με το OpenViacam"
-
-#: ../src/wabout.cpp:165
-#, fuzzy
-msgid "Released by the OpenViacam project. Report problems to OpenViacam:"
-msgstr "Κυκλοφορεί από το έργο OpenViacam. Αναφέρετε προβλήματα στο OpenViacam:"
-
-#: ../src/wabout.cpp:167
-#, fuzzy
-msgid "OpenViacam on GitHub"
-msgstr "Το OpenViacam στο GitHub"
-
-#: ../src/wabout.cpp:170
-#, fuzzy
-msgid "the OpenViacam contributors"
-msgstr "οι συνεισφέροντες του OpenViacam"
-
-#: ../src/wabout.cpp:175
-#, fuzzy
-msgid "Based on Enable Viacam"
-msgstr "Βασισμένο στο Enable Viacam"
