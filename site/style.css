@@ -110,3 +110,6 @@ footer {
   html { font-size: 112.5%; }
   .button { display: block; text-align: center; }
 }
+
+/* The logo beside the title. It is decoration: the title says the name. */
+.logo { width: 4rem; height: 4rem; vertical-align: middle; margin-right: 0.75rem; }

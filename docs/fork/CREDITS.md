@@ -30,6 +30,10 @@ The full history of the original project is in this repository, on the branch
   documents, under the maintainer's direction. Each such commit names the
   assistant in a `Co-Authored-By` line, so the history shows who wrote what.
 - **Contributors:** each person who sends a change is named in the git history.
+- **The logo** (`.github/logo/`, `site/logo.svg`, `site/favicon.svg`) was
+  drawn in 2026 for OpenViacam, after the logo of Enable Viacam by Cesar Mauri:
+  the lens ring, the red of the original "e" (here a "V") and the pointer
+  come from it. It has the licence of the project (GPL-3.0-or-later).
 
 ## Software and data that OpenViacam uses
 
@@ -45,6 +49,7 @@ The full history of the original project is in this repository, on the branch
 | NASA portrait of astronaut Chris Cassidy (photographer Josh Valcarcel) | Test input for the bench only. It is not in the program. | Public domain (United States government work) | `tools/bench/data/` (see `SOURCE.md` there) |
 | [Inno Setup](https://jrsoftware.org/isinfo.php) 7.1.1 | Makes the Windows installer | Inno Setup License | Downloaded by CI. Not in this repository. |
 | [vcpkg](https://vcpkg.io) | Builds OpenCV and wxWidgets | MIT | Build tool. Not in this repository. |
+| Ubuntu Sans, by Canonical | The letters of the logo word "OpenViacam" (converted to shapes in the SVG and PNG files) | Ubuntu Font Licence 1.0 | `.github/logo/` (no font file is in this repository) |
 
 The Rust crates in `rust/` use no outside crates.
 

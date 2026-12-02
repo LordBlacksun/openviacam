@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>OpenViacam</title>
+  <!-- The O: the camera lens of the original Enable Viacam logo. -->
+  <circle cx="120" cy="120" r="94" fill="#F7F8F8" stroke="#666060" stroke-width="22"/>
+  <!-- The V, in the red of the original "e". Its point is the point of aim. -->
+  <path d="M82 66 L120 164 L158 66" fill="none" stroke="#C50808" stroke-width="25" stroke-linejoin="miter" stroke-miterlimit="10"/>
+  <!-- The pointer of the original, on the edge of the lens. -->
+  <path d="M172 164 L172 232 L188 216 L199 241 L212 235 L201 210 L224 210 Z" fill="#FFFFFF" stroke="#090909" stroke-width="7" stroke-linejoin="round"/>
+</svg>

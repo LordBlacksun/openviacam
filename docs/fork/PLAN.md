@@ -147,7 +147,7 @@ with the code of OpenViacam on that day. Version 2.2.2 holds the fixes for #10,
 | #14, #29 | GTK 3, and a crash from a mix of GTK 2 and GTK 3 | **Fixed (A8):** pure GTK 3. On 2026-12-02 the program started in WSL on Ubuntu 26.04 with no GTK error. | - |
 | #22, #33 | "cvCreateCameraCapture doesn't support legacy API", and the program stops | **Fixed (A8):** the current OpenCV interface. On 2026-12-02 the program started in WSL and showed its window. | - |
 | #27 | A crash in GStreamer at start | **Not seen** on 2026-12-02 in WSL: GStreamer gave a warning only. | Linux test |
-| #35, #46 | Many `[libwebcam]` errors, and no window | **Fixed:** libwebcam is not used. On 2026-12-02 the window showed in WSL. | - |
+| #35, #46 | Many `[libwebcam]` errors, and no window | **Not known.** The compile error of #35 is fixed (A8). On Linux the program still makes the camera list with libwebcam (driver 0, `src/viacamcontroller.cpp`), so the messages can still show with a camera. The WSL test of 2026-12-02 had no camera, so it shows nothing about this. (Corrected on 2026-12-02: the first triage said "libwebcam is not used", which was wrong.) | Linux test |
 | #5, #19, #26 | An assert or a crash after the camera opens | **Not known:** the WSL test had no camera. | Linux test |
 | #6 | Linux: "Start at user logon" gives "No such file or directory" | **Not checked.** | Linux test |
 | #18 | 60 fps cameras | **Open.** | B3 (Media Foundation) |

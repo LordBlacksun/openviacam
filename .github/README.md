@@ -1,4 +1,9 @@
-# OpenViacam
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="logo/openviacam-dark.svg">
+    <img alt="OpenViacam" src="logo/openviacam-light.svg" width="440">
+  </picture>
+</h1>
 
 **Move the mouse pointer with your head. You need only a standard webcam.**
 

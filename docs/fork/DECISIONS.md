@@ -292,3 +292,19 @@ with the same settings. The version is in three files: `vcpkg.json`,
    that a person who relies on a head mouse every day must try OpenViacam beside
    the current solution first, because no daily user has tested it yet. Each
    release still says which tests it passed (PLAN, "How we test").
+
+## D21. The logo of OpenViacam (2026-12-02)
+
+OpenViacam has its own logo. The maintainer accepted the design.
+
+- **The mark:** the grey lens ring of the original Enable Viacam logo is the "O".
+  Inside it, a "V" in the red of the original "e" (`#C50808`). The pointer of
+  the original is on the edge of the ring. Thus the mark says "OV" and shows its
+  origin.
+- **A small version** with no pointer, for 16 and 32 pixels (the favicon).
+- **The word:** "OpenViacam" in Ubuntu Sans Bold, with a red "V". For dark
+  backgrounds, the word is light and the red is `#FF5A5A`, because `#C50808` has
+  a contrast of only 3.1:1 on dark. Both reds have about 6.2:1.
+- Flat shapes, no gradients, so that the mark is clear at small sizes.
+- The icon of the program does not change for now (Part A changes as little as
+  possible).

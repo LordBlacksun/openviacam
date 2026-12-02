@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <title>OpenViacam</title>
+  <circle cx="16" cy="16" r="13" fill="#F7F8F8" stroke="#666060" stroke-width="4"/>
+  <path d="M9 8.5 L16 23 L23 8.5" fill="none" stroke="#C50808" stroke-width="4.2" stroke-linejoin="miter"/>
+</svg>
