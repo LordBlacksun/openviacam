@@ -70,6 +70,9 @@ CVisionPipeline::CVisionPipeline (wxThreadKind kind)
 , m_condition(m_mutex)
 , m_faceLocationStatus(0) // 0 -> not available, 1 -> available
 , m_trackerFailed(false) // OpenViacam (Q10)
+, m_errorRun(false) // OpenViacam (F1)
+, m_errorRunStart(0) // OpenViacam (F1)
+, m_lastErrorTime(0) // OpenViacam (F1)
 {
 	InitDefaults();
 
@@ -206,6 +209,15 @@ void CVisionPipeline::NewTracker(cv::Mat &image, float &xVel, float &yVel)
 		trackArea = m_faceLocation;
 		m_faceLocationStatus = 0;
 		updateFeatures = true;
+
+		// OpenViacam (F1): the face thread can find a face in an old frame.
+		// After the camera reopens, the new frame can be smaller. Then use the
+		// track area, not this face.
+		if ((m_faceLocation & cv::Rect(0, 0, image.cols, image.rows)) != m_faceLocation) {
+			cv::Rect box;
+			m_trackArea.GetBoxImg(image, box);
+			trackArea = box;
+		}
 	}
 	else {
 		cv::Rect box;
@@ -338,10 +350,33 @@ void CVisionPipeline::NewTracker(cv::Mat &image, float &xVel, float &yVel)
 	DrawCorners(image, m_corners, cv::Scalar(0, 255, 0));
 }
 
+// OpenViacam (F1): times for the recovery of the tracker after an error.
+// After an error, wait ERROR_PAUSE_MS before the next try. A run of errors
+// ends when no error comes for ERROR_QUIET_MS. Stop for good only when a run
+// of errors continues for ERROR_GIVE_UP_MS. So a short burst of bad frames
+// (for example when a camera wakes up) recovers, and a fault that does not go
+// away writes about two log lines each second, then stops with the message.
+enum { ERROR_PAUSE_MS = 500, ERROR_QUIET_MS = 10000, ERROR_GIVE_UP_MS = 30000 };
+
+// OpenViacam (F1): milliseconds from 'from' to 'to'. GetMiliCount wraps at
+// 2^32 ms (see timeutil.cpp), also where unsigned long has 64 bits.
+static unsigned long ElapsedMs(unsigned long from, unsigned long to)
+{
+	return (to - from) & 0xFFFFFFFFUL;
+}
+
 bool CVisionPipeline::ProcessImage (cv::Mat& image, float& xVel, float& yVel)
 {
-	// OpenViacam (Q10): after an error, the tracker stays stopped.
+	// OpenViacam (Q10, F1): the tracker stays stopped only after a run of
+	// errors of ERROR_GIVE_UP_MS (see the catch block).
 	if (m_trackerFailed) {
+		xVel = yVel = 0;
+		return false;
+	}
+
+	// OpenViacam (F1): a short pause after an error, before the next try.
+	if (m_errorRun &&
+		ElapsedMs(m_lastErrorTime, CTimeUtil::GetMiliCount()) < ERROR_PAUSE_MS) {
 		xVel = yVel = 0;
 		return false;
 	}
@@ -354,6 +389,14 @@ bool CVisionPipeline::ProcessImage (cv::Mat& image, float& xVel, float& yVel)
 			// too. The locker also releases the lock when an exception occurs.
 			// TODO: fine grained synchronization
 			wxCriticalSectionLocker lock(m_imageCopyMutex);
+
+			// OpenViacam (F1): the camera can reopen with a new frame size.
+			// Then start again, as on the first frame. This is not an error.
+			if (!m_imgPrev.empty() && m_imgPrev.size() != m_imgCurr.size()) {
+				m_imgPrev.release();
+				m_corners.clear();
+				m_faceLocationStatus = 0;
+			}
 
 			// Initialize on first frame
 			if (m_imgPrev.empty()) {
@@ -380,16 +423,40 @@ bool CVisionPipeline::ProcessImage (cv::Mat& image, float& xVel, float& yVel)
 	catch (const std::exception& e) {
 		// OpenViacam (Q10): before, the program ended here at once, with no
 		// message, and the user lost the pointer with no warning. Now the
-		// error goes to the log, the tracker stops, and the user gets a
-		// message (on the GUI thread, because this is the camera thread).
+		// error goes to the log.
+		// OpenViacam (F1): one error no longer stops the tracker for good.
+		// A user with a head mouse cannot restart the program. So reset the
+		// tracker state and try again after ERROR_PAUSE_MS. Only when a run
+		// of errors continues for ERROR_GIVE_UP_MS (a fault that does not go
+		// away), stop and show the message ONCE, on the GUI thread (because
+		// this is the camera thread). A recovered error shows no message.
 		SLOG_ERR("Exception: %s\n", e.what());
-		m_trackerFailed = true;
 		xVel = yVel = 0;
-		if (wxTheApp) {
-			wxTheApp->CallAfter([] {
-				wxMessageBox(_("The motion tracker stopped because of an error. The pointer does not move now. Restart eViacam."),
-					_T("Enable Viacam"), wxICON_ERROR | wxOK);
-			});
+
+		{
+			// Same lock as the face thread. The lock from the try block is
+			// already released here.
+			wxCriticalSectionLocker lock(m_imageCopyMutex);
+			m_imgPrev.release();
+			m_corners.clear();
+			m_faceLocationStatus = 0;
+		}
+
+		unsigned long now = CTimeUtil::GetMiliCount();
+		if (!m_errorRun || ElapsedMs(m_lastErrorTime, now) >= ERROR_QUIET_MS) {
+			m_errorRun = true;
+			m_errorRunStart = now;
+		}
+		m_lastErrorTime = now;
+
+		if (ElapsedMs(m_errorRunStart, now) >= ERROR_GIVE_UP_MS) {
+			m_trackerFailed = true;
+			if (wxTheApp) {
+				wxTheApp->CallAfter([] {
+					wxMessageBox(_("The motion tracker stopped because of an error. The pointer does not move now. Restart eViacam."),
+						_T("Enable Viacam"), wxICON_ERROR | wxOK);
+				});
+			}
 		}
 	}
 

@@ -95,7 +95,14 @@ private:
 	// Face location detection
 	cv::Rect m_faceLocation;
 	int m_faceLocationStatus; // 0 -> not available, 1 -> available
-	bool m_trackerFailed; // OpenViacam (Q10): true after an error in the tracker
+	// OpenViacam (Q10, F1): true when the tracker stopped for good, after too
+	// many errors in a short time. One error alone does not set it.
+	bool m_trackerFailed;
+	// OpenViacam (F1): a run of errors with no quiet time of
+	// ERROR_QUIET_MS between them, its start, and the time of the last error.
+	bool m_errorRun;
+	unsigned long m_errorRunStart;
+	unsigned long m_lastErrorTime;
 
 	enum { NUM_CORNERS = 20 };
     std::vector<cv::Point2f> m_corners;

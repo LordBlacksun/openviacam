@@ -12,7 +12,7 @@ cmake_minimum_required(VERSION 4.0)
 
 # The version stays at the last upstream release until the first
 # OpenViacam release (plan step A5).
-project(openviacam VERSION 2.2.0 LANGUAGES C CXX RC)
+project(openviacam VERSION 2.2.1 LANGUAGES C CXX RC)
 
 if(NOT WIN32)
     message(FATAL_ERROR "This CMake build is for Windows only. On Linux, use the Autotools build.")

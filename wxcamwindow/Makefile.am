@@ -5,6 +5,7 @@ noinst_LTLIBRARIES = libwxcamwindow.la
 libwxcamwindow_la_SOURCES = camwindow.cpp capturethread.cpp visiblenormroi.cpp \
 	wxnormroi.cpp
 
-AM_CPPFLAGS = -I$(top_srcdir)/creavision
+# OpenViacam (F1): capturethread.cpp writes to the log (simplelog).
+AM_CPPFLAGS = -I$(top_srcdir)/creavision -I$(top_srcdir)/simplelog
 
 libwxcamwindow_la_LIBADD = $(top_builddir)/creavision/libcreavision.la
