@@ -98,6 +98,13 @@ After A2, A3, A5 and A7, and Gate P:
 
 The steps and the text of the release page are in [RELEASE-R1.md](RELEASE-R1.md).
 
+**Done 2026-12-02: release 2.2.0** (tag `v2.2.0` on `d220268`, the commit that CI
+built). The attestation check with `--source-ref refs/heads/main` accepts the
+installer and `eviacam.exe`, and the SHA-256 values on GitHub are the same as on
+the release page. In the installed program, **Check for updates** says "No
+updates available" (step 9). GitHub Pages is live. The default branch is `main`
+again (D13 ended). Next: item 2 below (SignPath).
+
 1. A preview release on GitHub Releases: the installer and a zip file. The page
    says that it is a preview, which tests it passed, and that it is not signed yet.
    The page also gives the SHA-256 of each file, says that GitHub is the only

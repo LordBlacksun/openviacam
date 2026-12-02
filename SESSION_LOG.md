@@ -4,6 +4,88 @@
 Do not change or delete old entries: a correction is a new entry. If this log and the
 project board do not agree, the board is correct.*
 
+## 2026-12-02T10:06:20+01:00 — release 2.2.0 (R1), a fix for the Linux CI, a bug pass, and an AI transparency page
+
+**Context.** OpenViacam started by itself at the PC's start (T3 9.1). The
+maintainer asked to uninstall it, then to do the release, with a short bug pass
+by one Sonnet and one Opus agent before it, and an AI transparency page.
+
+**Done.**
+- T3 section 9 (`fe00470`): the uninstaller (the command that Settings runs)
+  ended with code 0, and a check of 12 places found nothing left (`Run` value,
+  uninstall keys, folders, shortcuts, process). The maintainer chose not to sign
+  out again; a check of all sign-in start places (`Run`, `RunOnce`, Startup
+  folder, scheduled tasks) replaced step 9.3. T3 is complete for R1.
+- The Linux CI failed on some runs since `ac3a2aa` ("the build changes no
+  tracked file"). The cause: 15 `.po` files were not in `msgmerge` form, and
+  the build merged a random set of them, as the file times decided. `f7a231c`
+  merged all 18 files once with gettext 1.0 in the CI image. Tested in that
+  image: `msgmerge` then changes 0 of 18 files, and each language has the same
+  number of translated, fuzzy and untranslated texts.
+- A bug pass at the maintainer's word, with the cost stated and confirmed: one
+  Opus agent read the C++ changes and one Sonnet agent the build and release
+  side, both read-only. The lead checked each of the nine findings against the
+  code. No high-severity fault. The Opus finding on Q45 (pointer units at a
+  display scale above 100%) was refuted by a test on the maintainer's PC (150%):
+  `GetCursorInfo` gives scaled pixels, the same unit as `GetSystemMetrics`. One
+  Sonnet finding was rejected (a cancelled build on `main` is correct). Text
+  fixes in `d220268` (Q60); a Linux build fault with `--enable-updates-check`
+  recorded for after R1 (Q59).
+- `0e6f428`: `.github/AI-TRANSPARENCY.md`, linked from the README and the
+  release page. All 46 fork commits up to R1 name the AI model (Opus 5.5 in 46,
+  Sonnet 5.5 in 7); two of them (`bf138ce`, `66c1f67`) have the lines with no
+  empty line before them, so Git's trailer parser misses them.
+- R1 at the maintainer's word for each step: `main` = `d220268`, then
+  `0e6f428`; the release `v2.2.0` on `d220268`, made as a draft, checked by the
+  maintainer, then published. GitHub Pages switched on (source: GitHub
+  Actions); the `github-pages` environment now accepts only `main`. The default
+  branch is `main` (D13 ended). This commit makes the README, CONTRIBUTING,
+  CLAUDE.md, DECISIONS.md and PLAN.md current.
+
+**Verified.**
+- CI on `main` (`d220268`): Windows, Linux and Rust green.
+- `gh attestation verify --source-ref refs/heads/main` accepts the installer and
+  the `eviacam.exe` in the zip; with `refs/heads/main`, a build of `develop` is
+  refused. The SHA-256 values that GitHub stores for the two files are the same
+  as on the release page.
+- The installer says version 2.2.0; GitHub's latest release is `v2.2.0`.
+- By the maintainer: in the installed 2.2.0, **Check for updates** says "No
+  updates available" (step 9).
+- The project page answers HTTP 200; the links on the release page work.
+
+**Not tested.** The Q45 cases (wrap, working area, gesture-click return) at
+150%. The program on Linux. Q59 is not fixed.
+
+### State
+
+R1 is out: OpenViacam 2.2.0, tag `v2.2.0` on `d220268`, the latest release.
+`main` and `develop` = the commit of this entry. Pages is live at
+<https://lordblacksun.github.io/openviacam/>. Fifteen merged work branches and
+their worktrees remain, all unlocked; removing them needs the maintainer's word.
+
+### Brief
+
+OpenViacam 2.2.0, the first release, is out. T3 is complete, the uninstall is
+clean, and the installed program finds no newer version. Before the release, a
+bug pass by two agents found no fault in the program; it gave clearer release
+text, and an AI transparency page now tells users how AI made the fork. A
+random Linux CI failure is fixed. Next: SignPath, the Italian review, Q59, and
+the cleanup of old branches.
+
+### Next (open ends)
+
+- Apply to SignPath Foundation (`RELEASE-R1.md` step 10, `PLAN.md` R1 item 2).
+- Q59: `#include "config.h"` in `src/wwizard.h`, and a Linux build with
+  `--enable-updates-check`.
+- The page address in the repository's About box.
+- The Weblate project, and the Italian review of the drafts.
+- An installer fix for Q60 (4), if wanted: remove the `Run` value when the
+  start box is cleared.
+- Removing the fifteen merged work branches and worktrees, at the maintainer's
+  word.
+
+signed: Claude Opus 5.5 (closer, all of the session); Claude Opus 5.5 and Claude Sonnet 5.5 (two read-only review agents), each finding checked by the closer
+
 ## 2026-12-02T00:39:49+01:00 — the version 2.2.0, the project page, and the plan for T3 section 9
 
 **Context.** The maintainer asked for the uninstall test, a release checklist, a

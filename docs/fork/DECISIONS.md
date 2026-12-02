@@ -175,6 +175,9 @@ Reason: before the first release, `main` shows an old state of the project. With
 **This ends when** release R1 goes into `main`. Then the default branch is `main`
 again.
 
+**Ended 2026-12-02.** Release 2.2.0 (R1) is on `main`, and the default branch is
+`main` again.
+
 ## D14. The questions from the code review, Q8 to Q22 (2026-11-30)
 
 The maintainer accepted the recommendation of each question in the plan.

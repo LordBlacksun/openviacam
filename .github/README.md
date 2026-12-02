@@ -2,9 +2,9 @@
 
 **An open continuation of Enable Viacam (eViacam), the free webcam head mouse.**
 
-[![Build (Windows x64)](https://github.com/LordBlacksun/openviacam/actions/workflows/build-windows.yml/badge.svg?branch=develop)](https://github.com/LordBlacksun/openviacam/actions/workflows/build-windows.yml)
-[![Build (Linux)](https://github.com/LordBlacksun/openviacam/actions/workflows/build-linux.yml/badge.svg?branch=develop)](https://github.com/LordBlacksun/openviacam/actions/workflows/build-linux.yml)
-[![Rust](https://github.com/LordBlacksun/openviacam/actions/workflows/rust.yml/badge.svg?branch=develop)](https://github.com/LordBlacksun/openviacam/actions/workflows/rust.yml)
+[![Build (Windows x64)](https://github.com/LordBlacksun/openviacam/actions/workflows/build-windows.yml/badge.svg?branch=main)](https://github.com/LordBlacksun/openviacam/actions/workflows/build-windows.yml)
+[![Build (Linux)](https://github.com/LordBlacksun/openviacam/actions/workflows/build-linux.yml/badge.svg?branch=main)](https://github.com/LordBlacksun/openviacam/actions/workflows/build-linux.yml)
+[![Rust](https://github.com/LordBlacksun/openviacam/actions/workflows/rust.yml/badge.svg?branch=main)](https://github.com/LordBlacksun/openviacam/actions/workflows/rust.yml)
 [![Licence: GPL-3.0-or-later](https://img.shields.io/badge/licence-GPL--3.0--or--later-blue.svg)](../COPYING)
 
 OpenViacam moves the mouse pointer when you move your head. It needs only a
@@ -16,15 +16,19 @@ official eViacam release.
 
 ## Status
 
-> **Preview. Not released yet. Not tested by users of a head mouse yet.**
-> If you need a head mouse today, use the last original release, eViacam 2.1.4,
-> from <https://github.com/cmauri/eviacam>.
+> **Preview: release 2.2.0 (2026-12-02). Not tested by users of a head mouse
+> yet.** If you use a head mouse every day, keep your current solution until you
+> know that this one works for you.
+
+**Download:** [OpenViacam 2.2.0 for Windows x64](https://github.com/LordBlacksun/openviacam/releases/latest)
+(the installer, or the program in a zip file). The release page tells you how to
+install it and how to check the download.
 
 What works now (the maintainer tested it with a webcam on Windows 11 on
-2026-12-01, with the checklist [TEST-T3.md](../docs/fork/TEST-T3.md)):
+2026-12-01 and 2026-12-02, with the checklist [TEST-T3.md](../docs/fork/TEST-T3.md)):
 
 - The installer: it installs for your user only, with no administrator rights,
-  and it can start OpenViacam when you sign in.
+  it can start OpenViacam when you sign in, and the uninstall removes it.
 - The first-run wizard, with a clear page about the dwell click.
 - The pointer and the dwell click with a webcam, the assisted calibration, and
   saved settings.
@@ -35,11 +39,11 @@ What works now (the maintainer tested it with a webcam on Windows 11 on
 
 What is not done yet:
 
-- The first release (R1). It waits for one last test: uninstall.
 - The installer is not signed, so Windows shows a warning. Code signing is
-  planned for the release after R1.
-- Some parts are built but not tested yet: two cameras, other languages,
-  display scaling above 100%, and the hot keys.
+  planned for the next release.
+- Some parts are built but not tested yet: two cameras, other languages, the hot
+  keys, and, at a display scale above 100%, the "wrap pointer" setting and the
+  restricted working area. (The maintainer used the program at 150%.)
 - On Linux, CI builds the original program (Autotools, current Ubuntu), but
   nobody has tested it on a Linux desktop. The update check is not in the
   Linux build.
@@ -47,9 +51,10 @@ What is not done yet:
 The plan and the status of each step are in
 [docs/fork/PLAN.md](../docs/fork/PLAN.md).
 
-### Try the test build (Windows x64)
+### Try the development build (Windows x64)
 
-Only if you want to help test. This build is not for daily use.
+Only if you want to help test changes after 2.2.0. This build is not for daily
+use.
 
 1. Open the [Build (Windows x64)](https://github.com/LordBlacksun/openviacam/actions/workflows/build-windows.yml)
    page and select the most recent green run on `develop`.
@@ -57,7 +62,7 @@ Only if you want to help test. This build is not for daily use.
    or `openviacam-windows-x64` (the program in a folder). You must sign in to
    GitHub to download. GitHub keeps each build for 14 days.
 3. Optional: check that GitHub Actions built the file from this repository:
-   `gh attestation verify <file> -R LordBlacksun/openviacam`.
+   `gh attestation verify <file> -R LordBlacksun/openviacam --source-ref refs/heads/develop`.
 4. Tell us what happened. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Why this project exists
@@ -93,8 +98,8 @@ their carers and therapists. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 | Branch | What it holds |
 |---|---|
-| `develop` | Current work. This is the default branch until the first release. Pull requests go here. |
-| `main` | Releases. It gets the work from `develop` at the first release. |
+| `main` | Releases. This is the default branch. Release 2.2.0 is here. |
+| `develop` | Current work. Pull requests go here, not to `main`. |
 | `master` | The original eViacam code, unchanged. |
 
 ## Credit

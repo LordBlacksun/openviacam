@@ -31,9 +31,9 @@ also need his word.
 ## Branches
 
 - `master`: the original eViacam code from upstream (`cmauri/eviacam`). Never change it.
-- `develop`: the integration branch, and the default branch on GitHub until
-  release R1 (D13).
-- `main`: releases only. `develop` goes into `main` at a release.
+- `develop`: the integration branch.
+- `main`: releases only, and the default branch on GitHub since R1 (D13 ended
+  2026-12-02). `develop` goes into `main` at a release.
 - Your own work goes on a branch named `claude/<task>`, made from `develop`. When
   the maintainer says so, it goes into `develop` by fast-forward. Do not open a
   pull request for your own work: pull requests are for outside contributors (D8).

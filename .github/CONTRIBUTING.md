@@ -21,9 +21,9 @@ Every decision starts from what those users need.
 
 ## Code
 
-- The branch `develop` is the integration branch, and the default branch until the
-  first release. Make a branch from `develop` and open a pull request back to
-  `develop`.
+- The branch `develop` is the integration branch. Make a branch from `develop` and
+  open a pull request back to `develop`. The default branch on GitHub is `main`
+  (releases only), so select `develop` as the base of your pull request.
 - Add a line to `docs/fork/CHANGES.md` for each change to the original code. The
   GPL requires this list.
 - The branch `main` holds releases only. `develop` goes into `main` at a release.
