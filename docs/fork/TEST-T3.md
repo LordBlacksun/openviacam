@@ -94,7 +94,7 @@ Do all tests with one installer. Write its version and the commit of its CI run.
 
 ## Results
 
-Installer version: 2.1.4  CI commit: `99c4479`  Date: 2026-12-01  Windows version: Windows 11 Home
+Installer version: 2.1.4  CI commit: `99c4479`  Date: 2026-12-01 (section 9: 2026-12-02)  Windows version: Windows 11 Home
 
 | Section | Pass / Fail / Not done | Notes |
 |---|---|---|
@@ -106,7 +106,7 @@ Installer version: 2.1.4  CI commit: `99c4479`  Date: 2026-12-01  Windows versio
 | 6. Two cameras | Not done | |
 | 7. Language | Not done | |
 | 8. Update check and About box | Pass | After the fixes Q29 (THANKS), Q31 (update check) and Q32 (About box). |
-| 9. Uninstall | Not done | Waits for the next restart of the PC. |
+| 9. Uninstall | Pass | 9.1 passed: OpenViacam started when the PC started. 9.2 passed: the uninstaller (the command that Settings runs) removed the program, the shortcuts, the uninstall key and the `Run` value (registry and folder check). 9.3 was not done as a sign-in. A check of all sign-in start places (`Run`, `RunOnce`, Startup folder, scheduled tasks) found no OpenViacam entry. |
 
 R1 needs sections 1, 2, 3, 8 and 9 to pass (steps A2, A3, A5, A7). A failure
 in any section goes to `PLAN.md` before R1.
