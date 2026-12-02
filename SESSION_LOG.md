@@ -4,6 +4,98 @@
 Do not change or delete old entries: a correction is a new entry. If this log and the
 project board do not agree, the board is correct.*
 
+## 2026-12-02T13:33:59+01:00 — the 2.2.2 draft (F1, upstream #10, #16, #50), the domain openviacam.org, the issue triage, the Linux path, and the logo
+
+**Context.** After the R1 close, the maintainer asked for the feature list of
+Fable 5.2 in the plan, then for F1 by two agents and a new release, the domain,
+the open issues of the original project, a Linux test, a website with no
+"preview" label and no trackers, and a logo.
+
+**Done.**
+- `801a1c5`: the feature list F1 to F7 in the plan (Q61).
+- `5525608`: F1 by two Sonnet agents at the maintainer's word (cost stated):
+  the capture thread opens a lost camera again, and the tracker starts again
+  after an error (Q61, limits in Q62). Version 2.2.1. Its draft release was
+  never published and was deleted at the maintainer's word.
+- The domain `openviacam.org` is registered (Cloudflare Registrar), with
+  DNSSEC, the registrar lock, no public owner data, the domain verified in
+  GitHub, the Pages records (DNS only), HTTPS from Let's Encrypt (enforced), one
+  CAA record (`letsencrypt.org` only), certificate monitoring, SPF `-all` and
+  DMARC `p=reject`. The repository's website link is <https://openviacam.org>.
+- The 26 open issues of `cmauri/eviacam` compared with the code (PLAN, "Open
+  issues of the original project").
+- `36af83b`: two Sonnet agents at the maintainer's word (cost stated) wrote #10
+  (the camera settings open the driver's page on Windows) and #16 and #50 (the
+  options "Mirror the camera image" and "Show the tracking marks"). The closer
+  reviewed and joined them, and added the OpenViacam name in 18 titles (Q32),
+  the two texts in 18 languages as fuzzy drafts (Q58), the Linux path in the
+  plan, and limit 4 in Q62. Version 2.2.2.
+- `1db67fb`: `PO_DEPENDS_ON_POT = no`. The Linux CI failed on `36af83b`
+  because the build rewrote 13 `.po` files when the template was newer.
+- `5091b67`: no "preview" label, the README with users first, a privacy
+  section, no trackers (D20). The repository description changed.
+- `7e00c00`: the logo (D21), drawn by hand after the original; the website
+  shows it, the README shows the word, and the social preview picture is
+  uploaded. The triage row for #35 and #46 is corrected (libwebcam still makes
+  the camera list on Linux).
+- The 2.2.2 draft release, on `5091b67`, with the installer, the zip and the
+  notes. Not published.
+- The Linux build of 2.2.1 installed in WSL (Ubuntu 26.04): the program starts
+  with no crash and no GTK error. The webcam did not work through `usbipd`
+  (USB 3 timeout), and it was given back to Windows.
+- At the maintainer's word: the four work branches and their worktrees
+  removed.
+
+**Verified.**
+- The Windows and the Linux build of `36af83b` (no warnings in changed files);
+  `msgfmt --check` for all 18 `.po` files.
+- The `.po` fix in WSL from a fresh clone, with the template made newer: 13
+  files changed before, 0 after. CI green on `1db67fb`, `5091b67` (`main`, with
+  Pages) and `7e00c00`.
+- The 2.2.2 files: both attestations verify with `--source-ref
+  refs/heads/main` (commit `5091b67`); the SHA-256 values that GitHub stores are
+  the same as in the notes; the zip has the same 322 files as 2.2.1.
+- The domain from outside: DNS, the certificate (Let's Encrypt, both names),
+  the HTTPS redirect, the CAA answer, and the logo files served as
+  `image/svg+xml`.
+
+**Not tested.** 2.2.1 and 2.2.2 with a webcam. The program on a Linux PC with a
+camera.
+
+### State
+
+`develop` = `main` = `7e00c00` before this entry; this entry is committed on
+`develop` and pushed at close. The latest published release is `v2.2.0`. The
+2.2.2 draft (target `5091b67`) waits for the maintainer's webcam test. The
+website is live at <https://openviacam.org> with HTTPS. Only the branches
+`develop`, `main` and `master` remain, with no extra worktrees.
+
+### Brief
+
+OpenViacam 2.2.2 is a draft release: it adds automatic recovery when the camera
+or the tracker stops, the camera settings on Windows, and options to mirror the
+picture and hide the tracking marks. The website openviacam.org is live with
+HTTPS and a full security baseline, a new logo, and no trackers. The plan holds
+a triage of the original issues and a Linux path (a real Linux test, then
+Wayland input for 2.3.0). Next: the maintainer's webcam test, then publish 2.2.2
+and send the notes to the original author and the APPC.
+
+### Next (open ends)
+
+- The webcam test of 2.2.2 (camera lost by Device Manager, the camera
+  settings, the mirror, the tracking marks, the titles). Then change the test
+  line in the notes, publish, and check **Check for updates** in 2.2.0 and
+  2.2.2.
+- The notes to the original author and the APPC (drafts outside the
+  repository; the APPC address is not found yet).
+- A Linux test from a live USB stick with a webcam (PLAN, Linux path step 1).
+- The registrant verification email of the domain (within 15 days).
+- SignPath, the Weblate project, and the review of the fuzzy drafts.
+
+slug: viacam
+hash: 7e00c00
+signed: Claude Opus 5.5 (closer, all of the session); Claude Sonnet 5.5 (four agents: F1 camera and tracker, #10, #16 and #50), each change reviewed by the closer
+
 ## 2026-12-02T10:31:32+01:00 — release 2.2.0 (R1), a fix for the Linux CI, a bug pass, an AI transparency page, and Q59
 
 *This entry was first written at 10:06:20 and committed in `f494ef9`. It was
