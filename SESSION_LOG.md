@@ -4,6 +4,78 @@
 Do not change or delete old entries: a correction is a new entry. If this log and the
 project board do not agree, the board is correct.*
 
+## 2026-12-03T22:49:13+01:00 — the test of 2.2.3, the version information, and the OpenViacam name in the whole program (D22)
+
+**Context.** The maintainer tested the CI build of 2.2.3. The texts were
+correct, but Windows and other programs still showed the program as
+"eviacam", and the wizard picture, the icons, the website link in the About
+box and the help pages still showed the old name. He decided that a release
+goes out complete (D22): fix every gap in 2.2.3, test once, release once.
+From this session, the maintainer signs his commits with his PGP key.
+
+**Done.**
+- `76dfd24` (on `develop`, pushed, signed): a `VERSIONINFO` block for
+  `eviacam.exe` (Q67, part 1), from `cmake/versioninfo.rc.in`. The name is
+  OpenViacam and the version comes from CMake.
+- On the branch `claude/brand-2.2.3` (D22): new icons and pictures from the
+  D21 logo, made by `tools/branding/make-images.ps1`; the program, window,
+  tray and options icons; the wizard picture; "Visit website" in the About
+  box opens `openviacam.org`, and the name "Enable Viacam" links to the
+  original website; the help pages in six languages say OpenViacam, link to
+  `openviacam.org` in place of `http://viacam.org`, and say that OpenViacam is
+  based on Enable Viacam (the original copyright lines stay); the Linux menu
+  entry; the installer icon and publisher link; the publisher name
+  "OpenViacam contributors" everywhere. D22 and `CHANGES.md` record it.
+- The two merged branches of the session before were already deleted.
+
+**Verified.**
+- `gh attestation verify` for the CI installers of `a8a2412` and `76dfd24`:
+  built by `build-windows.yml` on `develop`, at those commits.
+- The CI build of `76dfd24` installed: the maintainer saw "OpenViacam" in Task
+  Manager and in a camera access alert (with the file name `eviacam.exe`).
+- GitHub shows `76dfd24` as Verified (signature valid).
+- The local build of `claude/brand-2.2.3` (exit 0, no warnings): the exe has
+  the new icon and the version information; the new pictures are next to it.
+
+**Not tested.** The branch `claude/brand-2.2.3` with a webcam. The eight test
+steps on any 2.2.3 build: the maintainer has not given the result.
+
+### State
+
+`develop` = `76dfd24` (pushed). `main` = `7e00c00`. The latest published
+release is `v2.2.0`. The 2.2.2 draft is not to be published. The branch
+`claude/brand-2.2.3` holds the D22 work and this entry. The help screenshots
+(D22 point 5) are not done, so 2.2.3 is not ready. The branch
+`claude/versioninfo` is merged and remains until the maintainer's word.
+
+### Brief
+
+OpenViacam 2.2.3 now gives Windows its name and version (`76dfd24`, the
+first signed commit). The maintainer's test found the old brand in the
+icons, the wizard, the About website link and the help, and he decided on one
+complete release (D22). All of it is fixed on `claude/brand-2.2.3`, except
+the 137 help screenshots, which will be made again in six languages with a
+virtual camera. Next: the screenshots, then one build, one full test and
+the 2.2.3 release.
+
+### Next (open ends)
+
+- D22 point 5: new help screenshots for six languages. The maintainer sets up
+  the virtual camera with the portrait; the model sets each language, opens
+  each window and captures it. Correct the help text where a screenshot shows
+  it is wrong (for example, start at sign-in on Windows).
+- Then `claude/brand-2.2.3` into `develop`, one CI build, the full test (the
+  eight steps, plus the icons, the About links, the wizard and a help page).
+- Then `main`, a signed tag `v2.2.3` made locally, the draft release, publish.
+  The release notes say "a display scale above 100%", not one value.
+- Delete the 2.2.2 draft and the merged branches, at the maintainer's word.
+- From before: Q63 to Q67, the Part B proposal (outside the repository), the
+  notes to the original author and the APPC, SignPath, Weblate.
+
+slug: viacam
+hash: the commit that adds this entry, on `claude/brand-2.2.3`
+signed: Claude Opus 5.5 (closer)
+
 ## 2026-12-02T18:54:49+01:00 — the Linux input check (Q63 to Q67), the first test of 2.2.2, and the 2.2.3 name fix
 
 **Context.** While the maintainer was away, an approved plan of unattended
