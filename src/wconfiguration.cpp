@@ -46,9 +46,9 @@
 #include "gestureclick.h"
 
 ////@begin XPM images
-#include "resources/eviacam_mini.xpm"
+#include "resources/openviacam_mini.xpm"
 #include "resources/user.xpm"
-#include "resources/eviacam_small.xpm"
+#include "resources/openviacam_small.xpm"
 ////@end XPM images
 #define FIRST_CONTROL_ID 12000
 
@@ -182,7 +182,7 @@ bool WConfiguration::Create( wxWindow* parent, wxWindowID id, const wxString& ca
     wxDialog::Create( parent, id, caption, pos, size, style );
 
     CreateControls();
-    SetIcon(GetIconResource(wxT("resources/eviacam_mini.xpm")));
+    SetIcon(GetIconResource(wxT("resources/openviacam_mini.xpm")));
     if (GetSizer())
     {
         GetSizer()->SetSizeHints(this);
@@ -336,7 +336,7 @@ void WConfiguration::CreateControls()
     {
         wxIcon itemListbook3Icon0(itemDialog1->GetIconResource(wxT("resources/user.xpm")));
         itemListbook3ImageList->Add(itemListbook3Icon0);
-        wxIcon itemListbook3Icon1(itemDialog1->GetIconResource(wxT("resources/eviacam_small.xpm")));
+        wxIcon itemListbook3Icon1(itemDialog1->GetIconResource(wxT("resources/openviacam_small.xpm")));
         itemListbook3ImageList->Add(itemListbook3Icon1);
     }
     itemListbook3->AssignImageList(itemListbook3ImageList);
@@ -947,9 +947,9 @@ wxIcon WConfiguration::GetIconResource( const wxString& name )
     // Icon retrieval
 ////@begin WConfiguration icon retrieval
     wxUnusedVar(name);
-    if (name == wxT("resources/eviacam_mini.xpm"))
+    if (name == wxT("resources/openviacam_mini.xpm"))
     {
-        wxIcon icon(eviacam_mini);
+        wxIcon icon(openviacam_mini);
         return icon;
     }
     else if (name == wxT("resources/user.xpm"))
@@ -957,9 +957,9 @@ wxIcon WConfiguration::GetIconResource( const wxString& name )
         wxIcon icon(user);
         return icon;
     }
-    else if (name == wxT("resources/eviacam_small.xpm"))
+    else if (name == wxT("resources/openviacam_small.xpm"))
     {
-        wxIcon icon(eviacam_small);
+        wxIcon icon(openviacam_small);
         return icon;
     }
     return wxNullIcon;

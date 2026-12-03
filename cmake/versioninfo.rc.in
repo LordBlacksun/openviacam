@@ -20,7 +20,7 @@ BEGIN
     BEGIN
         BLOCK "040904B0"
         BEGIN
-            VALUE "CompanyName",      "The OpenViacam project"
+            VALUE "CompanyName",      "OpenViacam contributors"
             VALUE "FileDescription",  "OpenViacam"
             VALUE "FileVersion",      "@PROJECT_VERSION@"
             VALUE "InternalName",     "eviacam"

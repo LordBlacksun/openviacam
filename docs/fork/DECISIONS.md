@@ -307,4 +307,35 @@ OpenViacam has its own logo. The maintainer accepted the design.
   a contrast of only 3.1:1 on dark. Both reds have about 6.2:1.
 - Flat shapes, no gradients, so that the mark is clear at small sizes.
 - The icon of the program does not change for now (Part A changes as little as
-  possible).
+  possible). (Changed by D22.)
+
+## D22. One complete release with the OpenViacam name (2026-12-03)
+
+The maintainer's test of 2.2.3 found the old name and logo in more places than
+the texts: the wizard picture, the icons, the website link in the About box,
+and the help pages. He decided:
+
+1. **A release is complete.** A user who installs OpenViacam sees OpenViacam
+   everywhere. We do not release small patches, one for each small gap. We
+   find all the gaps first, fix them in one version, test once, and release
+   once.
+2. **2.2.3 has the OpenViacam name and logo in the whole program.** The
+   program icon, the window and tray icons, and the first page of the wizard
+   use the D21 logo. "Visit website" in the About box opens `openviacam.org`;
+   the name "Enable Viacam" in the "Based on" section links to the original
+   website. The help pages in six languages say OpenViacam, link to
+   `openviacam.org`, and say that OpenViacam is based on Enable Viacam. The
+   Linux menu entry is OpenViacam. This changes the last line of D21.
+3. **What stays:** the original logo, copyright, donation link and thanks in
+   the About box; the copyright line of the original author in the help pages;
+   the file names (`eviacam.exe` and the names of the original files), so that
+   the start at sign-in, updates and the camera permission keep working.
+4. **The publisher name** is "OpenViacam contributors" in the installer and in
+   the version information of the program.
+5. **The help screenshots are made again** for all six languages (137
+   pictures), from the current program on Windows. The old ones show the
+   old name, the old look, and a real person and camera. The camera picture is
+   the public-domain portrait in `tools/bench/data/face.jpg`, shown through a
+   virtual camera, so that no private picture or device name is in the help.
+   Where a new screenshot shows that the help text is wrong, the text is
+   corrected too. 2.2.3 waits for this work.

@@ -394,7 +394,7 @@ void WizardPage::CreateControls()
 ////@end WizardPage content construction
 
 	wxString logoPath= eviacam::GetDataDir();
-	logoPath+= _T("/eviacam_logo.png");
+	logoPath+= _T("/openviacam_logo.png");
 	m_eviacamLogo->SetBitmap(wxBitmap(logoPath, wxBITMAP_TYPE_PNG));    
 	//m_eviacamLogo = new wxStaticBitmap( itemWizardPageSimple2, wxID_STATIC, itemWizardPageSimple2->GetBitmapResource(wxT("../doc/eviacam_logo.png")), wxDefaultPosition, wxSize(303, 100), 0 );
 }

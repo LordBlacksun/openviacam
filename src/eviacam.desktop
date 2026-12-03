@@ -1,6 +1,6 @@
 [Desktop Entry]
 Version=1.0
-Name=Enable Viacam
+Name=OpenViacam
 
 GenericName=Head Pointer
 GenericName[es]=Ratón de Cabeza
@@ -21,6 +21,6 @@ Keywords[ca]=Accessibilitat;Ratolí de cap;webcam;Ratolí Facial;ratolí
 
 Type=Application
 Terminal=false
-Icon=eviacam
+Icon=openviacam
 Exec=eviacamloader
 Categories=GTK;Utility;Accessibility;

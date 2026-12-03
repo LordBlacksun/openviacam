@@ -48,7 +48,7 @@
 #include "checkupdates_manager.h"
 
 ////@begin XPM images
-#include "resources/eviacam_mini.xpm"
+#include "resources/openviacam_mini.xpm"
 #include "resources/on.xpm"
 #include "resources/off.xpm"
 #include "resources/clickwindow.xpm"
@@ -139,7 +139,7 @@ bool WViacam::Create( wxWindow* parent, wxWindowID id, const wxString& caption, 
     wxFrame::Create( parent, id, caption, pos, size, style );
 
     CreateControls();
-    SetIcon(GetIconResource(wxT("resources/eviacam_mini.xpm")));
+    SetIcon(GetIconResource(wxT("resources/openviacam_mini.xpm")));
 ////@end WViacam creation
 	
     return true;
@@ -240,7 +240,7 @@ void WViacam::CreateControls()
 ////@end WViacam content construction
 	// Create taskbar icon
 	m_taskBarIcon= new wxTaskBarIcon ();
-	m_taskBarIcon->SetIcon (GetIconResource (_T("resources/eviacam_mini.xpm")), _T("OpenViacam"));
+	m_taskBarIcon->SetIcon (GetIconResource (_T("resources/openviacam_mini.xpm")), _T("OpenViacam"));
 	m_taskBarIcon->Connect 
 		(wxID_ANY, wxEVT_TASKBAR_LEFT_UP, wxTaskBarIconEventHandler(WViacam::OnTaskBarIconLeftUp), NULL, this);
 	m_pCamWindow = new CCamWindow ( itemFrame1, wxID_ANY, wxPoint(0,0), wxSize(160, 144));
@@ -307,9 +307,9 @@ wxIcon WViacam::GetIconResource( const wxString& name )
     // Icon retrieval
 ////@begin WViacam icon retrieval
     wxUnusedVar(name);
-    if (name == wxT("resources/eviacam_mini.xpm"))
+    if (name == wxT("resources/openviacam_mini.xpm"))
     {
-        wxIcon icon(eviacam_mini);
+        wxIcon icon(openviacam_mini);
         return icon;
     }
     return wxNullIcon;

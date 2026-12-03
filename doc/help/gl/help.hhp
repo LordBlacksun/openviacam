@@ -7,7 +7,7 @@ Default Window=Help
 Default topic=contents.htm
 Charset=utf-8
 Index file=help.hhk
-Title=Axuda de Enable Viacam
+Title=Axuda de OpenViacam
 
 [WINDOWS]
 Help=,"help.hhc","help.hhk","contents.htm",,,,,,0x2420,,0x380e,,,,,0,,,

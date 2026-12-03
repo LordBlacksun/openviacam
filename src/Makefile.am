@@ -37,7 +37,8 @@ dist_noinst_DATA= \
 	eviacamloader.c.in \
 	gui.pjd \
 	gui.rc \
-	resources/eviacam.ico
+	resources/eviacam.ico \
+	resources/openviacam.ico
 
 nobase_dist_pkgdata_DATA = \
 	resources/clickWindowBitmap.xrc \
@@ -52,7 +53,9 @@ nobase_dist_pkgdata_DATA = \
 	resources/user.xpm \
 	resources/eviacam_gray_bg.xpm \
 	resources/eviacam_mini.xpm \
+	resources/openviacam_mini.xpm \
 	resources/eviacam_small.xpm \
+	resources/openviacam_small.xpm \
 	resources/on.xpm \
 	resources/off.xpm \
 	resources/buttonDblLeftDisabled.xpm \
@@ -87,13 +90,13 @@ nobase_dist_pkgdata_DATA = \
 	resources/usermoveh64.xpm \
 	resources/usermovev64.xpm
 
-EXTRA_DIST = eviacam.desktop resources/eviacam.png
+EXTRA_DIST = eviacam.desktop resources/eviacam.png resources/openviacam.png
 
 desktopdir		=	$(datadir)/applications/
 desktop_DATA	=	eviacam.desktop
 
 pixmapdir		=	$(datadir)/pixmaps/
-pixmap_DATA	=	resources/eviacam.png
+pixmap_DATA	=	resources/openviacam.png
 
 #########################################################################
 # APPLICATION SECTION

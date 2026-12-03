@@ -3,7 +3,7 @@
   <header>
     <long name="name_counter">2</long>
     <string name="html_path">""</string>
-    <string name="title">"Manual d'usuari de Enable Viacam"</string>
+    <string name="title">"Manual d'usuari de OpenViacam"</string>
     <string name="author">"Cesar Mauri"</string>
     <string name="description">""</string>
     <long name="use-preprocessor">1</long>

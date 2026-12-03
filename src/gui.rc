@@ -20,6 +20,6 @@
   Resources file
 
  */
-appicon ICON   "resources/eviacam.ico"
+appicon ICON   "resources/openviacam.ico"
 
 #include "wx/msw/wx.rc"

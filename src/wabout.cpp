@@ -153,7 +153,9 @@ void WAbout::CreateControls()
 	// OpenViacam (Q32): the box shows OpenViacam first, then the original
 	// program in its own section, "Based on Enable Viacam" (the layout of
 	// VeraCrypt, which is based on TrueCrypt). The original logo, copyright,
-	// donation and website links, thanks and licence do not change.
+	// donation link, thanks and licence do not change. "Visit website" opens
+	// the OpenViacam website; the name "Enable Viacam" links to the original
+	// website (2.2.3).
 	wxString page(_T("\
 		<body bgcolor='#F8F8F8'> \
 		<font face='Arial, Helvetica, sans-serif' size='+1'> \
@@ -165,6 +167,8 @@ void WAbout::CreateControls()
 	page.Append(_("Released by the OpenViacam project. Report problems to OpenViacam:"));
 	page.Append(_T(" <a href='openviacam'>"));
 	page.Append(_("OpenViacam on GitHub"));
+	page.Append(_T("</a><br><a href='openviacam-website'>"));
+	page.Append(_("Visit website"));
 	page.Append(_T("</a><br>"));
 	page.Append(wxString("\xC2\xA9 2026 ", wxConvUTF8));
 	page.Append(_("the OpenViacam contributors"));
@@ -175,7 +179,7 @@ void WAbout::CreateControls()
 	page.Append(_("Based on Enable Viacam"));
 	page.Append(_T("</strong> \
 		<p><img src='#DATA_PATH#/eviacam_logo.png' width='303' height='100'/></p> \
-		<p>Enable Viacam &mdash; "));
+		<p><a href='website'>Enable Viacam</a> &mdash; "));
 	page.Append(_("A webcam based mouse emulator"));
 	page.Append(_T("<p>"));
 	page.Append(wxString(COPYRIGHT, wxConvUTF8));
@@ -186,9 +190,7 @@ void WAbout::CreateControls()
 		<a href='donation'>making a small donation</a> to show your appreciation \
 		and help support the continued development. Thanks!\
 	"));
-	page.Append(_T("</p><p><a href='website'>"));
-	page.Append(_("Visit website"));
-	page.Append(_T("</a></p> \
+	page.Append(_T("</p> \
 		<hr align='center' size='1'/> \
 		<strong> \
 	"));
@@ -297,6 +299,8 @@ void WAbout::OnHtmlwindowLinkClicked( wxHtmlLinkEvent& event )
 		eviacam::OpenDonationsEViacamWebsiteOnBrowser();
 	else if (!event.GetLinkInfo().GetHref().CmpNoCase(_T("openviacam")))
 		wxLaunchDefaultBrowser(_T("https://github.com/LordBlacksun/openviacam"));
+	else if (!event.GetLinkInfo().GetHref().CmpNoCase(_T("openviacam-website")))
+		wxLaunchDefaultBrowser(_T("https://openviacam.org/"));
 	else
 		eviacam::OpenEViacamWebsiteOnBrowser();
 

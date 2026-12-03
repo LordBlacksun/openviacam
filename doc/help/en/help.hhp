@@ -8,7 +8,7 @@ Default topic=contents.htm
 Language=0x809 English (United Kingdom)
 Default Font=MS Sans Serif,8,0
 Index file=help.hhk
-Title=Enable Viacam
+Title=OpenViacam
 
 [WINDOWS]
 Help=,"help.hhc","help.hhk","contents.htm",,,,,,0x2420,,0x380e,,,,,0,,,
