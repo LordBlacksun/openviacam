@@ -30,6 +30,10 @@ find_package(wxWidgets CONFIG REQUIRED COMPONENTS core base adv html xrc xml net
 # config.h: the code reads only VERSION from it.
 configure_file(cmake/config.h.in "${CMAKE_CURRENT_BINARY_DIR}/generated/config.h" @ONLY)
 
+# versioninfo.rc: the name, the publisher and the version that Windows shows
+# for eviacam.exe (Q67). A separate file, so that src/gui.rc stays original.
+configure_file(cmake/versioninfo.rc.in "${CMAKE_CURRENT_BINARY_DIR}/generated/versioninfo.rc" @ONLY)
+
 set(OPENVIACAM_DEFINES
     WIN32 _WINDOWS __WXMSW__ NOPCH UNICODE _UNICODE
     _CRT_SECURE_NO_WARNINGS
@@ -122,6 +126,7 @@ add_executable(eviacam WIN32
     src/wwizard.cpp
     src/wwizardmanager.cpp
     src/gui.rc
+    "${CMAKE_CURRENT_BINARY_DIR}/generated/versioninfo.rc"
 )
 target_include_directories(eviacam PRIVATE
     src
